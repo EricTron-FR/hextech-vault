@@ -36,9 +36,14 @@ export function verdict(guesses: Guess[]): { sure: Card | null; choices: Guess[]
   const twins = guesses.filter((g) => g.card.name === top.card.name && top.score - g.score <= SAME);
   const rival = guesses.find((g) => g.card.name !== top.card.name);
   const clear = top.score >= SURE && top.score - (rival?.score ?? 0) >= CLEAR;
-  if (clear && twins.length === 1) return { sure: top.card, choices: [] };
-  // Sure of the art but not of the printing: only the twins. Otherwise every guess.
-  return { sure: null, choices: clear ? twins : guesses };
+  if (!clear) return { sure: null, choices: guesses };
+  if (twins.length === 1) return { sure: top.card, choices: [] };
+  // Sure of the art but not of the printing. A promo or a metal card shares the art of the plain
+  // card, which is the one people hold nine times out of ten: it is taken, and "Pas la bonne ?"
+  // puts the rare other case right. Two plain printings (a rune reprinted) remain a choice.
+  const plain = twins.filter((g) => g.card.variant === "Standard");
+  if (plain.length === 1) return { sure: plain[0].card, choices: [] };
+  return { sure: null, choices: plain.length ? plain : twins };
 }
 
 /** One line of the scanning session: cards seen, not yet in the collection. */
