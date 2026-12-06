@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { getPending } from "./drafts";
 import { CardPanel } from "./CardPanel";
@@ -133,6 +134,21 @@ export function App() {
   // Away from home the app shows what the phone kept; at home it has the thumbnails kept for then.
   const offline = useOffline();
   const { cards } = useCards();
+  // While kept data is shown, the Raspberry is asked again every few seconds and whenever the network or the screen
+  // comes back: the banner leaves by itself as soon as it answers (after a restart, say), without reloading the page.
+  const client = useQueryClient();
+  useEffect(() => {
+    if (!offline) return;
+    const again = () => void client.invalidateQueries();
+    const timer = setInterval(again, 10_000);
+    window.addEventListener("online", again);
+    document.addEventListener("visibilitychange", again);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("online", again);
+      document.removeEventListener("visibilitychange", again);
+    };
+  }, [offline, client]);
   useEffect(() => {
     if (cards.length > 0) keepPictures(cards);
   }, [cards.length]);
