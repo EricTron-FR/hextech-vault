@@ -709,3 +709,39 @@ a:hover { color: var(--accent); }
   .tr-art { width: min(46%, 190px); }
   .tr-name { font-size: 25px; }
 }
+
+/* ---- Deck life: legality, notes, versions, reserve plans, matches */
+.deck-tabs { margin: -4px 0 16px; overflow-x: auto; }
+.deck-tabs .seg { white-space: nowrap; }
+.legal { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--up); border-radius: var(--r); background: var(--surface); }
+.legal.ko { border-left-color: var(--down); }
+.legal ul { margin: 6px 0 0; padding-left: 18px; color: var(--soft); }
+.legal li { margin: 3px 0; }
+.legal .names { color: var(--text); }
+.legal .why { display: block; font-size: 12px; }
+.life { display: flex; flex-direction: column; gap: 16px; max-width: 980px; }
+.life .block { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.life .block h2 { margin: 0; }
+.life textarea.input { width: 100%; resize: vertical; line-height: 1.5; font: inherit; color: inherit; }
+.note-row { display: grid; grid-template-columns: minmax(120px, 240px) minmax(0, 1fr); gap: 12px; align-items: center; }
+.noted { color: var(--accent); }
+.changes { list-style: none; margin: 0; padding: 0; columns: 2 260px; }
+.changes li { padding: 2px 0; break-inside: avoid; }
+.changes .in .num, .plan h3.in, .plan .in { color: var(--up); }
+.changes .out .num, .plan h3.out, .plan .out { color: var(--down); }
+.plan-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.plan-cols h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.plan-cols p { margin: 2px 0; }
+.plan-note { color: var(--soft); white-space: pre-wrap; margin: 0; }
+.swap-row { display: grid; grid-template-columns: auto 1.6em auto minmax(0, 1fr) auto; align-items: center; gap: 4px; padding: 1px 0; color: var(--muted); }
+.swap-row.on { color: var(--text); }
+.swap-row .num { text-align: center; }
+.game-form .seg { flex-wrap: wrap; }
+.rate-bar { display: block; height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.rate-bar i { display: block; height: 100%; background: var(--up); border-radius: 3px; }
+@media (max-width: 760px) {
+  .plan-cols { grid-template-columns: 1fr; }
+  .note-row { grid-template-columns: 1fr; gap: 4px; }
+}
+.version-name { min-width: 180px; }
+.version-name .num { display: block; font-size: 12px; font-weight: 400; margin-top: 2px; }

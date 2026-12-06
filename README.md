@@ -34,6 +34,11 @@ the sheen of foil cards. A binder exports as a picture, to show the cards you ha
 choose the art of each card, read the energy curve by domain, draw opening hands and get the
 chances of opening on a card or a family of cards, mulligan included.
 
+A deck is checked against tournament rules (40 cards, 12 runes, 3 battlefields, the legend's
+domains, banned cards), exports as one picture, keeps versions you can compare and go back to,
+sideboard plans by opponent and notes. Matches are recorded in a few taps and read as a record by
+opponent, going first or second. The list of decks shows the cards several decks compete for.
+
 | The deck | Its statistics |
 |---|---|
 | ![Deck](docs/screenshots/deck.jpg) | ![Deck statistics](docs/screenshots/deck-stats.jpg) |

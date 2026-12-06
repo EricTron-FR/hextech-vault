@@ -28,6 +28,7 @@ import { Profit } from "./pages/Profit";
 import { Journal } from "./pages/Journal";
 import { Settings } from "./pages/Settings";
 import { Translate } from "./pages/Translate";
+import { GamesPage } from "./pages/DeckLife";
 
 // Each screen has its own hue, carried by its glyph: the menu reads by colour as much as by name.
 const NAV: [string, string, string, string][] = [
@@ -41,6 +42,7 @@ const NAV: [string, string, string, string][] = [
   ["/wishlist", "Wishlist", "wishlist", "var(--rose)"],
   ["/classeurs", "Classeurs", "binders", "var(--body)"],
   ["/decks", "Decks", "decks", "var(--violet)"],
+  ["/parties", "Parties", "games", "var(--up)"],
   ["/echanges", "Échanges", "trades", "var(--sky)"],
   ["/coffrets", "Coffrets", "boxes", "var(--order)"],
   ["/journal", "Journal", "journal", "var(--muted)"],
@@ -192,6 +194,7 @@ export function App() {
             <Route path="/classeurs/:id" element={<BinderDetail />} />
             <Route path="/decks" element={<Decks />} />
             <Route path="/decks/:id" element={<DeckDetail />} />
+            <Route path="/parties" element={<GamesPage />} />
             <Route path="/echanges" element={<Trades />} />
             <Route path="/coffrets" element={<Products />} />
             <Route path="/booster" element={<Booster />} />

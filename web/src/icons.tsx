@@ -41,6 +41,17 @@ const PATHS: Record<string, ReactNode> = {
       <path d="M8 13h5" />
     </>
   ),
+  // two crossed blades: the matches played
+  games: (
+    <>
+      <path d="M5 4l10 10" />
+      <path d="M19 4L9 14" />
+      <path d="M13 16l3 3" />
+      <path d="M11 16l-3 3" />
+      <path d="M4 20l3-3" />
+      <path d="M20 20l-3-3" />
+    </>
+  ),
   // a frame with a line across: the scanner
   scanner: (
     <>

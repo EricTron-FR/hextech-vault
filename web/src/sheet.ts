@@ -7,6 +7,8 @@ export interface SheetItem {
   price: number | null;
   /** Second line: "×2 · Foil · EN". Empty = the name of the card. */
   caption?: string;
+  /** Written in place of the price: "×3" on a deck list. */
+  tag?: string;
 }
 
 const MAX_AREA = 16_000_000; // phones refuse to draw a larger canvas
@@ -104,7 +106,7 @@ export async function sheetPng(title: string, subtitle: string, items: SheetItem
     ctx.fillText(code(it.card.set, it.card.number), x + 2, y + h + 26);
     ctx.fillStyle = "#c89b3c";
     ctx.textAlign = "right";
-    ctx.fillText(money(it.price), x + l.tile - 2, y + h + 26);
+    ctx.fillText(it.tag ?? money(it.price), x + l.tile - 2, y + h + 26);
     ctx.textAlign = "left";
     ctx.fillStyle = "#8a93a3";
     ctx.font = `400 15px ${sans}`;

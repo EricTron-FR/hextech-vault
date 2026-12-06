@@ -242,6 +242,40 @@ export interface Deck {
   name: string;
   legend: string;
   cards: DeckCard[];
+  notes?: string;
+  /** Card name → note. */
+  cardNotes?: Record<string, string>;
+}
+export interface DeckVersion {
+  id: number;
+  deckId: number;
+  savedAt: string;
+  label: string;
+  legend: string;
+  cards: DeckCard[];
+}
+export interface Swap {
+  name: string;
+  qty: number;
+}
+export interface DeckPlan {
+  deckId: number;
+  opponent: string;
+  ins: Swap[];
+  outs: Swap[];
+  note: string;
+}
+export interface Game {
+  id: number;
+  deckId: number | null;
+  deckName: string;
+  playedOn: string;
+  opponent: string;
+  wins: number;
+  losses: number;
+  first: "" | "me" | "them";
+  event: string;
+  note: string;
 }
 
 export class ApiError extends Error {
@@ -291,6 +325,10 @@ export const useWishes = () => useQuery({ queryKey: ["wishes"], queryFn: get<Wis
 export const useProfit = () => useQuery({ queryKey: ["profit"], queryFn: get<ProfitData>("/api/profit") });
 export const useWatches = () => useQuery({ queryKey: ["watches"], queryFn: get<Watch[]>("/api/watches") });
 export const useBinders = () => useQuery({ queryKey: ["binders"], queryFn: get<Binder[]>("/api/binders") });
+export const useVersions = () => useQuery({ queryKey: ["deck-versions"], queryFn: get<DeckVersion[]>("/api/deck-versions") });
+export const usePlans = () => useQuery({ queryKey: ["deck-plans"], queryFn: get<DeckPlan[]>("/api/deck-plans") });
+export const useGames = () => useQuery({ queryKey: ["games"], queryFn: get<Game[]>("/api/games") });
+export const useBans = () => useQuery({ queryKey: ["bans"], queryFn: get<Record<string, { since: string; reason: string }>>("/api/bans"), staleTime: 6 * 3600 * 1000 });
 export const useDecks = () => useQuery({ queryKey: ["decks"], queryFn: get<Deck[]>("/api/decks") });
 
 /** A write to the API; every screen re-reads afterwards, so no figure can go stale. */
@@ -350,4 +388,12 @@ export const api = {
   saveBinder: (b: Binder) => call("PUT", `/api/binders/${b.id}`, b),
   deleteBinder: (id: number) => call("DELETE", `/api/binders/${id}`),
   deleteDeck: (id: number) => call("DELETE", `/api/decks/${id}`),
+  copyDeck: (d: Deck, name: string) => call<{ id: number }>("POST", "/api/decks", { ...d, id: 0, name }),
+  keepVersion: (deckId: number, label: string) => call<{ id: number }>("POST", `/api/decks/${deckId}/versions`, { label }),
+  dropVersion: (id: number) => call("DELETE", `/api/deck-versions/${id}`),
+  putPlan: (p: DeckPlan) => call("PUT", `/api/decks/${p.deckId}/plans`, p),
+  dropPlan: (deckId: number, opponent: string) => call("DELETE", `/api/decks/${deckId}/plans?opponent=${encodeURIComponent(opponent)}`),
+  addGame: (g: Omit<Game, "id" | "deckName">) => call<{ id: number }>("POST", "/api/games", g),
+  saveGame: (g: Game) => call("PUT", `/api/games/${g.id}`, g),
+  dropGame: (id: number) => call("DELETE", `/api/games/${id}`),
 };

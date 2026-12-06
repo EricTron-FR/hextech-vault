@@ -9,6 +9,8 @@ import { deckStats } from "../deckstats";
 import { HAND, MULLIGAN, mainDeck, mulligan, odds, shuffled } from "../hand";
 import { deckText, parseDeckText, resolveDeck } from "../decktext";
 import { Counter, Domains, Loading, Money, Seg, Thumb, useShell } from "../ui";
+import { pngName, sharePng, sheetPng } from "../sheet";
+import { Games, Legality, Notes, Plans, SharedCards, Versions } from "./DeckLife";
 
 /** The parts of a deck, in the order of a deck list, with the size each one must reach. */
 const ZONES: [Zone, string, number][] = [
@@ -75,6 +77,7 @@ export function Decks() {
           })}
         </div>
       )}
+      <SharedCards decks={decks.data} cards={cards} />
     </div>
   );
 }
@@ -148,7 +151,9 @@ export function DeckDetail() {
   const [editing, setEditing] = useState<boolean | null>(null); // null = not chosen yet: an empty deck opens ready to be filled
   const [importing, setImporting] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [view, setView] = useState<"cards" | "stats">("cards");
+  const [view, setView] = useState<"cards" | "stats" | "games" | "plans" | "versions" | "notes">("cards");
+  const [drawing, setDrawing] = useState(false);
+  const copyDeck = useWrite((d: Deck) => api.copyDeck(d, `${d.name} (copie)`));
   const [arting, setArting] = useState(""); // "zone:key" of the line whose illustration is being chosen
   const q = useDeferredValue(query);
   const deck = decks.data?.find((d) => d.id === id);
@@ -240,7 +245,23 @@ export function DeckDetail() {
       </div>
     );
 
-  const lines = deckLines(deck, cards);
+  // The main deck reads by cost, as a hand is played; the other parts keep the order of the list.
+  const lines = deckLines(deck, cards).sort((a, b) => (a.zone === "main" && b.zone === "main" ? (a.card?.energy ?? 99) - (b.card?.energy ?? 99) || a.name.localeCompare(b.name) : 0));
+  const legends = [...new Set(cards.filter((c) => c.type === "Legend").map((c) => c.name))].sort((a, b) => a.localeCompare(b));
+  // The deck as one picture to share: legend, champion, main deck by cost, battlefields, reserve.
+  const picture = async () => {
+    setDrawing(true);
+    try {
+      const part = (zone: string, caption: string) => lines.filter((l) => l.zone === zone && l.card).map((l) => ({ card: l.card!, price: null, tag: `×${l.qty}`, caption: caption || l.name }));
+      const items = [...(legend ? [{ card: legend, price: null, tag: "", caption: "Légende" }] : []), ...part("champion", "Champion"), ...part("main", ""), ...part("battlefield", "Champ de bataille"), ...part("side", "Réserve")];
+      const blob = await sheetPng(deck.name, `${legend?.name ?? ""} · ${new Date().toLocaleDateString("fr-FR")}`, items, 8);
+      if ((await sharePng(blob, pngName(deck.name))) === "saved") toast("Image enregistrée dans les téléchargements.");
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "L'image n'a pas pu être créée.");
+    } finally {
+      setDrawing(false);
+    }
+  };
   // What the deck lacks goes to the wishlist in one go; a wish already there keeps its alert and its larger quantity.
   const lacking = [...new Map(lines.filter((l) => l.missing > 0 && l.card).map((l) => [l.key, l.missing])).entries()];
   const wantAll = () =>
@@ -277,8 +298,14 @@ export function DeckDetail() {
         <button className="btn" onClick={copy} disabled={total === 0}>
           Copier la liste
         </button>
+        <button className="btn" onClick={picture} disabled={total === 0 || drawing} title="Le deck en une image, à partager">
+          Image
+        </button>
         <button className="btn" onClick={() => setImporting(!importing)}>
           Importer
+        </button>
+        <button className="btn" disabled={copyDeck.isPending} onClick={() => copyDeck.mutate(deck, { onSuccess: (d) => (toast("Deck dupliqué."), go(`/decks/${d.id}`)), onError: fail })} title="Une copie de ce deck, pour essayer autre chose">
+          Dupliquer
         </button>
         {lacking.length > 0 && (
           <button className="btn" onClick={wantAll} disabled={wishAll.isPending} title="Ajoute à la wishlist les cartes qui manquent pour jouer ce deck">
@@ -323,10 +350,21 @@ export function DeckDetail() {
           <Money cents={cost} />
         </div>
         <div className="grow" />
-        {total > 0 && <Seg value={view} onChange={setView} options={[["cards", "Cartes"], ["stats", "Statistiques"]]} />}
       </div>
+      <div className="deck-tabs">
+        <Seg value={view} onChange={setView} options={[["cards", "Cartes"], ["stats", "Statistiques"], ["plans", "Plans de réserve"], ["games", "Parties"], ["versions", "Versions"], ["notes", "Notes"]]} />
+      </div>
+      {total > 0 && (view === "cards" || view === "stats") && <Legality deck={deck} cards={cards} />}
 
-      {view === "stats" && total > 0 ? (
+      {view === "games" ? (
+        <Games deckId={deck.id} />
+      ) : view === "plans" ? (
+        <Plans deck={deck} lines={lines} legends={legends} />
+      ) : view === "versions" ? (
+        <Versions deck={deck} cards={cards} write={write} />
+      ) : view === "notes" ? (
+        <Notes deck={deck} lines={lines} write={write} />
+      ) : view === "stats" && total > 0 ? (
         <>
           <DeckCharts lines={lines} />
           <HandTool key={deck.id} lines={lines} />
@@ -463,7 +501,10 @@ export function DeckDetail() {
                         <Thumb card={l.card} />
                         <span className="copies num">×{l.qty}</span>
                         <div className="foot">
-                          <span className="ellipsis">{l.name}</span>
+                          <span className="ellipsis" title={deck.cardNotes?.[l.name]}>
+                            {deck.cardNotes?.[l.name] && <span className="noted">✎ </span>}
+                            {l.name}
+                          </span>
                           {l.missing > 0 && <span className="lack" style={{ whiteSpace: "nowrap" }} title={`Il t'en manque ${l.missing} pour jouer ce deck`}>manque <span className="num">{l.missing}</span></span>}
                         </div>
                       </div>

@@ -34,6 +34,12 @@ avec le reflet des cartes foil. Un classeur s'exporte en image pour montrer ses 
 choix de l'illustration de chaque carte, courbe d'énergie par domaine, tirage de mains de départ et
 chances d'ouvrir sur une carte ou une famille de cartes, mulligan compris.
 
+Un deck est contrôlé selon les règles de tournoi (40 cartes, 12 runes, 3 champs de bataille,
+domaines de la légende, cartes bannies), s'exporte en une image, garde des versions à comparer et
+auxquelles revenir, des plans de réserve par adversaire et des notes. Les parties se notent en
+quelques touches et se lisent en bilan par adversaire, en commençant ou en second. La liste des
+decks montre les cartes que plusieurs decks se disputent.
+
 | Le deck | Ses statistiques |
 |---|---|
 | ![Deck](docs/screenshots/fr/deck.jpg) | ![Statistiques du deck](docs/screenshots/fr/deck-stats.jpg) |

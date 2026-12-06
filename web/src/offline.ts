@@ -46,7 +46,7 @@ export function warmList(cards: Card[]): string[] {
 /** What every screen starts from: kept at each visit at home, even for the screens not opened that day. */
 export const KEPT = [
   "/api/catalog", "/api/sets", "/api/market/summary", "/api/market/history?scope=all", "/api/movements?limit=12", "/api/movements?limit=500",
-  "/api/products", "/api/wishes", "/api/profit", "/api/watches", "/api/binders", "/api/decks", "/api/texts",
+  "/api/products", "/api/wishes", "/api/profit", "/api/watches", "/api/binders", "/api/decks", "/api/texts", "/api/deck-versions", "/api/deck-plans", "/api/games", "/api/bans",
 ];
 
 /** Starts the service worker (HTTPS only) and, once the catalogue is known, has it keep the thumbnails. */
