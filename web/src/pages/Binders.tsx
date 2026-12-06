@@ -12,6 +12,8 @@ import { pngName, sharePng, sheetPng } from "../sheet";
 import { printing, regional } from "./Wishlist";
 
 const SHOWN = 30;
+/** How long a page takes to turn; the same as the animation in styles.css. */
+const TURN_MS = 700;
 /** Pages offered, pockets across × down. */
 const GRIDS = [[2, 2], [3, 3], [4, 3], [4, 4], [5, 5], [6, 6]];
 
@@ -103,7 +105,19 @@ export function BinderDetail() {
   const pages = pageCount(binder?.cards.length ?? 0, size);
   const views = Math.ceil(pages / spread);
   const at = Math.min(view, views - 1);
-  const turn = (by: number) => setView(Math.max(0, Math.min(views - 1, at + by)));
+  // A page being turned: the view it leaves and the way it goes. The leaf lasts as long as its animation.
+  const [flip, setFlip] = useState<{ from: number; dir: 1 | -1 } | null>(null);
+  const turn = (by: number) => {
+    const next = Math.max(0, Math.min(views - 1, at + by));
+    if (next === at) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setFlip({ from: at, dir: next > at ? 1 : -1 });
+    setView(next);
+  };
+  useEffect(() => {
+    if (!flip) return;
+    const t = setTimeout(() => setFlip(null), TURN_MS);
+    return () => clearTimeout(t);
+  }, [flip]);
 
   // The arrow keys turn the pages, unless a field is being typed in.
   useEffect(() => {
@@ -209,6 +223,29 @@ export function BinderDetail() {
         )}
       </div>
     );
+  };
+
+  const sheet = (n: number, side: "l" | "r") => (
+    <div key={side} className={`book-page ${side}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+      {n >= 0 && n < pages ? pocketsOf(binder.cards, n, size).map(pocket) : null}
+    </div>
+  );
+  // The open book. While a page turns, a leaf carries the page that leaves on its front and the one that arrives on its back,
+  // over the two pages that do not move.
+  const leaves = () => {
+    const was = flip && flip.from !== at ? flip.from * spread : null;
+    if (was === null) return spread === 1 ? sheet(first, "l") : [sheet(first, "l"), sheet(first + 1, "r")];
+    const fwd = flip!.dir === 1;
+    const leaf = (front: React.ReactNode, rear: React.ReactNode) => (
+      <div key={`leaf-${was}-${first}`} className={`leaf ${fwd ? "fwd" : "back"}`} aria-hidden="true">
+        <div className="face">{front}</div>
+        {rear && <div className="face rear">{rear}</div>}
+      </div>
+    );
+    if (spread === 1) return [sheet(fwd ? first : was, "l"), leaf(sheet(fwd ? was : first, "l"), null)];
+    return fwd
+      ? [sheet(was, "l"), sheet(first + 1, "r"), leaf(sheet(was + 1, "r"), sheet(first, "l"))]
+      : [sheet(first, "l"), sheet(was + 1, "r"), leaf(sheet(was, "l"), sheet(first + 1, "r"))];
   };
 
   return (
@@ -374,11 +411,7 @@ export function BinderDetail() {
               touch.current = null;
             }}
           >
-            {Array.from({ length: spread }, (_, p) => (
-              <div key={p} className="book-page" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
-                {first + p < pages ? pocketsOf(binder.cards, first + p, size).map(pocket) : null}
-              </div>
-            ))}
+            {leaves()}
           </div>
           <div className="book-nav">
             <button className="btn" onClick={() => turn(-1)} disabled={at === 0} aria-label="Page précédente">
