@@ -117,6 +117,8 @@ export function Movers({ title, list }: { title: string; list: Mover[] }) {
   const { select } = useShell();
   const { cards } = useCards();
   const byKey = useMemo(() => new Map(cards.map((c) => [c.key, c])), [cards]);
+  // What one copy won or lost, whatever the number owned; the largest move first.
+  const moved = useMemo(() => [...list].sort((a, b) => Math.abs(b.price - b.prev) - Math.abs(a.price - a.prev)), [list]);
   return (
     <section className="block">
       <h2>{title}</h2>
@@ -125,7 +127,7 @@ export function Movers({ title, list }: { title: string; list: Mover[] }) {
       ) : (
         <table className="table">
           <tbody>
-            {list.map((m) => (
+            {moved.map((m) => (
               <tr key={m.key + m.finish} className="click" onClick={() => select(m.key)}>
                 <td className="mini-cell">
                   <Mini card={byKey.get(m.key)} />
@@ -143,7 +145,7 @@ export function Movers({ title, list }: { title: string; list: Mover[] }) {
                   {money(m.price)}
                 </td>
                 <td className="right">
-                  <Delta cents={m.delta} />
+                  <Delta cents={m.price - m.prev} />
                 </td>
               </tr>
             ))}
