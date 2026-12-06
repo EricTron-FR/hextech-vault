@@ -113,6 +113,14 @@ export function BinderDetail() {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setFlip({ from: at, dir: next > at ? 1 : -1 });
     setView(next);
   };
+  // The pictures of the pages before and after are asked for ahead, so a page never arrives blank.
+  const around = (binder?.cards ?? []).slice(Math.max(0, (at - 1) * spread * size), (at + 2) * spread * size).join();
+  useEffect(() => {
+    for (const k of around ? around.split(",") : []) {
+      const c = byKey.get(k);
+      if (c && (c.thumb || c.img)) new Image().src = c.thumb || c.img;
+    }
+  }, [around, byKey]);
   useEffect(() => {
     if (!flip) return;
     const t = setTimeout(() => setFlip(null), TURN_MS);
@@ -225,27 +233,28 @@ export function BinderDetail() {
     );
   };
 
-  const sheet = (n: number, side: "l" | "r") => (
-    <div key={side} className={`book-page ${side}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+  const sheet = ([n, role]: [number, string]) => (
+    <div key={n} className={`book-page ${spread === 2 && n % 2 ? "r" : "l"} ${role}`} style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {n >= 0 && n < pages ? pocketsOf(binder.cards, n, size).map(pocket) : null}
     </div>
   );
-  // The open book. While a page turns, a leaf carries the page that leaves on its front and the one that arrives on its back,
-  // over the two pages that do not move.
+  // The open book. While a page turns, the pages that leave stay on screen: one lies still under the leaf ("cover"), one
+  // stands up to the spine ("out"), then the page that arrives lies down from the spine ("in"). Each page keeps its
+  // element from start to end (its key is its number), so no picture is drawn again when the turn is over.
   const leaves = () => {
     const was = flip && flip.from !== at ? flip.from * spread : null;
-    if (was === null) return spread === 1 ? sheet(first, "l") : [sheet(first, "l"), sheet(first + 1, "r")];
-    const fwd = flip!.dir === 1;
-    const leaf = (front: React.ReactNode, rear: React.ReactNode) => (
-      <div key={`leaf-${was}-${first}`} className={`leaf ${fwd ? "fwd" : "back"}`} aria-hidden="true">
-        <div className="face">{front}</div>
-        {rear && <div className="face rear">{rear}</div>}
-      </div>
-    );
-    if (spread === 1) return [sheet(fwd ? first : was, "l"), leaf(sheet(fwd ? was : first, "l"), null)];
-    return fwd
-      ? [sheet(was, "l"), sheet(first + 1, "r"), leaf(sheet(was + 1, "r"), sheet(first, "l"))]
-      : [sheet(first, "l"), sheet(was + 1, "r"), leaf(sheet(was, "l"), sheet(first + 1, "r"))];
+    const fwd = flip?.dir === 1;
+    const shown: [number, string][] =
+      was === null
+        ? Array.from({ length: spread }, (_, p) => [first + p, ""])
+        : spread === 1
+          ? fwd
+            ? [[first, ""], [was, "leaf out"]]
+            : [[was, ""], [first, "leaf in"]]
+          : fwd
+            ? [[was, "cover at-l"], [was + 1, "leaf out at-r"], [first, "leaf in at-l"], [first + 1, ""]]
+            : [[was, "leaf out at-l"], [was + 1, "cover at-r"], [first, ""], [first + 1, "leaf in at-r"]];
+    return shown.sort((x, y) => x[0] - y[0]).map(sheet);
   };
 
   return (

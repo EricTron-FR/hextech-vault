@@ -754,19 +754,32 @@ a:hover { color: var(--accent); }
 .book:not(.single)::before { content: ""; position: absolute; z-index: 4; left: 50%; top: 7%; bottom: 7%; width: 18px; transform: translateX(-50%); pointer-events: none;
   background: linear-gradient(180deg, #f1f3f7, #8f98a8 45%, #4d5463) center / 18px 6px no-repeat, linear-gradient(180deg, #f1f3f7, #8f98a8 45%, #4d5463) center top / 18px 6px no-repeat, linear-gradient(180deg, #f1f3f7, #8f98a8 45%, #4d5463) center bottom / 18px 6px no-repeat;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); border-radius: 3px; }
-.leaf { position: absolute; z-index: 3; top: 0; bottom: 0; width: 50%; transform-style: preserve-3d; pointer-events: none; animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.45, 0.05, 0.3, 1); animation-fill-mode: both; }
-.leaf.fwd { left: 50%; transform-origin: left center; animation-name: leaf-fwd; }
-.leaf.back { left: 0; transform-origin: right center; animation-name: leaf-back; }
-.leaf .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.leaf .face.rear { transform: rotateY(180deg); }
-.leaf .face > .book-page { height: 100%; margin: 0; }
+/* Every page lies in the one row of the book: the pages of a turn stack in the same cell, and the tallest gives the height. */
+.book .book-page { grid-row: 1; grid-column: 1; }
+.book:not(.single) .book-page.r { grid-column: 2; }
+.book-page.cover, .book-page.leaf { pointer-events: none; }
+.book.single .book-page.leaf { transform-origin: left center; }
+.book-page.cover { z-index: 2; }
+/* Two halves of one turn: the page stands up to the spine and vanishes, then the next one appears there and lies down.
+   No back face and no nested 3D, which some browsers flatten. */
+.book-page.leaf { z-index: 3; animation-duration: 0.7s; animation-timing-function: linear; animation-fill-mode: both; }
+.leaf.at-r { transform-origin: left center; }
+.leaf.at-l { transform-origin: right center; }
+.leaf.out.at-r { animation-name: turn-out-r; }
+.leaf.out.at-l { animation-name: turn-out-l; }
+.leaf.in.at-l { animation-name: turn-in-l; }
+.leaf.in.at-r { animation-name: turn-in-r; }
+.book.single .leaf.out { animation-name: leaf-out; animation-timing-function: ease-in; }
+.book.single .leaf.in { animation-name: leaf-in; animation-timing-function: ease-out; }
 /* The page darkens as it stands up, and lights up again as it lies down. */
-.leaf .face::after { content: ""; position: absolute; inset: 0; border-radius: 6px; background: #000; opacity: 0; animation: leaf-shade 0.7s ease-in-out both; }
-.book.single .leaf { width: 100%; left: 0; transform-origin: left center; }
-.book.single .leaf.fwd { animation-name: leaf-out; }
-.book.single .leaf.back { animation-name: leaf-in; }
-@keyframes leaf-fwd { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
-@keyframes leaf-back { from { transform: rotateY(0); } to { transform: rotateY(180deg); } }
+.leaf::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: 0; pointer-events: none; animation-duration: 0.7s; animation-timing-function: linear; animation-fill-mode: both; }
+.leaf.out::after { animation-name: shade-out; }
+.leaf.in::after { animation-name: shade-in; }
+@keyframes turn-out-r { 0% { transform: rotateY(0); animation-timing-function: ease-in; } 50% { transform: rotateY(-90deg); visibility: visible; } 50.01%, 100% { transform: rotateY(-90deg); visibility: hidden; } }
+@keyframes turn-out-l { 0% { transform: rotateY(0); animation-timing-function: ease-in; } 50% { transform: rotateY(90deg); visibility: visible; } 50.01%, 100% { transform: rotateY(90deg); visibility: hidden; } }
+@keyframes turn-in-l { 0%, 50% { transform: rotateY(90deg); visibility: hidden; } 50.01% { transform: rotateY(90deg); visibility: visible; animation-timing-function: ease-out; } 100% { transform: rotateY(0); visibility: visible; } }
+@keyframes turn-in-r { 0%, 50% { transform: rotateY(-90deg); visibility: hidden; } 50.01% { transform: rotateY(-90deg); visibility: visible; animation-timing-function: ease-out; } 100% { transform: rotateY(0); visibility: visible; } }
 @keyframes leaf-out { from { transform: rotateY(0); } 85% { opacity: 1; } to { transform: rotateY(-105deg); opacity: 0; } }
 @keyframes leaf-in { from { transform: rotateY(-105deg); opacity: 0; } 15% { opacity: 1; } to { transform: rotateY(0); } }
-@keyframes leaf-shade { 50% { opacity: 0.45; } }
+@keyframes shade-out { 0% { opacity: 0; } 50%, 100% { opacity: 0.5; } }
+@keyframes shade-in { 0%, 50% { opacity: 0.5; } 100% { opacity: 0; } }
