@@ -1,0 +1,598 @@
+{
+ "links": {
+  "019cfc3b-03d6-74cf-adec-1dce41f631eb": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653136,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653136"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847523,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847523&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 344328,
+    "url": "https://www.cardtrader.com/en/cards/344328?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151480,
+    "url": "https://af.cardnexus.link/7018965/cn/151480"
+   }
+  },
+  "019d17a1-2723-733a-a21e-4630e4370046": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 680296,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F680296"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 874121,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=874121&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 375019,
+    "url": "https://www.cardtrader.com/en/cards/375019?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "01a1590f-ff29-7725-8d70-5b181be646c0": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 660171,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F660171"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847473,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847473&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345470,
+    "url": "https://www.cardtrader.com/en/cards/345470?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151423,
+    "url": "https://af.cardnexus.link/7018965/cn/151423"
+   }
+  },
+  "01a1590f-ff1d-752e-954f-cd531182d071": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 660169,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F660169"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847471,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847471&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345468,
+    "url": "https://www.cardtrader.com/en/cards/345468?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151421,
+    "url": "https://af.cardnexus.link/7018965/cn/151421"
+   }
+  },
+  "01a1590f-ff2c-797d-b811-a10074719e7b": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 662994,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F662994"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847474,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847474&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345471,
+    "url": "https://www.cardtrader.com/en/cards/345471?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151424,
+    "url": "https://af.cardnexus.link/7018965/cn/151424"
+   }
+  },
+  "01a1590f-ff26-73b9-8d80-55e93ffbccd9": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 660170,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F660170"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847472,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847472&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345469,
+    "url": "https://www.cardtrader.com/en/cards/345469?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151422,
+    "url": "https://af.cardnexus.link/7018965/cn/151422"
+   }
+  },
+  "01a1590f-ff50-71ef-9356-7e21be176f4e": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 663004,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F663004"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 855694,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=855694&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 355461,
+    "url": "https://www.cardtrader.com/en/cards/355461?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "019cfc3b-03d6-7613-be34-245b185dd7c1": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 652771,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F652771"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 845712,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=845712&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345173,
+    "url": "https://www.cardtrader.com/en/cards/345173?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151160,
+    "url": "https://af.cardnexus.link/7018965/cn/151160"
+   }
+  },
+  "019cfc3b-03d6-7646-8e9a-339e6e7df6c7": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 652771,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F652771"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 845712,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=845712&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345173,
+    "url": "https://www.cardtrader.com/en/cards/345173?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151160,
+    "url": "https://af.cardnexus.link/7018965/cn/151160"
+   }
+  },
+  "019cfd21-6630-7567-a45a-ee561869065a": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 662914,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F662914"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 856116,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=856116&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 353793,
+    "url": "https://www.cardtrader.com/en/cards/353793?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151897,
+    "url": "https://af.cardnexus.link/7018965/cn/151897"
+   }
+  },
+  "019cfc3b-03d1-7eb9-b5d5-588deb7bd4a7": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 652778,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F652778"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 845887,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=845887&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345180,
+    "url": "https://www.cardtrader.com/en/cards/345180?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151199,
+    "url": "https://af.cardnexus.link/7018965/cn/151199"
+   }
+  },
+  "019cfc3b-03d4-720d-baff-ee07cb49f1cb": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653053,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653053"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847455,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847455&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345454,
+    "url": "https://www.cardtrader.com/en/cards/345454?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151404,
+    "url": "https://af.cardnexus.link/7018965/cn/151404"
+   }
+  },
+  "019d1747-ffa1-7ced-9bc2-44f2a2cd8cab": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 662891,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F662891"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 855678,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=855678&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 353812,
+    "url": "https://www.cardtrader.com/en/cards/353812?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151879,
+    "url": "https://af.cardnexus.link/7018965/cn/151879"
+   }
+  },
+  "019da5bc-9b97-7a16-bcca-e9b59e71c8d1": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 689170,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F689170"
+   },
+   "cardmarket": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 377517,
+    "url": "https://www.cardtrader.com/en/cards/377517?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "019da5bc-cf0b-75a0-87fb-f7c9d4e8fc81": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 669254,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F669254"
+   },
+   "cardmarket": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardtrader": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "019cfc3b-03d4-737d-98d4-0f28fa2fe24f": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653073,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653073"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847479,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847479&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345476,
+    "url": "https://www.cardtrader.com/en/cards/345476?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151430,
+    "url": "https://af.cardnexus.link/7018965/cn/151430"
+   }
+  },
+  "019f6006-21fe-70bf-80d1-c34a4250171a": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 664567,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F664567"
+   },
+   "cardmarket": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardtrader": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "019cfc3b-03d4-7390-99a6-2268dc121100": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653073,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653073"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847479,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847479&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345476,
+    "url": "https://www.cardtrader.com/en/cards/345476?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151430,
+    "url": "https://af.cardnexus.link/7018965/cn/151430"
+   }
+  },
+  "019cfc3b-03d4-7636-85ce-dab9935d4d54": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653101,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653101"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847507,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847507&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345504,
+    "url": "https://www.cardtrader.com/en/cards/345504?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 151461,
+    "url": "https://af.cardnexus.link/7018965/cn/151461"
+   }
+  },
+  "019cfc3b-03d4-7659-ab51-357ebef57c1a": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 653102,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F653102"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 847508,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=847508&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 345505,
+    "url": "https://www.cardtrader.com/en/cards/345505?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "01a1590f-ff72-7c95-aad7-e31964cdb55d": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 695876,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F695876"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 886236,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=886236&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 379388,
+    "url": "https://www.cardtrader.com/en/cards/379388?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 169955,
+    "url": "https://af.cardnexus.link/7018965/cn/169955"
+   }
+  },
+  "01a1590f-ff76-7c26-b8bd-18f9fb1ae291": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 695875,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F695875"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 886238,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=886238&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 379388,
+    "url": "https://www.cardtrader.com/en/cards/379388?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 169955,
+    "url": "https://af.cardnexus.link/7018965/cn/169955"
+   }
+  },
+  "01a1590a-3240-70e9-a055-b679e444c343": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 702608,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F702608"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 888482,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=888482&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 408932,
+    "url": "https://www.cardtrader.com/en/cards/408932?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "01a0f3ce-ea9d-77e1-8144-032477a1caf1": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 722276,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F722276"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 917208,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=917208&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 415668,
+    "url": "https://www.cardtrader.com/en/cards/415668?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 261594,
+    "url": "https://af.cardnexus.link/7018965/cn/261594"
+   }
+  },
+  "01a0f3ce-ea7f-7f0b-9b9e-949e8ba22a2d": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 722276,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F722276"
+   },
+   "cardmarket": {
+    "available": true,
+    "productId": 917208,
+    "url": "https://www.cardmarket.com/en/Riftbound/Products?idProduct=917208&language=1"
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 415668,
+    "url": "https://www.cardtrader.com/en/cards/415668?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": true,
+    "productId": 261594,
+    "url": "https://af.cardnexus.link/7018965/cn/261594"
+   }
+  },
+  "019da584-8b47-7dc9-83c1-544b4eb30967": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 689178,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F689178"
+   },
+   "cardmarket": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardtrader": {
+    "available": true,
+    "productId": 377518,
+    "url": "https://www.cardtrader.com/en/cards/377518?share_code=openrift"
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  },
+  "019da5ac-fbc9-714d-b6c2-3505305416d9": {
+   "tcgplayer": {
+    "available": true,
+    "productId": 669265,
+    "url": "https://partner.tcgplayer.com/openrift?u=https%3A%2F%2Fwww.tcgplayer.com%2Fproduct%2F669265"
+   },
+   "cardmarket": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardtrader": {
+    "available": false,
+    "productId": null,
+    "url": null
+   },
+   "cardnexus": {
+    "available": false,
+    "productId": null,
+    "url": null
+   }
+  }
+ }
+}

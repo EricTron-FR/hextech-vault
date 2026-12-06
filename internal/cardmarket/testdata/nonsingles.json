@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "createdAt": "2026-12-04T12:40:40+0100",
+ "products": [
+  {
+   "idProduct": 845721,
+   "name": "Origins Booster Box",
+   "idCategory": 1657,
+   "categoryName": "Riftbound Display",
+   "idExpansion": 6286,
+   "idMetacard": 0,
+   "dateAdded": "2025-08-28 14:25:13"
+  },
+  {
+   "idProduct": 845793,
+   "name": "Proving Grounds",
+   "idCategory": 1660,
+   "categoryName": "Riftbound Riftbound Box Sets",
+   "idExpansion": 6289,
+   "idMetacard": 0,
+   "dateAdded": "2025-08-29 14:03:12"
+  }
+ ]
+}

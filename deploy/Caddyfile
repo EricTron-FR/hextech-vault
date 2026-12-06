@@ -1,0 +1,24 @@
+# HTTPS local : Caddy signe lui-même le certificat (autorité locale, gardée dans ./caddy/data).
+# Les ports 80 et 443 de la Raspberry sont pris par Pi-hole, d'où le 4443.
+{
+	auto_https disable_redirects
+	skip_install_trust
+	# Une adresse IP n'envoie pas de nom au serveur : sans ceci, Caddy ne sait pas quel certificat présenter.
+	default_sni {$LAN_IP:127.0.0.1}
+}
+
+# LAN_IP, LAN_NAME et LAN_HOST viennent de deploy/.env (voir .env.example).
+https://{$LAN_IP:127.0.0.1}:4443, https://{$LAN_NAME:riftbound.home}:4443, https://{$LAN_HOST:raspberrypi.local}:4443 {
+	tls internal
+
+	# Le certificat racine à installer une fois sur chaque appareil.
+	handle /racine.crt {
+		root * /data/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		file_server
+	}
+	handle {
+		reverse_proxy app:4002
+	}
+}

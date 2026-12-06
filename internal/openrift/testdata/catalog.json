@@ -1,0 +1,1880 @@
+{
+ "sets": [
+  {
+   "id": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "slug": "OGS",
+   "name": "Proving Grounds",
+   "releases": {
+    "EN": {
+     "releasedAt": "2025-10-31",
+     "precision": "day"
+    },
+    "FR": {
+     "releasedAt": "2026-05-29",
+     "precision": "day"
+    },
+    "KR": {
+     "releasedAt": "2026-09-18",
+     "precision": "day"
+    },
+    "SC": {
+     "releasedAt": "2025-08-01",
+     "precision": "day"
+    },
+    "TC": {
+     "releasedAt": null,
+     "precision": null
+    }
+   },
+   "setType": "supplemental"
+  },
+  {
+   "id": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "slug": "OGN",
+   "name": "Origins",
+   "releases": {
+    "EN": {
+     "releasedAt": "2025-10-31",
+     "precision": "day"
+    },
+    "FR": {
+     "releasedAt": "2026-05-29",
+     "precision": "day"
+    },
+    "KR": {
+     "releasedAt": "2026-09-18",
+     "precision": "day"
+    },
+    "SC": {
+     "releasedAt": "2025-08-01",
+     "precision": "day"
+    },
+    "TC": {
+     "releasedAt": "2026-08-07",
+     "precision": "day"
+    }
+   },
+   "setType": "main"
+  },
+  {
+   "id": "019cfd6f-067b-768c-a586-b8f9547ad455",
+   "slug": "UNL",
+   "name": "Unleashed",
+   "releases": {
+    "EN": {
+     "releasedAt": "2026-05-08",
+     "precision": "day"
+    },
+    "FR": {
+     "releasedAt": "2026-07-24",
+     "precision": "day"
+    },
+    "SC": {
+     "releasedAt": "2026-04-10",
+     "precision": "day"
+    }
+   },
+   "setType": "main"
+  },
+  {
+   "id": "019e8402-76bd-7db2-81db-e1600bba745b",
+   "slug": "RAD",
+   "name": "Radiance",
+   "releases": {
+    "EN": {
+     "releasedAt": "2026-10-23",
+     "precision": "day"
+    },
+    "FR": {
+     "releasedAt": "2026-10-23",
+     "precision": "day"
+    },
+    "SC": {
+     "releasedAt": "2026-10-23",
+     "precision": "day"
+    }
+   },
+   "setType": "main"
+  }
+ ],
+ "cards": {
+  "019cfc3b-038a-7c0c-a76c-e0a5e2f46b18": {
+   "slug": "annie-fiery",
+   "name": "Annie, Fiery",
+   "types": [
+    "unit"
+   ],
+   "superTypes": [
+    "champion"
+   ],
+   "domains": [
+    "fury"
+   ],
+   "tokenCardIds": [],
+   "might": 4,
+   "energy": 5,
+   "power": 1,
+   "keywords": [],
+   "tags": [
+    "Annie",
+    "Noxus"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGS"
+   ]
+  },
+  "019d97e6-aa60-7205-9a57-fb87e064580c": {
+   "slug": "buff",
+   "name": "Buff",
+   "types": [
+    "other"
+   ],
+   "superTypes": [
+    "token"
+   ],
+   "domains": [
+    "colorless"
+   ],
+   "tokenCardIds": [],
+   "might": null,
+   "energy": null,
+   "power": null,
+   "keywords": [],
+   "tags": [],
+   "mightBonus": 1,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGN",
+    "RAD",
+    "SFD",
+    "UNL"
+   ]
+  },
+  "019cfc3b-038a-7ea9-9009-8ef594b67b64": {
+   "slug": "blazing-scorcher",
+   "name": "Blazing Scorcher",
+   "types": [
+    "unit"
+   ],
+   "superTypes": [],
+   "domains": [
+    "fury"
+   ],
+   "tokenCardIds": [],
+   "might": 5,
+   "energy": 5,
+   "power": null,
+   "keywords": [
+    "Accelerate"
+   ],
+   "tags": [
+    "Noxus",
+    "Dragon"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGN"
+   ]
+  },
+  "019cfc3b-0387-7b61-be7a-edfadddd1879": {
+   "slug": "fury-rune",
+   "name": "Fury Rune",
+   "types": [
+    "rune"
+   ],
+   "superTypes": [
+    "basic"
+   ],
+   "domains": [
+    "fury"
+   ],
+   "tokenCardIds": [],
+   "might": null,
+   "energy": null,
+   "power": null,
+   "keywords": [],
+   "tags": [],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGN",
+    "RAD",
+    "SFD",
+    "UNL",
+    "VEN"
+   ]
+  },
+  "019cfc3b-0389-73e1-9520-ca66a3480a7e": {
+   "slug": "nine-tailed-fox",
+   "name": "Nine-Tailed Fox",
+   "types": [
+    "legend"
+   ],
+   "superTypes": [],
+   "domains": [
+    "calm",
+    "mind"
+   ],
+   "tokenCardIds": [],
+   "might": null,
+   "energy": null,
+   "power": null,
+   "keywords": [],
+   "tags": [
+    "Ahri"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [
+    {
+     "language": "EN",
+     "correctedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+     "correctedEffectText": null,
+     "source": "Official card gallery",
+     "sourceUrl": "https://playriftbound.com/en-us/card-gallery/",
+     "effectiveDate": "2026-03-05"
+    }
+   ],
+   "bans": [],
+   "numberedSetSlugs": [
+    "KDA",
+    "OGN"
+   ]
+  },
+  "019cfc3b-0389-7392-9ecd-44e5cc421230": {
+   "slug": "fortified-position",
+   "name": "Fortified Position",
+   "types": [
+    "battlefield"
+   ],
+   "superTypes": [],
+   "domains": [
+    "colorless"
+   ],
+   "tokenCardIds": [],
+   "might": null,
+   "energy": null,
+   "power": null,
+   "keywords": [
+    "Shield"
+   ],
+   "tags": [],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGN"
+   ]
+  },
+  "019cfda1-f589-79dd-be4f-3d9af3e6313c": {
+   "slug": "bird",
+   "name": "Bird",
+   "types": [
+    "unit"
+   ],
+   "superTypes": [
+    "token"
+   ],
+   "domains": [
+    "colorless"
+   ],
+   "tokenCardIds": [],
+   "might": 1,
+   "energy": null,
+   "power": null,
+   "keywords": [
+    "Deflect"
+   ],
+   "tags": [
+    "Bird"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "RAD",
+    "SGN",
+    "UNL"
+   ]
+  },
+  "01a0f3cb-7745-7faa-85cd-db7702c2cc4a": {
+   "slug": "amateur-demolitionist",
+   "name": "Amateur Demolitionist",
+   "types": [
+    "unit"
+   ],
+   "superTypes": [],
+   "domains": [
+    "fury"
+   ],
+   "tokenCardIds": [
+    "01a0f936-1cf8-71e9-883a-125021a95e44"
+   ],
+   "might": 1,
+   "energy": 2,
+   "power": null,
+   "keywords": [
+    "Deploy"
+   ],
+   "tags": [
+    "Bandle City",
+    "Yordle"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [],
+   "bans": [],
+   "numberedSetSlugs": [
+    "RAD"
+   ]
+  },
+  "019cfc3b-038a-7e54-90c3-34a262a17bea": {
+   "slug": "dark-child-starter",
+   "name": "Dark Child, Starter",
+   "types": [
+    "legend"
+   ],
+   "superTypes": [],
+   "domains": [
+    "fury",
+    "chaos"
+   ],
+   "tokenCardIds": [],
+   "might": null,
+   "energy": null,
+   "power": null,
+   "keywords": [],
+   "tags": [
+    "Annie"
+   ],
+   "mightBonus": null,
+   "maxCopiesOverride": null,
+   "additionalLegendCount": null,
+   "errata": [
+    {
+     "language": "EN",
+     "correctedRulesText": "At the end of your turn, ready up to 2 runes.",
+     "correctedEffectText": null,
+     "source": "Origins Card Errata",
+     "sourceUrl": "https://riftbound.leagueoflegends.com/en-us/news/rules-and-releases/riftbound-origins-card-errata/",
+     "effectiveDate": "2025-10-21"
+    }
+   ],
+   "bans": [],
+   "numberedSetSlugs": [
+    "OGS"
+   ]
+  }
+ },
+ "printings": {
+  "019cfc3b-03d6-74cf-adec-1dce41f631eb": {
+   "shortCode": "OGS-001",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "epic",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "03678a34-c684-4954-a811-e8462ab2a281"
+    }
+   ],
+   "artist": "Polar Engine Studio",
+   "publicCode": "OGS-001/024",
+   "printedRulesText": "Your spells and abilities deal 1 Bonus Damage. _(Each instance of damage they deal is increased by 1.)_",
+   "printedEffectText": null,
+   "flavorText": "“I never play with matches.”",
+   "printedName": "Annie, Fiery",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 1,
+   "cardId": "019cfc3b-038a-7c0c-a76c-e0a5e2f46b18",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019d17a1-2723-733a-a21e-4630e4370046": {
+   "shortCode": "OGS-001",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "epic",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "019d20c0-f11b-7f6d-8b2e-44fc2e2340db"
+    }
+   ],
+   "artist": "Polar Engine Studio",
+   "publicCode": "OGS-001/024",
+   "printedRulesText": "Your spells and abilities deal 1 Bonus Damage. _(Each instance of damage they deal is increased by 1.)_",
+   "printedEffectText": null,
+   "flavorText": "“I never play with matches.”",
+   "printedName": "Annie, Fiery",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 2,
+   "cardId": "019cfc3b-038a-7c0c-a76c-e0a5e2f46b18",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [
+    {
+     "channel": "nexus-sfd"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a0204a-2504-72c1-8302-91cd739e27bc",
+     "label": "Khasino 2025-12 24:15",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=1455s"
+    },
+    {
+     "id": "01a0204a-2531-7830-8ef1-787f76174d45",
+     "label": "Khasino 2026-05 16:39",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=999s"
+    },
+    {
+     "id": "01a0204a-256b-7f92-9298-a191627ad320",
+     "label": "Khasino 2026-08 06:04",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=364s"
+    }
+   ]
+  },
+  "01a1590f-ff29-7725-8d70-5b181be646c0": {
+   "faceId": "019da2c8-99ea-765e-93c8-c904e74a47bf",
+   "shortCode": "OGN",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019f3e9c-7b58-71e5-853d-6e166942ca41"
+    }
+   ],
+   "artist": "League Splash Team",
+   "publicCode": "OGN",
+   "printedRulesText": "A unit may have no more than one buff at a time.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Buff",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 54,
+   "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c",
+   "size": "standard",
+   "comment": "Also called \"Recruit (ZN)\".",
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019cfc3b-03d7-71aa-b36e-00ace1fc6935",
+    "shortCode": "OGN-273",
+    "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "6555263a-efc8-4627-a95f-10cce05cd32d"
+     }
+    ],
+    "artist": "Fortiche Production",
+    "publicCode": "OGN-273/298",
+    "printedRulesText": null,
+    "printedEffectText": null,
+    "flavorText": "“We are the future.”",
+    "printedName": "Recruit",
+    "printedYear": 2025,
+    "language": "EN",
+    "canonicalRank": 582,
+    "cardId": "019cfc3b-0389-7811-a301-50fab18b396d"
+   }
+  },
+  "01a1590f-ff1d-752e-954f-cd531182d071": {
+   "faceId": "019da2c8-99ea-765e-93c8-c904e74a47bf",
+   "shortCode": "OGN",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019f3e9c-7b58-71e5-853d-6e166942ca41"
+    }
+   ],
+   "artist": "League Splash Team",
+   "publicCode": "OGN",
+   "printedRulesText": "A unit may have no more than one buff at a time.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Buff",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 55,
+   "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c",
+   "size": "standard",
+   "comment": "Also called \"Recruit (ZH)\" or \"Recruit v2\".",
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019cfc3b-03d7-7186-a51c-14c65da2bac8",
+    "shortCode": "OGN-271",
+    "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "e63aaab2-bc77-406e-9346-b3095acd20d9"
+     }
+    ],
+    "artist": "Six More Vodka",
+    "publicCode": "OGN-271/298",
+    "printedRulesText": null,
+    "printedEffectText": null,
+    "flavorText": "“To strike against any of us is to strike against all of us!”",
+    "printedName": "Recruit",
+    "printedYear": 2025,
+    "language": "EN",
+    "canonicalRank": 580,
+    "cardId": "019cfc3b-0389-7811-a301-50fab18b396d"
+   }
+  },
+  "01a1590f-ff2c-797d-b811-a10074719e7b": {
+   "faceId": "019da2c8-99ea-765e-93c8-c904e74a47bf",
+   "shortCode": "OGN",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019f3e9c-7b58-71e5-853d-6e166942ca41"
+    }
+   ],
+   "artist": "League Splash Team",
+   "publicCode": "OGN",
+   "printedRulesText": "A unit may have no more than one buff at a time.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Buff",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 56,
+   "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019cfc3b-03d4-72c3-a8d2-def8502abe0f",
+    "shortCode": "OGN-274",
+    "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "eeaf79bf-0dba-4b5d-b469-9ae2f2a92445"
+     }
+    ],
+    "artist": "Envar Studio",
+    "publicCode": "OGN-274/298",
+    "printedRulesText": "[Temporary] _(Kill me at the start of your Beginning Phase, before scoring.)_",
+    "printedEffectText": null,
+    "flavorText": "Dreams rarely linger, but the dreamer is still changed.",
+    "printedName": "Sprite",
+    "printedYear": 2025,
+    "language": "EN",
+    "canonicalRank": 583,
+    "cardId": "019cfc3b-0389-7823-8056-2e560d0581bb"
+   }
+  },
+  "01a1590f-ff26-73b9-8d80-55e93ffbccd9": {
+   "faceId": "019da2c8-99ea-765e-93c8-c904e74a47bf",
+   "shortCode": "OGN",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019f3e9c-7b58-71e5-853d-6e166942ca41"
+    }
+   ],
+   "artist": "League Splash Team",
+   "publicCode": "OGN",
+   "printedRulesText": "A unit may have no more than one buff at a time.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Buff",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 57,
+   "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c",
+   "size": "standard",
+   "comment": "Also called \"Recruit (NX)\" or \"Recruit v3\".",
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019cfc3b-03d7-7198-9566-b7bd2a9a6405",
+    "shortCode": "OGN-272",
+    "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "e5d891c4-e517-4f2a-8dff-a7a2dd9577ef"
+     }
+    ],
+    "artist": "Six More Vodka",
+    "publicCode": "OGN-272/298",
+    "printedRulesText": null,
+    "printedEffectText": null,
+    "flavorText": "“Few earn the right to call themselves Trifarian.”",
+    "printedName": "Recruit",
+    "printedYear": 2025,
+    "language": "EN",
+    "canonicalRank": 581,
+    "cardId": "019cfc3b-0389-7811-a301-50fab18b396d"
+   }
+  },
+  "01a1590f-ff50-71ef-9356-7e21be176f4e": {
+   "faceId": "019da2ae-1077-772f-96d1-c880a9447bf7",
+   "shortCode": "OGN",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "altart",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "019da2bf-1d23-79df-991d-36cdf252d941"
+    }
+   ],
+   "artist": "League Splash Team",
+   "publicCode": "OGN",
+   "printedRulesText": "A unit may have no more than one buff at a time.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Buff",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 59,
+   "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c",
+   "size": "standard",
+   "comment": "The art shows the Riot fist bump in the background. A buff on both faces: parallel foil with the promo stamp on the front, plain non-foil on the back.",
+   "distributionChannels": [
+    {
+     "channel": "riot"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-a9a8-7b66-a00a-0333116f1c64",
+     "label": "Khasino 2025-12 13:28",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=808s"
+    },
+    {
+     "id": "01a02049-a9d7-7308-b276-eb3c24ee6ac6",
+     "label": "Khasino 2026-05 06:05",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=365s"
+    },
+    {
+     "id": "01a02049-aa03-7e87-b0b7-cb54c7b692db",
+     "label": "Khasino 2026-08 03:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=189s"
+    }
+   ],
+   "side2": {
+    "faceId": "01a1590f-fefa-700a-bdb6-11030874003c",
+    "shortCode": "OGN",
+    "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+    "rarity": "common",
+    "artVariant": "altart",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [
+     "promo"
+    ],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "019da2bf-1d23-79df-991d-36cdf252d941"
+     }
+    ],
+    "artist": "League Splash Team",
+    "publicCode": "OGN",
+    "printedRulesText": "A unit may have no more than one buff at a time.",
+    "printedEffectText": null,
+    "flavorText": null,
+    "printedName": "Buff",
+    "printedYear": 2025,
+    "language": "EN",
+    "canonicalRank": 58,
+    "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c"
+   }
+  },
+  "019cfc3b-03d6-7613-be34-245b185dd7c1": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "8b9cbb13-0e23-4cc3-9ad6-b02b0b4c6b48"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 60,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "hasFoilTwin": true
+  },
+  "019cfc3b-03d6-7646-8e9a-339e6e7df6c7": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "8b9cbb13-0e23-4cc3-9ad6-b02b0b4c6b48"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 61,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019cfd21-6630-7567-a45a-ee561869065a": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "019d1c00-438b-7f33-b00c-65272e615e00"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 62,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": "Better foiling than the non-promo version (parallax).",
+   "distributionChannels": [
+    {
+     "channel": "nexus-ogn"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-b4d3-7e12-8c9f-e2a8311f8bbf",
+     "label": "Khasino 2025-12 08:31",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=511s"
+    },
+    {
+     "id": "01a02049-b503-7c82-b766-657f593838e9",
+     "label": "Khasino 2026-05 05:07",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=307s"
+    },
+    {
+     "id": "01a02049-b535-7809-a8a5-bcc86ec6fe51",
+     "label": "Khasino 2026-08 03:29",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=209s"
+    }
+   ]
+  },
+  "019cfc3b-03d1-7eb9-b5d5-588deb7bd4a7": {
+   "shortCode": "OGN-007a",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "showcase",
+   "artVariant": "altart",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "48bf20fa-b0c7-40fb-85e8-75577b008025"
+    }
+   ],
+   "artist": "Fairfoul",
+   "publicCode": "OGN-007a/298",
+   "printedRulesText": null,
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Fury Rune",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 74,
+   "cardId": "019cfc3b-0387-7b61-be7a-edfadddd1879",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019cfc3b-03d4-720d-baff-ee07cb49f1cb": {
+   "shortCode": "OGN-255",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "01a0f6db-d319-7aff-b602-2242ed66a8f4"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-255/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 539,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019d1747-ffa1-7ced-9bc2-44f2a2cd8cab": {
+   "shortCode": "OGN-255",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "019d1749-518a-7371-87de-d51c443a5fef"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-255/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 540,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": "Better foiling than the non-promo version (parallax).",
+   "distributionChannels": [
+    {
+     "channel": "release-ogn"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-ad37-7646-9a25-66625440d5a7",
+     "label": "Khasino 2025-12 07:16",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=436s"
+    },
+    {
+     "id": "01a02049-ad68-7e2e-96f2-a62f8c373bcc",
+     "label": "Khasino 2026-05 04:48",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=288s"
+    },
+    {
+     "id": "01a02049-ad96-7a2a-88da-95b56446a7aa",
+     "label": "Khasino 2026-08 03:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=189s"
+    }
+   ]
+  },
+  "019da5bc-9b97-7a16-bcca-e9b59e71c8d1": {
+   "shortCode": "OGN-255",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "metal",
+   "images": [
+    {
+     "imageId": "01a18479-bf8f-703a-a012-ef59c43f960b"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-255/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 541,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [
+    {
+     "channel": "regional-qualifier-ogn-prize-wall"
+    },
+    {
+     "channel": "regional-qualifier-sfd-prize-wall"
+    },
+    {
+     "channel": "regional-qualifier-unl-prize-wall"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-d7df-7431-a0c2-dbdf29458353",
+     "label": "Khasino 2025-12 20:58",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=1258s"
+    },
+    {
+     "id": "01a02049-d80c-7ed7-89a9-90e97925fa8a",
+     "label": "Khasino 2026-05 12:31",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=751s"
+    },
+    {
+     "id": "01a02049-d83e-7a8e-8321-0690a1b48ce6",
+     "label": "Khasino 2026-08 04:07",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=247s"
+    },
+    {
+     "id": "01a0254b-546d-741d-8ad5-18b4e7e31bfb",
+     "label": "UVS Games RQ Houston prize wall 2025-12",
+     "sourceUrl": "https://uvsgames.com/rq-houston-prizewall/"
+    },
+    {
+     "id": "01a0254b-549b-7c3e-805a-68c31a82d1fc",
+     "label": "UVS Games RQ Bologna prize wall 2026-02",
+     "sourceUrl": "https://uvsgames.com/rqbolognaprizewall/"
+    },
+    {
+     "id": "01a0254b-54cc-7085-a5fc-6dc659cef972",
+     "label": "UVS Games RQ Las Vegas prize wall 2026-02",
+     "sourceUrl": "https://uvsgames.com/rqlasvegasprizewall/"
+    },
+    {
+     "id": "01a0254b-54fa-784f-8fe2-f17d9236e0e5",
+     "label": "UVS Games RQ Lille prize wall 2026-04",
+     "sourceUrl": "https://uvsgames.com/rq-lille-prize-wall/"
+    },
+    {
+     "id": "01a0254b-552c-7c4c-9490-fb79462e7a01",
+     "label": "UVS Games RQ Atlanta prize wall 2026-04",
+     "sourceUrl": "https://uvsgames.com/rq-atlanta-prize-wall/"
+    },
+    {
+     "id": "01a0254b-5560-7058-888c-894b64add544",
+     "label": "UVS Games RQ Sydney prize wall 2026-05",
+     "sourceUrl": "https://uvsgames.com/rq-sydney-prize-wall/"
+    },
+    {
+     "id": "01a0254b-558d-7c59-a628-6c279c40590d",
+     "label": "UVS Games RQ Vancouver prize wall 2026-05",
+     "sourceUrl": "https://uvsgames.com/rq-vancouver-prize-wall/"
+    },
+    {
+     "id": "01a0254b-55b7-73b2-959f-b6cb6c7bb42f",
+     "label": "UVS Games RQ Utrecht prize wall 2026-06",
+     "sourceUrl": "https://uvsgames.com/rq-utrecht-prize-wall/"
+    },
+    {
+     "id": "01a0254b-55e1-725f-984a-d0b568f1c201",
+     "label": "UVS Games RQ Hartford prize wall 2026-06",
+     "sourceUrl": "https://uvsgames.com/rq-hartford-prize-wall/"
+    }
+   ],
+   "hasFoilTwin": true
+  },
+  "019da5bc-cf0b-75a0-87fb-f7c9d4e8fc81": {
+   "shortCode": "OGN-255",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "metal-deluxe",
+   "images": [
+    {
+     "imageId": "01a18479-bf0e-7077-9af2-f19fc8ab87e2"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-255/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 542,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": "Foil with reflective areas and a diamond-like textured background, a clear step up from the plated legends.",
+   "distributionChannels": [
+    {
+     "channel": "regional-qualifier-ogn-best-of"
+    },
+    {
+     "channel": "regional-qualifier-sfd-best-of"
+    },
+    {
+     "channel": "regional-qualifier-unl-best-of"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-e34b-777d-8087-0871c1c45481",
+     "label": "Khasino 2025-12 19:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=1149s"
+    },
+    {
+     "id": "01a02049-e378-7db8-8e91-b6997ae575e6",
+     "label": "Khasino 2026-05 13:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=789s"
+    },
+    {
+     "id": "01a02049-e3b0-7266-adb9-c71a48ca2a7e",
+     "label": "Khasino 2026-08 04:07",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=247s"
+    }
+   ],
+   "hasFoilTwin": true
+  },
+  "019cfc3b-03d4-737d-98d4-0f28fa2fe24f": {
+   "shortCode": "OGN-279",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "uncommon",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "fa0253b3-9a68-4aa7-b806-af5d9bcfc065"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "OGN-279/298",
+   "printedRulesText": "When you defend here, choose a unit. It gains [Shield 2] this combat. _(+2 :rb_might: while it’s a defender.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Fortified Position",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 596,
+   "cardId": "019cfc3b-0389-7392-9ecd-44e5cc421230",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "hasFoilTwin": true
+  },
+  "019f6006-21fe-70bf-80d1-c34a4250171a": {
+   "faceId": "019cfc3b-03d4-737d-98d4-0f28fa2fe24f",
+   "shortCode": "OGN-279",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "uncommon",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "fa0253b3-9a68-4aa7-b806-af5d9bcfc065"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "OGN-279/298",
+   "printedRulesText": "When you defend here, choose a unit. It gains [Shield 2] this combat. _(+2 :rb_might: while it’s a defender.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Fortified Position",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 597,
+   "cardId": "019cfc3b-0389-7392-9ecd-44e5cc421230",
+   "size": "oversized",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019cfc3b-03d4-7390-99a6-2268dc121100": {
+   "shortCode": "OGN-279",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "uncommon",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "fa0253b3-9a68-4aa7-b806-af5d9bcfc065"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "OGN-279/298",
+   "printedRulesText": "When you defend here, choose a unit. It gains [Shield 2] this combat. _(+2 :rb_might: while it’s a defender.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Fortified Position",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 598,
+   "cardId": "019cfc3b-0389-7392-9ecd-44e5cc421230",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019cfc3b-03d4-7636-85ce-dab9935d4d54": {
+   "shortCode": "OGN-303",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "showcase",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": true,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "55763249-e67d-474b-98a3-83eddbfd1912"
+    }
+   ],
+   "artist": "Airi Pan",
+   "publicCode": "OGN-303/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might:, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 654,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "01a0203b-2234-7c65-94c4-fd047b18f09a": {
+   "shortCode": "OGN-303",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "showcase",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": true,
+   "markers": [
+    "promo"
+   ],
+   "finish": "metal-deluxe",
+   "images": [],
+   "artist": "Airi Pan",
+   "publicCode": "OGN-303/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might:, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 655,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": "Over-number art. Foil with reflective areas and a diamond-like textured background, a clear step up from the plated legends.",
+   "distributionChannels": [
+    {
+     "channel": "regional-rad-best-of"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a0204a-e97b-739c-a60a-577db3afeacd",
+     "label": "Khasino 2026-08 28:49",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=1729s"
+    },
+    {
+     "id": "01a1d112-5365-7a81-9939-d2cbf1477786",
+     "label": "Best Ofs, European Championship 2026-11-11",
+     "sourceUrl": "https://playriftbound.com/en-us/news/organizedplay/best-ofs-for-the-european-championship"
+    }
+   ]
+  },
+  "019cfc3b-03d4-7659-ab51-357ebef57c1a": {
+   "shortCode": "OGN-303*",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "showcase",
+   "artVariant": "normal",
+   "isSigned": true,
+   "isOvernumbered": true,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "019d1a6c-1735-78c1-8839-9d8a9b4f606d"
+    }
+   ],
+   "artist": "Airi Pan",
+   "publicCode": "OGN-303*/298",
+   "printedRulesText": "When an enemy unit attacks a battlefield you control, give it −1 :rb_might:, to a minimum of 1 :rb_might:.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Nine-Tailed Fox",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 656,
+   "cardId": "019cfc3b-0389-73e1-9520-ca66a3480a7e",
+   "size": "standard",
+   "comment": "The official gallery shows a slightly different version.",
+   "distributionChannels": []
+  },
+  "01a1590f-ff72-7c95-aad7-e31964cdb55d": {
+   "faceId": "019cfda2-fca7-711c-91c3-7af709f5600d",
+   "shortCode": "UNL-T02",
+   "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019cfda3-097e-78ad-a363-133848d2e195"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "UNL-T02",
+   "printedRulesText": "[Deflect] _(Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)_",
+   "printedEffectText": null,
+   "flavorText": "Cloudy with a chance of talons.",
+   "printedName": "Bird",
+   "printedYear": 2026,
+   "language": "EN",
+   "canonicalRank": 1677,
+   "cardId": "019cfda1-f589-79dd-be4f-3d9af3e6313c",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019d66f2-5912-76af-a375-99d128482013",
+    "shortCode": "UNL-T05",
+    "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "019d66f2-617c-7241-b198-e1b79662a9c6"
+     }
+    ],
+    "artist": "Kudos Productions",
+    "publicCode": "UNL-T05",
+    "printedRulesText": "[Reaction][>] Kill this, :rb_exhaust:: [Add] :rb_rune_rainbow:. _(Abilities that add resources can’t be reacted to.)_",
+    "printedEffectText": null,
+    "flavorText": null,
+    "printedName": "Gold",
+    "printedYear": 2026,
+    "language": "EN",
+    "canonicalRank": 1690,
+    "cardId": "019cfc3b-0389-76e0-b7f1-100839b09bf6"
+   }
+  },
+  "01a1590f-ff76-7c26-b8bd-18f9fb1ae291": {
+   "faceId": "019cfda2-fca7-711c-91c3-7af709f5600d",
+   "shortCode": "UNL-T02",
+   "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019cfda3-097e-78ad-a363-133848d2e195"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "UNL-T02",
+   "printedRulesText": "[Deflect] _(Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)_",
+   "printedEffectText": null,
+   "flavorText": "Cloudy with a chance of talons.",
+   "printedName": "Bird",
+   "printedYear": 2026,
+   "language": "EN",
+   "canonicalRank": 1678,
+   "cardId": "019cfda1-f589-79dd-be4f-3d9af3e6313c",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "side2": {
+    "faceId": "019d97e9-a1b6-797a-bbc6-b3aa9a5129a8",
+    "shortCode": "UNL-T04",
+    "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [],
+    "finish": "normal",
+    "images": [
+     {
+      "imageId": "01a0f6e1-f458-7af8-b200-2417ace85c01"
+     }
+    ],
+    "artist": "League Splash Team",
+    "publicCode": "UNL-T04",
+    "printedRulesText": "A unit may have no more than one buff at a time.",
+    "printedEffectText": null,
+    "flavorText": null,
+    "printedName": "Buff",
+    "printedYear": 2026,
+    "language": "EN",
+    "canonicalRank": 1685,
+    "cardId": "019d97e6-aa60-7205-9a57-fb87e064580c"
+   }
+  },
+  "01a1590a-3240-70e9-a055-b679e444c343": {
+   "faceId": "019e1fea-0113-7f38-b59d-23cab5997383",
+   "shortCode": "UNL-T02",
+   "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "019e20c4-0813-72be-8016-7c91518c268a"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "UNL-T02-P",
+   "printedRulesText": "[Deflect] _(Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.)_",
+   "printedEffectText": null,
+   "flavorText": "Cloudy with a chance of talons.",
+   "printedName": "Bird",
+   "printedYear": 2026,
+   "language": "EN",
+   "canonicalRank": 1679,
+   "cardId": "019cfda1-f589-79dd-be4f-3d9af3e6313c",
+   "size": "standard",
+   "comment": "Full art, doublesided (Brush on the other side)",
+   "distributionChannels": [
+    {
+     "channel": "vault-unl"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a0204a-59bf-7fd8-9708-d1cfdad68231",
+     "label": "Khasino 2026-05 28:08",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=1688s"
+    },
+    {
+     "id": "01a0204a-59ef-7e22-8bb3-964e12f5daa6",
+     "label": "Khasino 2026-08 09:33",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=573s"
+    }
+   ],
+   "side2": {
+    "faceId": "019e1fe8-0d2c-7c2a-ae6b-0dffc8503585",
+    "shortCode": "UNL-T03",
+    "setId": "019cfd6f-067b-768c-a586-b8f9547ad455",
+    "rarity": "common",
+    "artVariant": "normal",
+    "isSigned": false,
+    "isOvernumbered": false,
+    "markers": [
+     "promo"
+    ],
+    "finish": "foil",
+    "images": [
+     {
+      "imageId": "019e20c4-fa2b-7086-8ac0-70bddd8f4eb8"
+     }
+    ],
+    "artist": "Kudos Productions",
+    "publicCode": "UNL-T03-P",
+    "printedRulesText": "Bird, Cat, Dog, Poro, and Ivern units here have +1 :rb_might:.\nWhen you score here, you may replace this with the battlefield it replaced.",
+    "printedEffectText": null,
+    "flavorText": null,
+    "printedName": "Brush",
+    "printedYear": 2026,
+    "language": "EN",
+    "canonicalRank": 1681,
+    "cardId": "019cfda1-fcaf-7cee-8265-faf9878a4706"
+   }
+  },
+  "01a0f3ce-ea9d-77e1-8144-032477a1caf1": {
+   "shortCode": "RAD-001",
+   "setId": "019e8402-76bd-7db2-81db-e1600bba745b",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "01a0f3ce-ea8e-7341-afc6-57a8462c1cf3"
+    }
+   ],
+   "artist": "Kudos Productions",
+   "publicCode": "RAD-001/167-EN",
+   "printedRulesText": "When you play me, play a Bomb gear token to a battlefield. _(It has [Deploy]. When it dies, deal 2 to an enemy there and kill your other Bombs there.)_",
+   "printedEffectText": null,
+   "flavorText": "“What’s the worst that can happen—it doesn’t blow up?”",
+   "printedName": "Amateur Demolitionist",
+   "printedYear": 2026,
+   "language": "EN",
+   "canonicalRank": 2116,
+   "cardId": "01a0f3cb-7745-7faa-85cd-db7702c2cc4a",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "hasFoilTwin": true
+  },
+  "01a0f3ce-ea7f-7f0b-9b9e-949e8ba22a2d": {
+   "shortCode": "RAD-001",
+   "setId": "019e8402-76bd-7db2-81db-e1600bba745b",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "01a0f3ce-ea8e-7341-afc6-57a8462c1cf3"
+    }
+   ],
+   "artist": "Kudos Productions",
+   "publicCode": "RAD-001/167-EN",
+   "printedRulesText": "When you play me, play a Bomb gear token to a battlefield. _(It has [Deploy]. When it dies, deal 2 to an enemy there and kill your other Bombs there.)_",
+   "printedEffectText": null,
+   "flavorText": "“What’s the worst that can happen—it doesn’t blow up?”",
+   "printedName": "Amateur Demolitionist",
+   "printedYear": 2026,
+   "language": "EN",
+   "canonicalRank": 2117,
+   "cardId": "01a0f3cb-7745-7faa-85cd-db7702c2cc4a",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "019da584-8b47-7dc9-83c1-544b4eb30967": {
+   "shortCode": "OGS-017",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "metal",
+   "images": [
+    {
+     "imageId": "01a18479-6f21-7e0b-87f6-6848fc4cd075"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "OGS-017/024",
+   "printedRulesText": "At the end of your turn, ready 2 runes.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Dark Child, Starter",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 28,
+   "cardId": "019cfc3b-038a-7e54-90c3-34a262a17bea",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [
+    {
+     "channel": "regional-qualifier-ogn-prize-wall"
+    },
+    {
+     "channel": "regional-qualifier-sfd-prize-wall"
+    },
+    {
+     "channel": "regional-qualifier-unl-prize-wall"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-dd97-792d-881c-226ef91697b1",
+     "label": "Khasino 2025-12 20:58",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=1258s"
+    },
+    {
+     "id": "01a02049-ddc7-75e3-9c9a-d1abf0d4516d",
+     "label": "Khasino 2026-05 12:31",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=751s"
+    },
+    {
+     "id": "01a02049-ddf6-738b-afe9-9314d4613e4e",
+     "label": "Khasino 2026-08 04:07",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=247s"
+    },
+    {
+     "id": "01a0254b-474f-783c-ba78-f6f0aa3ac132",
+     "label": "UVS Games RQ Houston prize wall 2025-12",
+     "sourceUrl": "https://uvsgames.com/rq-houston-prizewall/"
+    },
+    {
+     "id": "01a0254b-4781-7df7-98be-70a0482dc8e5",
+     "label": "UVS Games RQ Bologna prize wall 2026-02",
+     "sourceUrl": "https://uvsgames.com/rqbolognaprizewall/"
+    },
+    {
+     "id": "01a0254b-47b1-7e9d-9b34-40696eb11c94",
+     "label": "UVS Games RQ Las Vegas prize wall 2026-02",
+     "sourceUrl": "https://uvsgames.com/rqlasvegasprizewall/"
+    },
+    {
+     "id": "01a0254b-47e5-73f7-9b05-7dd1a1ca417c",
+     "label": "UVS Games RQ Lille prize wall 2026-04",
+     "sourceUrl": "https://uvsgames.com/rq-lille-prize-wall/"
+    },
+    {
+     "id": "01a0254b-4810-707a-ba75-292b6aa52356",
+     "label": "UVS Games RQ Atlanta prize wall 2026-04",
+     "sourceUrl": "https://uvsgames.com/rq-atlanta-prize-wall/"
+    },
+    {
+     "id": "01a0254b-4841-7370-986c-50560177284c",
+     "label": "UVS Games RQ Sydney prize wall 2026-05",
+     "sourceUrl": "https://uvsgames.com/rq-sydney-prize-wall/"
+    },
+    {
+     "id": "01a0254b-486e-7324-a45d-b14b0968f160",
+     "label": "UVS Games RQ Vancouver prize wall 2026-05",
+     "sourceUrl": "https://uvsgames.com/rq-vancouver-prize-wall/"
+    },
+    {
+     "id": "01a0254b-4895-7fc1-96ba-b5d7af184fc1",
+     "label": "UVS Games RQ Utrecht prize wall 2026-06",
+     "sourceUrl": "https://uvsgames.com/rq-utrecht-prize-wall/"
+    },
+    {
+     "id": "01a0254b-48bf-705f-880f-43534d377520",
+     "label": "UVS Games RQ Hartford prize wall 2026-06",
+     "sourceUrl": "https://uvsgames.com/rq-hartford-prize-wall/"
+    }
+   ],
+   "hasFoilTwin": true
+  },
+  "019da5ac-fbc9-714d-b6c2-3505305416d9": {
+   "shortCode": "OGS-017",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "metal-deluxe",
+   "images": [
+    {
+     "imageId": "01a18479-6ea7-7417-8818-9ca5d8536726"
+    }
+   ],
+   "artist": "Six More Vodka",
+   "publicCode": "OGS-017/024",
+   "printedRulesText": "At the end of your turn, ready 2 runes.",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Dark Child, Starter",
+   "printedYear": 2025,
+   "language": "EN",
+   "canonicalRank": 29,
+   "cardId": "019cfc3b-038a-7e54-90c3-34a262a17bea",
+   "size": "standard",
+   "comment": "Foil with reflective areas and a diamond-like textured background, a clear step up from the plated legends.",
+   "distributionChannels": [
+    {
+     "channel": "regional-qualifier-ogn-best-of"
+    },
+    {
+     "channel": "regional-qualifier-sfd-best-of"
+    },
+    {
+     "channel": "regional-qualifier-unl-best-of"
+    }
+   ],
+   "citations": [
+    {
+     "id": "01a02049-e8c7-723f-98b0-097c273ebb8c",
+     "label": "Khasino 2025-12 19:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=cb71xvK7rlo&t=1149s"
+    },
+    {
+     "id": "01a02049-e8f1-7942-9b80-187cdfb24ec2",
+     "label": "Khasino 2026-05 13:09",
+     "sourceUrl": "https://www.youtube.com/watch?v=o5WusHqChH4&t=789s"
+    },
+    {
+     "id": "01a02049-e91f-7f14-ae3e-80cb1db0e91d",
+     "label": "Khasino 2026-08 04:07",
+     "sourceUrl": "https://www.youtube.com/watch?v=A7i-6Ey88uA&t=247s"
+    }
+   ],
+   "hasFoilTwin": true
+  },
+  "sc-same": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "img-same"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "SC",
+   "canonicalRank": 60,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": [],
+   "hasFoilTwin": true
+  },
+  "sc-city": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo",
+    "city"
+   ],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "img-city"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "SC",
+   "canonicalRank": 61,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "sc-over": {
+   "shortCode": "RAD-184",
+   "setId": "019e8402-76bd-7db2-81db-e1600bba745b",
+   "rarity": "showcase",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": true,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "img-over"
+    }
+   ],
+   "artist": "Kudos Productions",
+   "publicCode": "RAD-184/167-SC",
+   "printedRulesText": "When you play me, play a Bomb gear token to a battlefield. _(It has [Deploy]. When it dies, deal 2 to an enemy there and kill your other Bombs there.)_",
+   "printedEffectText": null,
+   "flavorText": "“What’s the worst that can happen—it doesn’t blow up?”",
+   "printedName": "Amateur Demolitionist",
+   "printedYear": 2026,
+   "language": "SC",
+   "canonicalRank": 2117,
+   "cardId": "01a0f3cb-7745-7faa-85cd-db7702c2cc4a",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "sc-plain": {
+   "shortCode": "OGS-020",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "rare",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "foil",
+   "images": [
+    {
+     "imageId": "img-plain"
+    }
+   ],
+   "artist": "Polar Engine Studio",
+   "publicCode": "OGS-020/024",
+   "printedRulesText": "Your spells and abilities deal 1 Bonus Damage. _(Each instance of damage they deal is increased by 1.)_",
+   "printedEffectText": null,
+   "flavorText": "“I never play with matches.”",
+   "printedName": "Annie, Fiery",
+   "printedYear": 2025,
+   "language": "SC",
+   "canonicalRank": 1,
+   "cardId": "019cfc3b-038a-7c0c-a76c-e0a5e2f46b18",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  },
+  "sc-shatter": {
+   "shortCode": "OGN-001",
+   "setId": "019cfc3b-0369-7890-a450-7859471cc3f6",
+   "rarity": "common",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [
+    "promo"
+   ],
+   "finish": "shatter-foil",
+   "images": [
+    {
+     "imageId": "img-shatter"
+    }
+   ],
+   "artist": "Envar Studio",
+   "publicCode": "OGN-001/298",
+   "printedRulesText": "[Accelerate] _(You may pay :rb_energy_1: :rb_rune_fury: as an additional cost to have me enter ready.)_",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "Blazing Scorcher",
+   "printedYear": 2025,
+   "language": "SC",
+   "canonicalRank": 61,
+   "cardId": "019cfc3b-038a-7ea9-9009-8ef594b67b64",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
+  }
+ }
+}

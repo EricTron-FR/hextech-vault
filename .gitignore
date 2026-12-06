@@ -1,0 +1,12 @@
+data/
+/collector
+.DS_Store
+.superpowers/
+web/node_modules/
+web/dist/*
+!web/dist/.gitkeep
+deploy/caddy/
+deploy/.env
+PLAN.md
+CAHIER_DES_CHARGES.md
+docs/superpowers/

@@ -1,0 +1,587 @@
+{
+ "fetched": "2026-11-19T16:23:38.864Z",
+ "source": "riotgames.com",
+ "sets": [
+  {
+   "id": "UNL",
+   "name": "Unleashed",
+   "count": 312,
+   "released": "2026-05-08"
+  },
+  {
+   "id": "VEN",
+   "name": "Vendetta",
+   "count": 249,
+   "released": "2026-07-31"
+  },
+  {
+   "id": "OGN",
+   "name": "Origins",
+   "count": 358,
+   "released": "2025-10-31"
+  },
+  {
+   "id": "SFD",
+   "name": "Spiritforged",
+   "count": 306,
+   "released": "2026-02-13"
+  },
+  {
+   "id": "RAD",
+   "name": "Radiance",
+   "count": 252,
+   "released": "2026-10-23"
+  },
+  {
+   "id": "OGS",
+   "name": "Proving Grounds",
+   "count": 24,
+   "released": "2025-10-31"
+  },
+  {
+   "id": "PR",
+   "name": "Riftbound Promotional Cards",
+   "count": 11,
+   "released": "2025-10-31"
+  },
+  {
+   "id": "OPP",
+   "name": "Riftbound Organized Play Promotional Cards",
+   "count": 204,
+   "released": "2025-10-31"
+  },
+  {
+   "id": "JDG",
+   "name": "Riftbound Judge Promotional Cards",
+   "count": 4,
+   "released": "2025-12-01"
+  },
+  {
+   "id": "RWB",
+   "name": "Riftbound Worlds Bundle 2025",
+   "count": 4,
+   "released": "2025-10-28"
+  },
+  {
+   "id": "SGN",
+   "name": "Secret Garden",
+   "count": 3,
+   "released": "2025-07-30"
+  },
+  {
+   "id": "KDA",
+   "name": "Riftbound x K/DA: Couture Collection",
+   "count": 5,
+   "released": "2026-11-11"
+  }
+ ],
+ "cards": [
+  {
+   "id": "ogn-001-298",
+   "printing_id": "01afb7e3-0e97-42a2-9458-28a51a2626b4",
+   "oracle_id": "f2c16cd8-01a4-4357-b741-34db22446e15",
+   "oracleId": "f2c16cd8-01a4-4357-b741-34db22446e15",
+   "variant": "base",
+   "riftboundId": "ogn-001-298",
+   "name": "Blazing Scorcher",
+   "cleanName": "Blazing Scorcher",
+   "num": 1,
+   "energy": 5,
+   "might": 5,
+   "power": null,
+   "type": "Unit",
+   "supertype": null,
+   "rarity": "Common",
+   "domains": [
+    "Fury"
+   ],
+   "text": "[Accelerate] (You may pay :rb_energy_1::rb_rune_fury: as an additional cost to have me enter ready.)",
+   "rich": "<p>[Accelerate] (You may pay :rb_energy_1::rb_rune_fury: as an additional cost to have me enter ready.)</p>",
+   "flavour": null,
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [
+    "Dragon",
+    "Noxus"
+   ],
+   "artist": "Envar Studio",
+   "tcgId": "652771",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/15ed971e4029a92b362a81ccadf309fb81e40b81-744x1039.png?accountingTag=RB",
+   "img": "cards/ogn-001-298.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "normal",
+    "foil"
+   ],
+   "cardmarketId": "845712",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Origins/Blazing-Scorcher",
+   "imgHash": "8de89b4b8fb3"
+  },
+  {
+   "id": "ogn-007a-298",
+   "printing_id": "e49aa0ec-e81b-4037-91e1-923ae4c29ffa",
+   "oracle_id": "6c57a1de-bdfc-46de-aaa0-0e7cc121537a",
+   "oracleId": "6c57a1de-bdfc-46de-aaa0-0e7cc121537a",
+   "variant": "alternate",
+   "riftboundId": "ogn-007a-298",
+   "name": "Fury Rune (Alternate Art)",
+   "cleanName": "Fury Rune",
+   "num": 7,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Rune",
+   "supertype": "Basic",
+   "rarity": "Showcase",
+   "domains": [
+    "Fury"
+   ],
+   "text": null,
+   "rich": null,
+   "flavour": null,
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [],
+   "artist": "Fairfoul",
+   "tcgId": "652778",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/09da06c69d07d4e72dde703737ef167472c715af-1488x2078.png?accountingTag=RB",
+   "img": "cards/ogn-007a-298.png",
+   "orientation": "portrait",
+   "alt": true,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": "845887",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Origins/Fury-Rune-V2-Overnumbered",
+   "imgHash": "ce839d2cd850"
+  },
+  {
+   "id": "ogn-255-298",
+   "printing_id": "aa32d7c5-0ac7-472e-80f2-468449e4aaef",
+   "oracle_id": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "oracleId": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "variant": "base",
+   "riftboundId": "ogn-255-298",
+   "name": "Ahri, Nine-Tailed Fox",
+   "cleanName": "Ahri, Nine-Tailed Fox",
+   "num": 255,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Legend",
+   "supertype": null,
+   "rarity": "Rare",
+   "domains": [
+    "Calm",
+    "Mind"
+   ],
+   "text": "When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "rich": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+   "flavour": null,
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [
+    "Ahri"
+   ],
+   "artist": "Envar Studio",
+   "tcgId": "653053",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/56457c7986d3f140b7123a988149cc30a83493a7-744x1039.png?accountingTag=RB",
+   "img": "cards/ogn-255-298.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": "847455",
+   "cardmarketUrl": null,
+   "imgHash": "dc274eaf4bd9"
+  },
+  {
+   "id": "ogn-271-298",
+   "printing_id": "f32c3f01-ffaf-45ac-a4aa-8002ca55ffca",
+   "oracle_id": "86b56235-5e9f-4199-a69b-32be2a5c8c3f",
+   "oracleId": "86b56235-5e9f-4199-a69b-32be2a5c8c3f",
+   "variant": null,
+   "riftboundId": "ogn-271-298",
+   "name": "Recruit (DE)",
+   "cleanName": "Recruit (DE)",
+   "num": 271,
+   "energy": null,
+   "might": 1,
+   "power": null,
+   "type": "Unit",
+   "supertype": "Token",
+   "rarity": "Common",
+   "domains": [
+    "Colorless"
+   ],
+   "text": null,
+   "rich": null,
+   "flavour": "\"To strike against any of us is to strike against all of us!\"",
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [
+    "Recruit"
+   ],
+   "artist": "Six More Vodka",
+   "tcgId": null,
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7c3362dc6e6e6fb724ef31b061a44d2976f5b01f-744x1039.png?accountingTag=RB",
+   "img": "cards/ogn-271-298.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": null,
+   "cardmarketId": "847471",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Origins/Recruit-V1-Common",
+   "imgHash": "547e7cba2458"
+  },
+  {
+   "id": "ogn-303-298",
+   "printing_id": "16e27674-7792-45bb-ad7c-a1da99d9b049",
+   "oracle_id": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "oracleId": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "variant": "overnumbered",
+   "riftboundId": "ogn-303-298",
+   "name": "Ahri, Nine-Tailed Fox (Overnumbered)",
+   "cleanName": "Ahri, Nine-Tailed Fox",
+   "num": 303,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Legend",
+   "supertype": null,
+   "rarity": "Showcase",
+   "domains": [
+    "Calm",
+    "Mind"
+   ],
+   "text": "When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "rich": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+   "flavour": null,
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [
+    "Ahri"
+   ],
+   "artist": "Airi Pan",
+   "tcgId": "653101",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dc89c6a2415debd5bf504ed46843f5dcc1d9b815-1488x2078.png?accountingTag=RB",
+   "img": "cards/ogn-303-298.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": true,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": "847507",
+   "cardmarketUrl": null,
+   "imgHash": "86d6034951d9"
+  },
+  {
+   "id": "ogn-303-star-298",
+   "printing_id": "48a61eda-16e9-4701-9700-5d39a9d10dfa",
+   "oracle_id": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "oracleId": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "variant": "signature",
+   "riftboundId": "ogn-303*-298",
+   "name": "Ahri, Nine-Tailed Fox (Signature)",
+   "cleanName": "Ahri, Nine-Tailed Fox",
+   "num": 303,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Legend",
+   "supertype": null,
+   "rarity": "Showcase",
+   "domains": [
+    "Calm",
+    "Mind"
+   ],
+   "text": "When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "rich": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+   "flavour": null,
+   "set": "OGN",
+   "setName": "Origins",
+   "tags": [
+    "Ahri"
+   ],
+   "artist": "Airi Pan",
+   "tcgId": "653102",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e5fe571a8f09c0a9e76345ec32b446480f54617c-1488x2078.png?accountingTag=RB",
+   "img": "cards/ogn-303s-298.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": true,
+   "over": false,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": "847508",
+   "cardmarketUrl": null,
+   "imgHash": "d34b6d90cc0e"
+  },
+  {
+   "id": "ogs-001-024",
+   "printing_id": "2b4970dd-2df2-4695-9fa6-ce511cacf6bc",
+   "oracle_id": "b3ba5138-6fd0-4341-bbc2-fa6ee5f08c09",
+   "oracleId": "b3ba5138-6fd0-4341-bbc2-fa6ee5f08c09",
+   "variant": "base",
+   "riftboundId": "ogs-001-024",
+   "name": "Annie, Fiery",
+   "cleanName": "Annie, Fiery",
+   "num": 1,
+   "energy": 5,
+   "might": 4,
+   "power": 1,
+   "type": "Unit",
+   "supertype": "Champion",
+   "rarity": "Epic",
+   "domains": [
+    "Fury"
+   ],
+   "text": "Your spells and abilities deal 1 Bonus Damage. (Each instance of damage they deal is increased by 1.)",
+   "rich": "<p>Your spells and abilities deal 1 Bonus Damage. (Each instance of damage they deal is increased by 1.)</p>",
+   "flavour": "\"I never play with matches.\"",
+   "set": "OGS",
+   "setName": "Proving Grounds",
+   "tags": [
+    "Annie",
+    "Noxus"
+   ],
+   "artist": "Polar Engine Studio",
+   "tcgId": "653136",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/532d75dc36a16eb5954253a77366fcceac7aec62-744x1039.png?accountingTag=RB",
+   "img": "cards/ogs-001-024.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "normal"
+   ],
+   "cardmarketId": "847523",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Proving-Grounds/Annie-Fiery",
+   "imgHash": "b16eaa0d19c2"
+  },
+  {
+   "id": "rad-001-167",
+   "printing_id": "3a749614-66f0-4be1-b377-d8d47b3fc3d1",
+   "oracle_id": "fd503673-32c7-4200-b7a2-3fd07e33d32c",
+   "oracleId": "fd503673-32c7-4200-b7a2-3fd07e33d32c",
+   "variant": "base",
+   "riftboundId": "rad-001-167",
+   "name": "Amateur Demolitionist",
+   "cleanName": "Amateur Demolitionist",
+   "num": 1,
+   "energy": 2,
+   "might": 1,
+   "power": null,
+   "type": "Unit",
+   "supertype": null,
+   "rarity": "Common",
+   "domains": [
+    "Fury"
+   ],
+   "text": "When you play me, play a Bomb gear token to a battlefield. (It has [Deploy]. When it dies, deal 2 to an enemy there and kill your other Bombs there.)",
+   "rich": "<p>When you play me, play a Bomb gear token to a battlefield. (It has [Deploy]. When it dies, deal 2 to an enemy there and kill your other Bombs there.)</p>",
+   "flavour": "\"What's the worst that can happen-it doesn't blow up?\"",
+   "set": "RAD",
+   "setName": "Radiance",
+   "tags": [
+    "Bandle City",
+    "Yordle"
+   ],
+   "artist": "Kudos Productions",
+   "tcgId": "722276",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
+   "img": "cards/rad-001-167.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "normal",
+    "foil"
+   ],
+   "cardmarketId": "917208",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Radiance/Amateur-Demolitionist",
+   "imgHash": "7d24363ab440"
+  },
+  {
+   "id": "rad-r01",
+   "printing_id": "e4408c55-9d30-41ed-8b3b-945f1893f489",
+   "oracle_id": "6c57a1de-bdfc-46de-aaa0-0e7cc121537a",
+   "oracleId": "6c57a1de-bdfc-46de-aaa0-0e7cc121537a",
+   "variant": null,
+   "riftboundId": "rad-r01",
+   "name": "Fury Rune",
+   "cleanName": "Fury Rune",
+   "num": 1,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Rune",
+   "supertype": "Basic",
+   "rarity": "Common",
+   "domains": [
+    "Fury"
+   ],
+   "text": null,
+   "rich": null,
+   "flavour": null,
+   "set": "RAD",
+   "setName": "Radiance",
+   "tags": [],
+   "artist": "Greg Ghielmetti & Leah Chen",
+   "tcgId": "722878",
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e0337944fa56c357ab3b9a822064a8f58ead8315-744x1039.png?accountingTag=RB",
+   "img": "cards/rad-r01.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "normal",
+    "foil"
+   ],
+   "cardmarketId": "917446",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Radiance/Fury-Rune-V1-Common",
+   "imgHash": "f89c25e91ec2"
+  },
+  {
+   "id": "sfd-t03",
+   "printing_id": "75d07187-8415-411e-9d5e-2c401849bce1",
+   "oracle_id": "6017ad67-b413-4553-a9c8-3595293eb10c",
+   "oracleId": "6017ad67-b413-4553-a9c8-3595293eb10c",
+   "variant": "base",
+   "riftboundId": "sfd-t03",
+   "name": "Gold",
+   "cleanName": "Gold",
+   "num": 3,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Gear",
+   "supertype": "Token",
+   "rarity": "Common",
+   "domains": [
+    "Colorless"
+   ],
+   "text": "Kill this, :rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. (Abilities that add resources can't be reacted to.)",
+   "rich": "<p>Kill this, :rb_exhaust:: [Reaction] — [Add] :rb_rune_rainbow:. (Abilities that add resources can't be reacted to.)</p>",
+   "flavour": null,
+   "set": "SFD",
+   "setName": "Spiritforged",
+   "tags": [],
+   "artist": "Kudos Productions",
+   "tcgId": null,
+   "imgUrl": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e878c39b562a4e870e93b819c6d85cdf3fdc5238-744x1039.png?accountingTag=RB",
+   "img": "cards/sfd-t03.png",
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": null,
+   "imgBackUrl": "https://rifthunt.com/img/cards/sfd-t03.back.webp",
+   "cardmarketId": "867001",
+   "cardmarketUrl": "https://www.cardmarket.com/en/Riftbound/Products/Singles/Spiritforged/Gold",
+   "imgHash": "2d012980c52b",
+   "imgBackHash": "ae85ae4cadc1"
+  },
+  {
+   "id": "tcg:662891",
+   "printing_id": "a3a47f40-b001-43f9-a365-d1df5574ff66",
+   "oracle_id": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "oracleId": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "variant": null,
+   "riftboundId": "opp-255-298",
+   "name": "Ahri, Nine-Tailed Fox",
+   "cleanName": "Ahri, Nine-Tailed Fox",
+   "num": 255,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Legend",
+   "supertype": null,
+   "rarity": "Promo",
+   "domains": [
+    "Calm",
+    "Mind"
+   ],
+   "text": "When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "rich": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+   "flavour": null,
+   "set": "OPP",
+   "setName": "Riftbound Organized Play Promotional Cards",
+   "tags": [
+    "Ahri"
+   ],
+   "artist": "Envar Studio",
+   "tcgId": "662891",
+   "imgUrl": "https://rifthunt.com/img/cards/ogn-255-p.webp",
+   "img": null,
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": "855678",
+   "cardmarketUrl": null,
+   "imgHash": "c049d5044d34"
+  },
+  {
+   "id": "tcg:669254",
+   "printing_id": "9eaadb9b-1ee6-4635-8cce-d7303b2f0ebd",
+   "oracle_id": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "oracleId": "8061d9dc-a589-45b9-9e08-6dca62a4e781",
+   "variant": null,
+   "riftboundId": "opp-255-298",
+   "name": "Ahri, Nine-Tailed Fox (Metal)",
+   "cleanName": "Ahri, Nine-Tailed Fox",
+   "num": 255,
+   "energy": null,
+   "might": null,
+   "power": null,
+   "type": "Legend",
+   "supertype": null,
+   "rarity": "Promo",
+   "domains": [
+    "Calm",
+    "Mind"
+   ],
+   "text": "When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.",
+   "rich": "<p>When an enemy unit attacks a battlefield you control, give it -1 :rb_might: this turn, to a minimum of 1 :rb_might:.</p>",
+   "flavour": null,
+   "set": "OPP",
+   "setName": "Riftbound Organized Play Promotional Cards",
+   "tags": [
+    "Ahri"
+   ],
+   "artist": "Envar Studio",
+   "tcgId": "669254",
+   "imgUrl": "https://tcgplayer-cdn.tcgplayer.com/product/669254_in_1000x1000.jpg",
+   "img": null,
+   "orientation": "portrait",
+   "alt": false,
+   "sig": false,
+   "over": false,
+   "finishes": [
+    "foil"
+   ],
+   "cardmarketId": null,
+   "cardmarketUrl": null,
+   "imgHash": "2576381820df"
+  }
+ ]
+}

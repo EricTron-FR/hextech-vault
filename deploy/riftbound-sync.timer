@@ -1,0 +1,13 @@
+[Unit]
+Description=Riftbound collection - tous les jours a 10 h et 22 h
+
+# Cardmarket publie son fichier de prix a heure variable, parfois deux fois par jour :
+# deux passages, et un fichier deja lu n'ajoute rien.
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Paris
+OnCalendar=*-*-* 22:00:00 Europe/Paris
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

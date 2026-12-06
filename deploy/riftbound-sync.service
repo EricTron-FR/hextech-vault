@@ -1,0 +1,12 @@
+[Unit]
+Description=Riftbound collection - releve quotidien
+# time-sync: sans horloge matérielle, une Raspberry qui redémarre garde l'ancienne date
+# jusqu'à la synchronisation ; le relevé serait enregistré au mauvais jour.
+Wants=network-online.target time-sync.target
+After=network-online.target time-sync.target docker.service
+
+[Service]
+Type=oneshot
+# À adapter : le dossier deploy/ du dépôt sur la machine.
+WorkingDirectory=/home/pi/riftbound-collection/deploy
+ExecStart=/usr/bin/docker compose run --rm collector sync

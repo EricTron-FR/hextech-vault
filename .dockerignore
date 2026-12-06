@@ -1,0 +1,11 @@
+.git
+.superpowers
+data
+deploy/data
+docs
+*.md
+.DS_Store
+web/node_modules
+web/dist
+deploy/caddy
+deploy/.env

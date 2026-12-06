@@ -1,0 +1,57 @@
+# Riftbound collection.
+#   app       : l'application web, en service permanent sur http://<raspberry>:4002
+#   collector : le relevé, lancé une fois par jour par riftbound-sync.timer ; à la main :
+#               docker compose run --rm collector sync
+# Mise à jour : docker compose up -d --build app
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: riftbound-collector
+    command: ["serve"]
+    restart: unless-stopped
+    ports:
+      - "4002:4002"
+    volumes:
+      - ./data:/data
+
+  collector:
+    profiles: ["job"] # jamais démarré par "up" : seulement par "run"
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: riftbound-collector
+    environment:
+      # Second support de sauvegarde (disque USB, partage du PC). Laisser vide pour ne pas copier.
+      # Le renseigner dans deploy/.env et monter le dossier ci-dessous.
+      BACKUP_MIRROR_DIR: ${BACKUP_MIRROR_DIR:-}
+      # Alertes de prix de la wishlist, envoyées après le relevé. À renseigner dans deploy/.env
+      # (jamais dans ce fichier) ; essai : docker compose run --rm collector mail-test
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      ALERT_TO: ${ALERT_TO:-}
+      ALERT_FROM: ${ALERT_FROM:-}
+      APP_URL: ${APP_URL:-http://localhost:4002}
+    volumes:
+      - ./data:/data
+      # - /mnt/usb/riftbound:/mirror    # avec BACKUP_MIRROR_DIR=/mirror dans deploy/.env
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "4443:4443"
+    environment:
+      # Adresse et nom de la machine sur le réseau local, pour le certificat : dans deploy/.env.
+      LAN_IP: ${LAN_IP:-127.0.0.1}
+      LAN_NAME: ${LAN_NAME:-riftbound.home}
+      LAN_HOST: ${LAN_HOST:-raspberrypi.local}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - ./caddy/config:/config
+    depends_on:
+      - app

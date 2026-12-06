@@ -1,0 +1,60 @@
+{
+ "version": 1,
+ "createdAt": "2026-12-04T12:40:40+0100",
+ "products": [
+  {
+   "idProduct": 845712,
+   "name": "Blazing Scorcher",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6286,
+   "idMetacard": 453329,
+   "dateAdded": "2025-08-28 14:10:58"
+  },
+  {
+   "idProduct": 847455,
+   "name": "Ahri, Nine-Tailed Fox",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6286,
+   "idMetacard": 453879,
+   "dateAdded": "2025-09-08 11:53:10"
+  },
+  {
+   "idProduct": 847507,
+   "name": "Ahri, Nine-Tailed Fox",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6286,
+   "idMetacard": 453879,
+   "dateAdded": "2025-09-08 12:15:11"
+  },
+  {
+   "idProduct": 847508,
+   "name": "Ahri, Nine-Tailed Fox",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6286,
+   "idMetacard": 453879,
+   "dateAdded": "2025-09-08 12:15:29"
+  },
+  {
+   "idProduct": 866835,
+   "name": "Yordle Explorer",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6399,
+   "idMetacard": 458397,
+   "dateAdded": "2026-01-19 15:50:57"
+  },
+  {
+   "idProduct": 907588,
+   "name": "Ahri, Nine-Tailed Fox",
+   "idCategory": 1655,
+   "categoryName": "Riftbound Single",
+   "idExpansion": 6286,
+   "idMetacard": 453879,
+   "dateAdded": "2026-09-09 15:47:40"
+  }
+ ]
+}

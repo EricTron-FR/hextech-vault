@@ -1,0 +1,10 @@
+{"product":{"slug":"ogn-champion-deck-jinx","name":"OGN Champion Deck - Jinx"},
+ "contents":[
+  {"printingId":"019cfc3b-03d6-7613-be34-245b185dd7c1","quantity":2},
+  {"printingId":"019cfc3b-03d4-720d-baff-ee07cb49f1cb","quantity":1},
+  {"printingId":"01a1590f-ff29-7725-8d70-5b181be646c0","quantity":1}],
+ "printings":[
+  {"printingId":"019cfc3b-03d6-7613-be34-245b185dd7c1","shortCode":"OGN-001","setId":"019cfc3b-0369-7890-a450-7859471cc3f6","markers":[],"finish":"normal","language":"EN"},
+  {"printingId":"019cfc3b-03d4-720d-baff-ee07cb49f1cb","shortCode":"OGN-255","setId":"019cfc3b-0369-7890-a450-7859471cc3f6","markers":[],"finish":"foil","language":"EN"},
+  {"printingId":"01a1590f-ff29-7725-8d70-5b181be646c0","shortCode":"OGN","setId":"019cfc3b-0369-7890-a450-7859471cc3f6","markers":[],"finish":"normal","language":"EN"}],
+ "sets":[{"id":"019cfc3b-0369-7890-a450-7859471cc3f6","slug":"OGN","name":"Origins"}]}
