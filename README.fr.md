@@ -2,15 +2,15 @@
 
 [English](README.md) · Français
 
-**Gestionnaire de collection Riftbound à héberger chez soi : suivi des cartes, des prix et des
-decks.** Hextech Vault gère tes cartes **Riftbound** (le jeu de cartes League of Legends) : ce que
-tu possèdes carte par carte, ce qu'il te manque pour finir un set, ce que ta collection vaut d'après
-les prix Cardmarket, tes decks et tes parties — sans compte, sans cloud, sur une Raspberry Pi ou
-n'importe quelle machine Linux.
+Hextech Vault est une application web pour gérer une collection de cartes **Riftbound** (le jeu de
+cartes League of Legends). Tu l'héberges chez toi, sur une Raspberry Pi ou n'importe quelle machine
+Linux. Il n'y a pas de compte à créer et rien ne part dans un cloud.
 
-Scanner de cartes · avancement des sets · historique et alertes de prix Cardmarket · classeurs ·
-decks avec contrôle de validité tournoi · plans de réserve · suivi des parties · traduction des
-cartes (chinois / anglais) · installable sur le téléphone · interface en français et en anglais.
+Elle répond à trois questions :
+
+- Qu'est-ce que je possède, et quelles cartes me manquent pour finir un set ?
+- Combien vaut ma collection d'après les prix Cardmarket ?
+- Mes decks sont-ils valides en tournoi, et que donnent-ils en partie ?
 
 ![Tableau de bord](docs/screenshots/fr/dashboard.jpg)
 
