@@ -27,8 +27,8 @@ func TestOpenAppliesMigrations(t *testing.T) {
 		if err := db.QueryRow("PRAGMA user_version").Scan(&v); err != nil {
 			t.Fatal(err)
 		}
-		if v != 14 {
-			t.Fatalf("user_version = %d, want 14", v)
+		if v != 15 {
+			t.Fatalf("user_version = %d, want 15", v)
 		}
 		var n int
 		if err := db.QueryRow("SELECT count(*) FROM pragma_table_info('card') WHERE name='base_finish'").Scan(&n); err != nil || n != 1 {

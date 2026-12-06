@@ -123,7 +123,20 @@
    "maxCopiesOverride": null,
    "additionalLegendCount": null,
    "errata": [],
-   "bans": [],
+   "bans": [
+    {
+     "formatId": "standard",
+     "formatName": "Constructed",
+     "bannedAt": "2026-11-23",
+     "reason": "Too strong."
+    },
+    {
+     "formatId": "2v2",
+     "formatName": "2v2",
+     "bannedAt": "2026-11-23",
+     "reason": "Too strong."
+    }
+   ],
    "numberedSetSlugs": [
     "OGS"
    ]
@@ -150,7 +163,14 @@
    "maxCopiesOverride": null,
    "additionalLegendCount": null,
    "errata": [],
-   "bans": [],
+   "bans": [
+    {
+     "formatId": "2v2",
+     "formatName": "2v2",
+     "bannedAt": "2026-07-24",
+     "reason": "Only there."
+    }
+   ],
    "numberedSetSlugs": [
     "OGN",
     "RAD",

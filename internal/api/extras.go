@@ -3,6 +3,7 @@ package api
 import (
 	"database/sql"
 	"encoding/csv"
+	"encoding/json"
 	"fmt"
 	"image/jpeg"
 	"net/http"
@@ -95,11 +96,14 @@ type deckJSON struct {
 	Name   string         `json:"name"`
 	Legend string         `json:"legend"` // card key, "" when none
 	Cards  []deckCardJSON `json:"cards"`
+	// Nil in a save that does not carry them (an older screen): what is kept stays.
+	Notes     *string            `json:"notes,omitempty"`
+	CardNotes *map[string]string `json:"cardNotes,omitempty"`
 }
 
 func (s *Server) decks(w http.ResponseWriter, r *http.Request) (any, error) {
 	ctx := r.Context()
-	rows, err := s.DB.QueryContext(ctx, `SELECT d.id, d.name, COALESCE(c.riftbound_id,'') FROM deck d LEFT JOIN card c ON c.id = d.legend ORDER BY d.name, d.id`)
+	rows, err := s.DB.QueryContext(ctx, `SELECT d.id, d.name, COALESCE(c.riftbound_id,''), d.notes, d.card_notes FROM deck d LEFT JOIN card c ON c.id = d.legend ORDER BY d.name, d.id`)
 	if err != nil {
 		return nil, err
 	}
@@ -107,10 +111,14 @@ func (s *Server) decks(w http.ResponseWriter, r *http.Request) (any, error) {
 	byID := map[int64]*deckJSON{}
 	for rows.Next() {
 		d := &deckJSON{Cards: []deckCardJSON{}}
-		if err := rows.Scan(&d.ID, &d.Name, &d.Legend); err != nil {
+		var notes, cardNotes string
+		if err := rows.Scan(&d.ID, &d.Name, &d.Legend, &notes, &cardNotes); err != nil {
 			rows.Close()
 			return nil, err
 		}
+		byName := map[string]string{}
+		json.Unmarshal([]byte(cardNotes), &byName)
+		d.Notes, d.CardNotes = &notes, &byName
 		out = append(out, d)
 		byID[d.ID] = d
 	}
@@ -185,6 +193,23 @@ func (s *Server) writeDeck(r *http.Request, d deckJSON) (any, error) {
 	}
 	if n, _ := res.RowsAffected(); n == 0 {
 		return nil, ledger.ErrNotFound
+	}
+	if d.Notes != nil {
+		if _, err := tx.ExecContext(ctx, `UPDATE deck SET notes = ? WHERE id = ?`, strings.TrimSpace(*d.Notes), d.ID); err != nil {
+			return nil, err
+		}
+	}
+	if d.CardNotes != nil {
+		kept := map[string]string{}
+		for name, note := range *d.CardNotes {
+			if note = strings.TrimSpace(note); note != "" {
+				kept[name] = note
+			}
+		}
+		b, _ := json.Marshal(kept)
+		if _, err := tx.ExecContext(ctx, `UPDATE deck SET card_notes = ? WHERE id = ?`, string(b), d.ID); err != nil {
+			return nil, err
+		}
 	}
 	if _, err := tx.ExecContext(ctx, `DELETE FROM deck_card WHERE deck_id = ?`, d.ID); err != nil {
 		return nil, err

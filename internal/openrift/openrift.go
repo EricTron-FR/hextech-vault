@@ -61,6 +61,11 @@ type apiCatalog struct {
 		Might      *int     `json:"might"`
 		Energy     *int     `json:"energy"`
 		Power      *int     `json:"power"`
+		Bans       *[]struct {
+			Format string `json:"formatId"`
+			Since  string `json:"bannedAt"`
+			Reason string `json:"reason"`
+		} `json:"bans"`
 	} `json:"cards"`
 	Printings map[string]apiPrinting `json:"printings"`
 }
@@ -110,27 +115,35 @@ var (
 // printing; the normal and foil printings of one card are merged back, since
 // they share one Cardmarket product. Promo and metal printings stay separate
 // cards: they are separate products.
-func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.Set, []catalogue.Text, error) {
+// Extras is what the catalogue says besides the cards themselves.
+type Extras struct {
+	Texts []catalogue.Text
+	Bans  []catalogue.Ban
+	// BansKnown is false when the answer carries no ban field at all (format changed): the list kept must stay.
+	BansKnown bool
+}
+
+func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.Set, Extras, error) {
 	var cat apiCatalog
 	if err := c.get(ctx, "/api/v1/catalog?langs=EN,"+chinese+","+traditional, &cat); err != nil {
-		return nil, nil, nil, err
+		return nil, nil, Extras{}, err
 	}
 	if len(cat.Printings) == 0 || len(cat.Cards) == 0 || len(cat.Sets) == 0 {
-		return nil, nil, nil, fmt.Errorf("openrift: catalogue sans sets, cartes ou impressions (format modifié ?)")
+		return nil, nil, Extras{}, fmt.Errorf("openrift: catalogue sans sets, cartes ou impressions (format modifié ?)")
 	}
 	var links apiLinks
 	if err := c.get(ctx, "/api/v1/prices/links", &links); err != nil {
-		return nil, nil, nil, err
+		return nil, nil, Extras{}, err
 	}
 	if len(links.Links) == 0 {
-		return nil, nil, nil, fmt.Errorf("openrift: aucun lien de prix (format modifié ?)")
+		return nil, nil, Extras{}, fmt.Errorf("openrift: aucun lien de prix (format modifié ?)")
 	}
 
 	setCode := map[string]string{}
 	var sets []catalogue.Set
 	for _, s := range cat.Sets {
 		if s.ID == "" || s.Slug == "" {
-			return nil, nil, nil, fmt.Errorf("openrift: set sans identifiant ou sans code")
+			return nil, nil, Extras{}, fmt.Errorf("openrift: set sans identifiant ou sans code")
 		}
 		setCode[s.ID] = s.Slug
 		sets = append(sets, catalogue.Set{Code: s.Slug, Name: s.Name, ReleasedOn: released(s.Releases)})
@@ -166,7 +179,7 @@ func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.S
 		set, ok := setCode[p.SetID]
 		info, okCard := cat.Cards[p.CardID]
 		if !ok || !okCard || p.ShortCode == "" || p.Rarity == "" || p.Finish == "" || info.Name == "" {
-			return nil, nil, nil, fmt.Errorf("openrift: impression %s incomplète (format modifié ?)", id)
+			return nil, nil, Extras{}, fmt.Errorf("openrift: impression %s incomplète (format modifié ?)", id)
 		}
 		key, number, markers, metal, numbered := cardKey(set, p)
 		if !numbered {
@@ -253,9 +266,23 @@ func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.S
 		cards = append(cards, g.card)
 	}
 	if float64(linked) < minLinkedShare*float64(len(cards)) {
-		return nil, nil, nil, fmt.Errorf("openrift: %d cartes sur %d seulement ont un produit Cardmarket (format modifié ?)", linked, len(cards))
+		return nil, nil, Extras{}, fmt.Errorf("openrift: %d cartes sur %d seulement ont un produit Cardmarket (format modifié ?)", linked, len(cards))
 	}
-	return cards, sets, texts(cat, ids), nil
+	extras := Extras{Texts: texts(cat, ids)}
+	// Banned in constructed play ("standard"), the format of the tournaments.
+	for _, info := range cat.Cards {
+		if info.Bans == nil {
+			continue
+		}
+		extras.BansKnown = true
+		for _, b := range *info.Bans {
+			if b.Format == "standard" {
+				extras.Bans = append(extras.Bans, catalogue.Ban{Card: cardName(info.Name, info.Types, info.Tags), Since: b.Since, Reason: b.Reason})
+			}
+		}
+	}
+	sort.Slice(extras.Bans, func(a, b int) bool { return extras.Bans[a].Card < extras.Bans[b].Card })
+	return cards, sets, extras, nil
 }
 
 // texts keeps, for each card and language, what one of its printings says: the first one in the

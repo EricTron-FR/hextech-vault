@@ -43,6 +43,35 @@ type Text struct {
 	Rules, Effect string
 }
 
+// Ban is a card banned from constructed tournaments.
+type Ban struct {
+	Card   string // the card's English name, as Card.Name
+	Since  string // YYYY-MM-DD
+	Reason string
+}
+
+// ImportBans replaces the list of banned cards. known is false when the source did not say:
+// the list is then left as it is, where an empty list from a source that speaks empties it.
+func ImportBans(ctx context.Context, db *sql.DB, bans []Ban, known bool) error {
+	if !known {
+		return nil
+	}
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.ExecContext(ctx, `DELETE FROM card_ban`); err != nil {
+		return err
+	}
+	for _, b := range bans {
+		if _, err := tx.ExecContext(ctx, `INSERT OR REPLACE INTO card_ban (card_name, banned_on, reason) VALUES (?, ?, ?)`, b.Card, b.Since, b.Reason); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
 // ImportTexts replaces the printed texts kept. An empty list leaves them as they are: a source
 // that stops giving texts must not empty the translations.
 func ImportTexts(ctx context.Context, db *sql.DB, texts []Text) error {

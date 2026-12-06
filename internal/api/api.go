@@ -41,6 +41,16 @@ type Server struct {
 	Push    push.Sender      // notifications on the subscribed phones
 }
 
+// time_ is the clock of the server, the test's when it has one.
+func time_(s *Server) time.Time {
+	if s.Now != nil {
+		return s.Now()
+	}
+	return time.Now()
+}
+
+func parseDay(day string) (time.Time, error) { return time.Parse("2006-01-02", day) }
+
 func (s *Server) day() string {
 	now := time.Now
 	if s.Now != nil {
@@ -112,6 +122,17 @@ func (s *Server) Handler() http.Handler {
 	api("POST /api/decks", s.createDeck)
 	api("PUT /api/decks/{id}", s.saveDeck)
 	api("DELETE /api/decks/{id}", s.deleteDeck)
+	api("GET /api/deck-versions", s.deckVersions)
+	api("POST /api/decks/{id}/versions", s.keepVersion)
+	api("DELETE /api/deck-versions/{id}", s.dropVersion)
+	api("GET /api/deck-plans", s.deckPlans)
+	api("PUT /api/decks/{id}/plans", s.putPlan)
+	api("DELETE /api/decks/{id}/plans", s.dropPlan)
+	api("GET /api/games", s.games)
+	api("POST /api/games", s.addGame)
+	api("PUT /api/games/{id}", s.saveGame)
+	api("DELETE /api/games/{id}", s.dropGame)
+	api("GET /api/bans", s.bans)
 	api("GET /api/push", s.pushInfo)
 	api("POST /api/push/subscribe", s.pushSubscribe)
 	api("POST /api/push/unsubscribe", s.pushUnsubscribe)

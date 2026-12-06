@@ -235,7 +235,8 @@ func TestAnEnglishCardKeepsOpenRiftsPictureAsASpareOnly(t *testing.T) {
 // The printed texts come with the catalogue, one per card and language; a traditional Chinese
 // printing brings its text and no card of its own.
 func TestTextsByLanguage(t *testing.T) {
-	cards, _, texts, err := client(t, nil).Catalogue(context.Background())
+	cards, _, extras, err := client(t, nil).Catalogue(context.Background())
+	texts := extras.Texts
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -268,5 +269,15 @@ func TestTextsByLanguage(t *testing.T) {
 	}
 	if n != 2 {
 		t.Errorf("OGS-001 is %d cards, want 2: the traditional Chinese printing is not a card", n)
+	}
+}
+
+func TestBansOfConstructedPlay(t *testing.T) {
+	_, _, extras, err := client(t, nil).Catalogue(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !extras.BansKnown || len(extras.Bans) != 1 || extras.Bans[0] != (catalogue.Ban{Card: "Annie, Fiery", Since: "2026-11-23", Reason: "Too strong."}) {
+		t.Errorf("bans = %+v (known %v), want Annie alone: the other ban is for 2v2 only", extras.Bans, extras.BansKnown)
 	}
 }
