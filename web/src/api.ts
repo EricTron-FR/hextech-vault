@@ -1,3 +1,4 @@
+import type { Texts } from "./cardtext";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { noteAnswer, offlineSince } from "./offline";
 
@@ -272,6 +273,7 @@ export async function call<T>(method: string, path: string, body?: unknown): Pro
 const get = <T,>(path: string) => () => call<T>("GET", path);
 
 export const useCatalog = () => useQuery({ queryKey: ["catalog"], queryFn: get<Catalog>("/api/catalog") });
+export const useTexts = () => useQuery({ queryKey: ["texts"], queryFn: get<Texts>("/api/texts"), staleTime: 6 * 3600 * 1000 });
 export const useSets = () => useQuery({ queryKey: ["sets"], queryFn: get<SetRow[]>("/api/sets") });
 export const useSummary = () => useQuery({ queryKey: ["summary"], queryFn: get<Summary>("/api/market/summary") });
 export const useHistory = (scope: string) =>

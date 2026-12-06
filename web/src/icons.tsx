@@ -33,6 +33,14 @@ const PATHS: Record<string, ReactNode> = {
       <path d="m7 15 4-5 4 3 5-7" />
     </>
   ),
+  // a speech bubble with lines of text: a card told in another language
+  translate: (
+    <>
+      <path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
+      <path d="M8 9h8" />
+      <path d="M8 13h5" />
+    </>
+  ),
   // a frame with a line across: the scanner
   scanner: (
     <>

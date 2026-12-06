@@ -53,6 +53,9 @@ data of the last visit.
   <img src="docs/screenshots/phone-deck.jpg" alt="Deck statistics on a phone" width="32%">
 </p>
 
+**Playing abroad.** Find a card by name, number or photo and read it in traditional Chinese,
+simplified Chinese or English, large enough to show your opponent across the table.
+
 The interface comes in French and English (Settings → App language).
 
 Also: a wishlist with alert prices, a trade list and the balance of a trade, sealed or opened boxes

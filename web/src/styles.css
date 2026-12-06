@@ -670,3 +670,42 @@ a:hover { color: var(--accent); }
 .stats .seg { align-self: center; }
 /* four pockets across on a phone: no room for the price under each card */
 @media (max-width: 700px) { .book.snug .tile .foot .price { display: none; } .book.snug .tile .foot { font-size: 10px; } .book.snug .book-page { gap: 6px; padding: 8px; } }
+
+/* ---- Traduire: a card read in another language, to show across the table */
+.tr-find { margin-bottom: 14px; }
+.tr-find .btn.busy { opacity: 0.6; pointer-events: none; }
+.tr-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; max-width: 560px; }
+.tr-pick { display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); color: inherit; text-align: left; cursor: pointer; }
+.tr-pick:hover { border-color: var(--accent); }
+.tr-pick .art, .tr-pick .noart { width: 34px; flex: none; border-radius: 3px; font-size: 0; }
+.tr-card { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.tr-art .art, .tr-art .noart { width: 100%; border-radius: 4.5% / 3.2%; }
+.tr-text { max-width: 60ch; }
+.tr-name { font-size: 30px; line-height: 1.2; font-weight: 650; margin: 0 0 8px; }
+.tr-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--muted); margin-bottom: 18px; }
+.tr-rules { font-size: 20px; line-height: 1.65; margin: 0 0 16px; color: var(--text); }
+.tr-note { color: var(--soft); font-style: italic; }
+.tr-key { display: inline-block; padding: 0 0.4em; margin-right: 0.1em; border: 1px solid currentColor; border-radius: 4px; font-weight: 650; font-size: 0.86em; line-height: 1.45; color: var(--accent); }
+.tr-arrow { color: var(--accent); margin: 0 0.15em; }
+.tr-sym { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.12em; font-style: normal; font-weight: 650; }
+.tr-sym.energy { width: 1.5em; height: 1.5em; border-radius: 50%; background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 0.82em; }
+.tr-sym.rune { width: 1.05em; height: 1.05em; border-radius: 50%; background: conic-gradient(var(--fury), var(--body), var(--order), var(--calm), var(--mind), var(--chaos), var(--fury)); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--soft); margin: 0 0.2em; }
+.tr-sym.rune.fury { background: var(--fury); } .tr-sym.rune.calm { background: var(--calm); } .tr-sym.rune.mind { background: var(--mind); }
+.tr-sym.rune.body { background: var(--body); } .tr-sym.rune.chaos { background: var(--chaos); } .tr-sym.rune.order { background: var(--order); }
+.tr-sym.word { padding: 0 0.45em; border-radius: 4px; background: var(--surface-2, var(--border)); color: var(--text); font-size: 0.8em; line-height: 1.6; }
+.tr-warn { margin-bottom: 14px; }
+.tr-show { margin-top: 6px; padding: 10px 18px; font-size: 15px; }
+.tr-hint { max-width: 60ch; line-height: 1.6; }
+/* Shown across the table: paper white, as large as the screen allows. */
+.tr-big { position: fixed; inset: 0; z-index: 200; overflow-y: auto; background: #f6f3ea; color: #14161b; padding: max(22px, env(safe-area-inset-top)) 22px 40px; cursor: pointer;
+  --text: #14161b; --bg: #f6f3ea; --soft: #4a4f5a; --muted: #5d6370; --accent: #8a6410; --border: #ddd6c4; --surface-2: #e7e0cf; }
+.tr-big-in { max-width: 34em; margin: 0 auto; font-size: clamp(17px, 2.6vmin + 9px, 30px); }
+.tr-big .tr-name { font-size: 1.7em; }
+.tr-big .tr-line { font-size: 0.72em; margin-bottom: 1em; }
+.tr-big .tr-rules { font-size: 1.12em; line-height: 1.6; }
+.tr-big-close { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 14px; font-size: 20px; color: #5d6370; }
+@media (max-width: 760px) {
+  .tr-card { grid-template-columns: 1fr; gap: 16px; }
+  .tr-art { width: min(46%, 190px); }
+  .tr-name { font-size: 25px; }
+}

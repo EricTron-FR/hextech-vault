@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { ApiError, LANGS, api, useBinders, useCardDetail, useWishes, useWrite, type Binder, type Card, type Finish } from "./api";
 import { CHART_COLORS, LineChart } from "./charts";
@@ -81,11 +82,14 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
 
   return (
     <div className="insp">
-      <div className="row">
-        <span className="num muted grow">{code(card.set, card.number)}</span>
+      <div className="row" style={{ flexWrap: "wrap", justifyContent: "flex-end" }}>
+        <span className="num muted" style={{ flex: "1 0 auto" }}>{code(card.set, card.number)}</span>
         <button className={`btn small ${wished ? "primary" : "ghost"}`} onClick={() => wish.mutate(!wished, { onError: fail })} title="Carte voulue">
           {wished ? "★ Voulue" : "☆ Wishlist"}
         </button>
+        <Link className="btn ghost small" to={`/traduire?carte=${encodeURIComponent(card.key)}`} onClick={onClose} title="Lire cette carte en chinois ou en anglais, à montrer à un adversaire">
+          Traduire
+        </Link>
         {market && (
           <a className="btn small market" href={`https://www.cardmarket.com/fr/Riftbound/Products?idProduct=${market}`} target="_blank" rel="noreferrer" title="Ouvrir la page de cette carte sur Cardmarket, dans un nouvel onglet">
             Voir sur Cardmarket

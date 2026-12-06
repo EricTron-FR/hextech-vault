@@ -1875,6 +1875,34 @@
    "size": "standard",
    "comment": null,
    "distributionChannels": []
+  },
+  "tc-annie": {
+   "shortCode": "OGS-001",
+   "setId": "019cfc3b-0369-76e1-8643-5310ac59ac33",
+   "rarity": "epic",
+   "artVariant": "normal",
+   "isSigned": false,
+   "isOvernumbered": false,
+   "markers": [],
+   "finish": "normal",
+   "images": [
+    {
+     "imageId": "img-tc"
+    }
+   ],
+   "artist": "Polar Engine Studio",
+   "publicCode": "OGS-001/024-TC",
+   "printedRulesText": "你的法術和技能造成1點額外傷害_(該法術造成的傷害逐次提高1點)_。",
+   "printedEffectText": null,
+   "flavorText": null,
+   "printedName": "安妮, 火爆",
+   "printedYear": 2025,
+   "language": "TC",
+   "canonicalRank": 1,
+   "cardId": "019cfc3b-038a-7c0c-a76c-e0a5e2f46b18",
+   "size": "standard",
+   "comment": null,
+   "distributionChannels": []
   }
  }
 }

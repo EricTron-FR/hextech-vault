@@ -77,6 +77,7 @@ func (s *Server) Handler() http.Handler {
 	}
 	api("GET /api/catalog", s.catalog)
 	api("GET /api/sets", s.sets)
+	api("GET /api/texts", s.texts)
 	api("PATCH /api/sets/{code}", s.patchSet)
 	api("POST /api/sets/{code}/fill", s.fillSet)
 	api("POST /api/movements", s.addMovement)

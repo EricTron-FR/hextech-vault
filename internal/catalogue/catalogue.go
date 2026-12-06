@@ -35,6 +35,37 @@ type Card struct {
 	Source                    string // "openrift" or "rifthunt"
 }
 
+// Text is what one card says in one language, as printed.
+type Text struct {
+	Card          string // the card's English name, as Card.Name
+	Lang          string // EN, TC (traditional Chinese), SC (simplified Chinese)
+	Name          string // the name printed in that language
+	Rules, Effect string
+}
+
+// ImportTexts replaces the printed texts kept. An empty list leaves them as they are: a source
+// that stops giving texts must not empty the translations.
+func ImportTexts(ctx context.Context, db *sql.DB, texts []Text) error {
+	if len(texts) == 0 {
+		return nil
+	}
+	tx, err := db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if _, err := tx.ExecContext(ctx, `DELETE FROM card_text`); err != nil {
+		return err
+	}
+	for _, t := range texts {
+		if _, err := tx.ExecContext(ctx, `INSERT OR REPLACE INTO card_text (card_name, lang, printed_name, rules, effect) VALUES (?, ?, ?, ?, ?)`,
+			t.Card, t.Lang, t.Name, t.Rules, t.Effect); err != nil {
+			return err
+		}
+	}
+	return tx.Commit()
+}
+
 // Stats sums up one Import call.
 type Stats struct {
 	Sets, Cards, NewCards int

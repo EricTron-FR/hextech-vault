@@ -19,7 +19,7 @@ const SAME = 0.05; // printings this close share their art: the person chooses
 type Guess = { card: Card; score: number };
 
 /** Cuts the centre of a picture to a card's proportions and returns it as a JPEG. */
-function cardShot(source: CanvasImageSource, width: number, height: number): Promise<Blob> {
+export function cardShot(source: CanvasImageSource, width: number, height: number): Promise<Blob> {
   const w = width / height > RATIO ? height * RATIO : width;
   const h = width / height > RATIO ? height : width / RATIO;
   const canvas = document.createElement("canvas");

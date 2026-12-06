@@ -27,7 +27,7 @@ func client(t *testing.T, override map[string]string) *Client {
 			return
 		}
 		switch {
-		case r.URL.Path == "/api/v1/catalog" && r.URL.Query().Get("langs") == "EN,SC":
+		case r.URL.Path == "/api/v1/catalog" && r.URL.Query().Get("langs") == "EN,SC,TC":
 			b, _ := os.ReadFile("testdata/catalog.json")
 			w.Write(b)
 		case r.URL.Path == "/api/v1/prices/links":
@@ -43,7 +43,7 @@ func client(t *testing.T, override map[string]string) *Client {
 
 func fetch(t *testing.T) (map[string]catalogue.Card, []catalogue.Set) {
 	t.Helper()
-	cards, sets, err := client(t, nil).Catalogue(context.Background())
+	cards, sets, _, err := client(t, nil).Catalogue(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -155,13 +155,13 @@ func TestCatalogueErrors(t *testing.T) {
 		"links without any product": {"/api/v1/prices/links": `{"links":{"x":{"cardmarket":{"available":false}}}}`},
 	}
 	for name, override := range cases {
-		if _, _, err := client(t, override).Catalogue(context.Background()); err == nil {
+		if _, _, _, err := client(t, override).Catalogue(context.Background()); err == nil {
 			t.Errorf("%s: want an error", name)
 		}
 	}
 	renamed, _ := os.ReadFile("testdata/catalog.json")
 	body := strings.ReplaceAll(string(renamed), `"rarity"`, `"rarityTier"`)
-	if _, _, err := client(t, map[string]string{"/api/v1/catalog": body}).Catalogue(context.Background()); err == nil {
+	if _, _, _, err := client(t, map[string]string{"/api/v1/catalog": body}).Catalogue(context.Background()); err == nil {
 		t.Error("rarity field renamed: want an error, the import would blank it on every card")
 	}
 }
@@ -229,5 +229,44 @@ func TestAnEnglishCardKeepsOpenRiftsPictureAsASpareOnly(t *testing.T) {
 	// The pictures come from the second source; OpenRift's is there for the cards that one lacks.
 	if c.ImageURL != "" || !strings.HasPrefix(c.SpareImageURL, imageBase) || !strings.HasSuffix(c.SpareImageURL, "-full.webp") {
 		t.Errorf("picture %q, spare %q", c.ImageURL, c.SpareImageURL)
+	}
+}
+
+// The printed texts come with the catalogue, one per card and language; a traditional Chinese
+// printing brings its text and no card of its own.
+func TestTextsByLanguage(t *testing.T) {
+	cards, _, texts, err := client(t, nil).Catalogue(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := map[string]catalogue.Text{}
+	for _, x := range texts {
+		k := x.Card + "/" + x.Lang
+		if _, dup := by[k]; dup {
+			t.Fatalf("%s returned twice", k)
+		}
+		by[k] = x
+	}
+	if en := by["Annie, Fiery/EN"]; en.Name != "Annie, Fiery" || !strings.HasPrefix(en.Rules, "Your spells and abilities deal 1 Bonus Damage") {
+		t.Errorf("EN = %+v", en)
+	}
+	if tc := by["Annie, Fiery/TC"]; tc.Name != "安妮, 火爆" || !strings.HasPrefix(tc.Rules, "你的法術") {
+		t.Errorf("TC = %+v", tc)
+	}
+	if _, ok := by["Blazing Scorcher/SC"]; !ok {
+		t.Error("no simplified Chinese text for Blazing Scorcher")
+	}
+	// Without the traditional Chinese printing the fixture gives the plain card and its promo.
+	n := 0
+	for _, c := range cards {
+		if c.SetCode == "OGS" && strings.HasPrefix(c.Number, "001") {
+			n++
+			if c.Variant == "Chinese" {
+				t.Errorf("%s is a Chinese card: the traditional Chinese printing must not make one", c.Key)
+			}
+		}
+	}
+	if n != 2 {
+		t.Errorf("OGS-001 is %d cards, want 2: the traditional Chinese printing is not a card", n)
 	}
 }

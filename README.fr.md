@@ -53,6 +53,9 @@ hors de chez toi avec les données de la dernière visite.
   <img src="docs/screenshots/fr/phone-deck.jpg" alt="Statistiques d'un deck sur téléphone" width="32%">
 </p>
 
+**Jouer à l'étranger.** Une carte trouvée par son nom, son numéro ou en photo se lit en chinois
+traditionnel, en chinois simplifié ou en anglais, en assez grand pour la montrer à l'adversaire.
+
 L'interface existe en français et en anglais (Réglages → Langue de l'app).
 
 Aussi : wishlist avec prix d'alerte, liste d'échange et bilan d'un échange, coffrets scellés ou

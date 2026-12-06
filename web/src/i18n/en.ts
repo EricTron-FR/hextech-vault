@@ -592,6 +592,21 @@ const TEXTS: Record<string, string> = {
   "# scellé · # ouverts": "# sealed · # opened",
   "# scellés · # ouverts": "# sealed · # opened",
 
+  // ---- translate
+  Traduire: "Translate",
+  Photo: "Photo",
+  "Lecture…": "Reading…",
+  "Nom, numéro (ogn 27) ou nom chinois…": "Name, number (ogn 27) or Chinese name…",
+  "Chercher une carte à traduire": "Find a card to translate",
+  "Pas de texte en chinois traditionnel pour cette carte : chinois simplifié.": "No traditional Chinese text for this card: simplified Chinese.",
+  "Cette carte n'a pas de texte de règles.": "This card has no rules text.",
+  "Montrer en grand": "Show large",
+  "Pas de texte dans cette langue pour": "No text in this language for",
+  "Cherche une carte ou prends-la en photo : son texte s'affiche dans la langue choisie, à montrer à ton adversaire. La recherche marche aussi hors ligne ; la photo a besoin de la Raspberry.":
+    "Find a card or take a photo of it: its text shows in the language chosen, to show your opponent. Search also works offline; the photo needs the Raspberry.",
+  "Texte de la carte en grand": "Card text, large",
+  "Lire cette carte en chinois ou en anglais, à montrer à un adversaire": "Read this card in Chinese or English, to show an opponent",
+
   // ---- trades
   "Je donne": "I give",
   "Je reçois": "I get",

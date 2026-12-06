@@ -11,6 +11,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"riftbound/internal/catalogue"
 	"riftbound/internal/scan"
 	"strings"
 	"testing"
@@ -632,4 +633,31 @@ func TestAChinesePromoSoldOnCardmarketIsShownAsAPromoWithItsCardsPicture(t *test
 		}
 	}
 	t.Fatal("card not listed")
+}
+
+func TestTextsByCardAndLanguage(t *testing.T) {
+	c, s := start(t)
+	err := catalogue.ImportTexts(context.Background(), s.DB, []catalogue.Text{
+		{Card: "Annie, Fiery", Lang: "EN", Name: "Annie, Fiery", Rules: "Your spells deal 1 Bonus Damage."},
+		{Card: "Annie, Fiery", Lang: "TC", Name: "安妮, 火爆", Rules: "你的法術和技能造成1點額外傷害。"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]map[string]struct{ Name, Rules string }
+	if code := c.do("GET", "/api/texts", nil, &got); code != 200 {
+		t.Fatalf("status %d", code)
+	}
+	if tc := got["Annie, Fiery"]["TC"]; tc.Name != "安妮, 火爆" || tc.Rules == "" || got["Annie, Fiery"]["EN"].Name != "Annie, Fiery" {
+		t.Errorf("texts = %+v", got)
+	}
+	// A source that gives no text leaves the translations in place.
+	if err := catalogue.ImportTexts(context.Background(), s.DB, nil); err != nil {
+		t.Fatal(err)
+	}
+	got = nil
+	c.do("GET", "/api/texts", nil, &got)
+	if len(got) != 1 {
+		t.Errorf("after an empty import: %d cards, want 1", len(got))
+	}
 }

@@ -77,6 +77,9 @@ type apiPrinting struct {
 	Markers        []string `json:"markers"`
 	Finish         string   `json:"finish"`
 	Language       string   `json:"language"`
+	PrintedName    string   `json:"printedName"`
+	RulesText      *string  `json:"printedRulesText"`
+	EffectText     *string  `json:"printedEffectText"`
 	Images         []struct {
 		ImageID string `json:"imageId"`
 	} `json:"images"`
@@ -84,6 +87,10 @@ type apiPrinting struct {
 
 // chinese is OpenRift's code for simplified Chinese printings.
 const chinese = "SC"
+
+// traditional is its code for traditional Chinese printings (Taiwan). They only bring their text:
+// the cards themselves are known from the English and simplified Chinese printings.
+const traditional = "TC"
 
 type apiLinks struct {
 	Links map[string]map[string]struct {
@@ -103,27 +110,27 @@ var (
 // printing; the normal and foil printings of one card are merged back, since
 // they share one Cardmarket product. Promo and metal printings stay separate
 // cards: they are separate products.
-func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.Set, error) {
+func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.Set, []catalogue.Text, error) {
 	var cat apiCatalog
-	if err := c.get(ctx, "/api/v1/catalog?langs=EN,"+chinese, &cat); err != nil {
-		return nil, nil, err
+	if err := c.get(ctx, "/api/v1/catalog?langs=EN,"+chinese+","+traditional, &cat); err != nil {
+		return nil, nil, nil, err
 	}
 	if len(cat.Printings) == 0 || len(cat.Cards) == 0 || len(cat.Sets) == 0 {
-		return nil, nil, fmt.Errorf("openrift: catalogue sans sets, cartes ou impressions (format modifié ?)")
+		return nil, nil, nil, fmt.Errorf("openrift: catalogue sans sets, cartes ou impressions (format modifié ?)")
 	}
 	var links apiLinks
 	if err := c.get(ctx, "/api/v1/prices/links", &links); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	if len(links.Links) == 0 {
-		return nil, nil, fmt.Errorf("openrift: aucun lien de prix (format modifié ?)")
+		return nil, nil, nil, fmt.Errorf("openrift: aucun lien de prix (format modifié ?)")
 	}
 
 	setCode := map[string]string{}
 	var sets []catalogue.Set
 	for _, s := range cat.Sets {
 		if s.ID == "" || s.Slug == "" {
-			return nil, nil, fmt.Errorf("openrift: set sans identifiant ou sans code")
+			return nil, nil, nil, fmt.Errorf("openrift: set sans identifiant ou sans code")
 		}
 		setCode[s.ID] = s.Slug
 		sets = append(sets, catalogue.Set{Code: s.Slug, Name: s.Name, ReleasedOn: released(s.Releases)})
@@ -152,11 +159,14 @@ func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.S
 	})
 	for _, id := range ids {
 		p := cat.Printings[id]
+		if p.Language == traditional {
+			continue
+		}
 		foreign := p.Language == chinese
 		set, ok := setCode[p.SetID]
 		info, okCard := cat.Cards[p.CardID]
 		if !ok || !okCard || p.ShortCode == "" || p.Rarity == "" || p.Finish == "" || info.Name == "" {
-			return nil, nil, fmt.Errorf("openrift: impression %s incomplète (format modifié ?)", id)
+			return nil, nil, nil, fmt.Errorf("openrift: impression %s incomplète (format modifié ?)", id)
 		}
 		key, number, markers, metal, numbered := cardKey(set, p)
 		if !numbered {
@@ -168,12 +178,7 @@ func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.S
 		}
 		if g == nil {
 			g = &group{chinese: foreign, finishes: map[string]bool{}, products: map[int]bool{}}
-			name := info.Name
-			// A legend is printed under its title alone ("Nine-Tailed Fox"); every
-			// marketplace lists it with its champion ("Ahri, Nine-Tailed Fox").
-			if first(info.Types) == "legend" && len(info.Tags) > 0 && !strings.HasPrefix(name, info.Tags[0]) {
-				name = info.Tags[0] + ", " + name
-			}
+			name := cardName(info.Name, info.Types, info.Tags)
 			g.card = catalogue.Card{
 				Key: key, SetCode: set, Number: number,
 				Name: name, Type: title(first(info.Types)), Supertype: title(first(info.SuperTypes)),
@@ -248,9 +253,59 @@ func (c *Client) Catalogue(ctx context.Context) ([]catalogue.Card, []catalogue.S
 		cards = append(cards, g.card)
 	}
 	if float64(linked) < minLinkedShare*float64(len(cards)) {
-		return nil, nil, fmt.Errorf("openrift: %d cartes sur %d seulement ont un produit Cardmarket (format modifié ?)", linked, len(cards))
+		return nil, nil, nil, fmt.Errorf("openrift: %d cartes sur %d seulement ont un produit Cardmarket (format modifié ?)", linked, len(cards))
 	}
-	return cards, sets, nil
+	return cards, sets, texts(cat, ids), nil
+}
+
+// texts keeps, for each card and language, what one of its printings says: the first one in the
+// order of ids that carries a rules text, or failing that just its printed name.
+func texts(cat apiCatalog, ids []string) []catalogue.Text {
+	type key struct{ card, lang string }
+	found := map[key]catalogue.Text{}
+	var order []key
+	for _, id := range ids {
+		p := cat.Printings[id]
+		info, ok := cat.Cards[p.CardID]
+		if !ok || p.PrintedName == "" || (p.Language != "EN" && p.Language != chinese && p.Language != traditional) {
+			continue
+		}
+		t := catalogue.Text{Card: cardName(info.Name, info.Types, info.Tags), Lang: p.Language, Name: p.PrintedName}
+		if p.RulesText != nil {
+			t.Rules = *p.RulesText
+		}
+		if p.EffectText != nil {
+			t.Effect = *p.EffectText
+		}
+		k := key{t.Card, t.Lang}
+		old, seen := found[k]
+		if !seen {
+			order = append(order, k)
+		}
+		if !seen || (old.Rules == "" && t.Rules != "") {
+			found[k] = t
+		}
+	}
+	out := make([]catalogue.Text, 0, len(order))
+	for _, k := range order {
+		out = append(out, found[k])
+	}
+	sort.Slice(out, func(a, b int) bool {
+		if out[a].Card != out[b].Card {
+			return out[a].Card < out[b].Card
+		}
+		return out[a].Lang < out[b].Lang
+	})
+	return out
+}
+
+// cardName is the name a card goes by. A legend is printed under its title alone ("Nine-Tailed
+// Fox"); every marketplace lists it with its champion ("Ahri, Nine-Tailed Fox").
+func cardName(name string, types, tags []string) string {
+	if first(types) == "legend" && len(tags) > 0 && !strings.HasPrefix(name, tags[0]) {
+		return tags[0] + ", " + name
+	}
+	return name
 }
 
 func variant(p apiPrinting, markers []string, metal bool) string {

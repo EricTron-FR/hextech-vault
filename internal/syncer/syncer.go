@@ -100,7 +100,7 @@ func Run(ctx context.Context, db *sql.DB, cfg Config) Report {
 	// 1 to 3. Catalogue: the main source, completed and cross-checked by the second one.
 	imageURLs := map[string]string{}
 	func() {
-		cards, sets, err := cfg.OpenRift.Catalogue(ctx)
+		cards, sets, texts, err := cfg.OpenRift.Catalogue(ctx)
 		if err != nil {
 			add("openrift", "", err)
 			skip("rifthunt", "catalogue principal indisponible")
@@ -132,7 +132,10 @@ func Run(ctx context.Context, db *sql.DB, cfg Config) Report {
 				}
 			}
 		}
-		add("catalogue", fmt.Sprintf("%d cartes, %d nouvelles", st.Cards, st.NewCards), err)
+		if err == nil {
+			err = catalogue.ImportTexts(ctx, db, texts)
+		}
+		add("catalogue", fmt.Sprintf("%d cartes, %d nouvelles, %d textes", st.Cards, st.NewCards, len(texts)), err)
 	}()
 
 	// 4 and 5. Cardmarket files, mapping, then the day's prices.
