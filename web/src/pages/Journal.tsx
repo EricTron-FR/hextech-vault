@@ -34,7 +34,7 @@ export function Journal() {
                 <th className="hide-s">Langue</th>
                 <th className="hide-s">Origine</th>
                 <th className="right hide-s">Cote</th>
-                <th className="right">Payé</th>
+                <th className="right">Payé · vendu</th>
                 <th />
               </tr>
             </thead>
@@ -58,7 +58,13 @@ export function Journal() {
                   <td className="right hide-s">
                     <Money cents={m.priceCents} />
                   </td>
-                  <td className="right">{m.qty > 0 && !m.undone && !m.reverses ? <PaidField kind="movement" id={m.id} cents={m.paidCents} label={`Prix payé pour ${m.name}`} /> : null}</td>
+                  <td className="right">
+                    {m.undone || m.reverses ? null : m.qty > 0 ? (
+                      <PaidField kind="movement" id={m.id} cents={m.paidCents} label={`Prix payé pour ${m.name}`} />
+                    ) : (
+                      <PaidField kind="sale" id={m.id} cents={m.receivedCents} label={`Prix de vente de ${m.name}`} />
+                    )}
+                  </td>
                   <td className="right">
                     {m.undone ? (
                       <span className="muted">annulé</span>

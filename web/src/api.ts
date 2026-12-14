@@ -87,6 +87,8 @@ export interface Movement {
   priceCents: number | null;
   /** Paid for the whole line, when the owner said so. */
   paidCents: number | null;
+  /** What a sale brought, for the whole line. */
+  receivedCents: number | null;
 }
 
 /** One purchase whose price is known, next to what it is worth today. */
@@ -103,11 +105,29 @@ export interface ProfitLine {
   paidCents: number;
   valueCents: number | null;
 }
+/** One sale, next to what the copies sold had cost (null: some had no price said). */
+export interface SaleLine {
+  id: number;
+  key: string;
+  code: string;
+  name: string;
+  detail: string;
+  qty: number;
+  day: string;
+  receivedCents: number;
+  costCents: number | null;
+}
 export interface ProfitData {
+  /** Copies still held: paid for, and worth today. */
   paidCents: number;
   valueCents: number;
   unpriced: number;
   lines: ProfitLine[];
+  /** Copies sold, over the sales whose cost is known: brought in, and what they had cost. */
+  receivedCents: number;
+  soldCostCents: number;
+  unknownSales: number;
+  sales: SaleLine[];
 }
 
 export interface Point {
@@ -352,7 +372,7 @@ export function useWrite<A, T = unknown>(fn: (arg: A) => Promise<T>) {
 }
 
 export const api = {
-  move: (m: { key: string; finish?: string; lang?: Lang; qty: number; origin?: string; note?: string; paidCents?: number | null }) =>
+  move: (m: { key: string; finish?: string; lang?: Lang; qty: number; origin?: string; note?: string; paidCents?: number | null; receivedCents?: number | null }) =>
     call<Movement>("POST", "/api/movements", m),
   quick: (text: string, lang: Lang, origin: string) => call<Movement>("POST", "/api/quick", { text, lang, origin }),
   scan: async (jpeg: Blob) => {
@@ -384,6 +404,7 @@ export const api = {
   wishesSeen: () => call("POST", "/api/wishes/seen", {}),
   watch: (key: string, minCents: number | null) => call("PUT", `/api/watches/${encodeURIComponent(key)}`, { minCents }),
   paid: (kind: "movement" | "holding", id: number, cents: number | null) => call("PUT", `/api/purchases/${kind}/${id}`, { cents }),
+  sold: (id: number, cents: number | null) => call("PUT", `/api/sales/${id}`, { cents }),
   watchesSeen: () => call("POST", "/api/watches/seen", {}),
   unwish: (key: string) => call("DELETE", `/api/wishes/${encodeURIComponent(key)}`),
   createDeck: (name: string) => call<{ id: number }>("POST", "/api/decks", { name, cards: [] }),

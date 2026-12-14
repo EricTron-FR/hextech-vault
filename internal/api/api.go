@@ -116,6 +116,7 @@ func (s *Server) Handler() http.Handler {
 	api("POST /api/watches/seen", s.watchesSeen)
 	api("GET /api/backup", s.backup)
 	api("PUT /api/purchases/{kind}/{id}", s.putPaid)
+	api("PUT /api/sales/{id}", s.putSold)
 	api("GET /api/profit", s.profit)
 	api("GET /api/drafts/{name}", s.draft)
 	api("PUT /api/drafts/{name}", s.putDraft)
@@ -263,6 +264,7 @@ func (s *Server) addMovement(w http.ResponseWriter, r *http.Request) (any, error
 		Key, Finish, Lang, Origin, Note string
 		Qty                             int
 		PaidCents                       *int // for the whole line; optional
+		ReceivedCents                   *int // a removal sold, for the whole line; optional
 	}
 	if err := decode(r, &in); err != nil {
 		return nil, err
@@ -272,6 +274,11 @@ func (s *Server) addMovement(w http.ResponseWriter, r *http.Request) (any, error
 	if err == nil && in.PaidCents != nil && *in.PaidCents > 0 && in.Qty > 0 {
 		if err = setPaid(r.Context(), s.DB, "movement", m.ID, in.PaidCents); err == nil {
 			m.PaidCents = in.PaidCents
+		}
+	}
+	if err == nil && in.ReceivedCents != nil && *in.ReceivedCents > 0 && in.Qty < 0 {
+		if err = setSold(r.Context(), s.DB, m.ID, in.ReceivedCents); err == nil {
+			m.Received, m.Origin = in.ReceivedCents, "vente"
 		}
 	}
 	return m, err

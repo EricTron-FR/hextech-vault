@@ -77,6 +77,8 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
   // What the next copy added cost; said once, used once.
   const [payText, setPayText] = useState("");
   const pay = parseEuros(payText);
+  const [sellText, setSellText] = useState("");
+  const sell = parseEuros(sellText);
   const [foil] = usePref<"on" | "off">("foil", "on");
   const market = card.finishes.find((f) => f.product)?.product;
 
@@ -180,6 +182,10 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
           Payé l'unité
           <input className={`input num paid ${pay ? "on" : ""}`} inputMode="decimal" placeholder="— €" value={payText} onChange={(e) => setPayText(e.target.value)} aria-label="Prix payé pour le prochain exemplaire ajouté, en euros" />
         </label>
+        <label className="row" title="Rempli, le prochain « − » est une vente à ce prix">
+          Vendu l'unité
+          <input className={`input num paid ${sell ? "on" : ""}`} inputMode="decimal" placeholder="— €" value={sellText} onChange={(e) => setSellText(e.target.value)} aria-label="Prix de vente du prochain exemplaire retiré, en euros" />
+        </label>
       </div>
       {card.finishes.map((f) => (
         <div className="finish" key={f.id}>
@@ -203,7 +209,11 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
                     if (Number.isNaN(pay)) return toast("Prix payé invalide");
                     move.mutate({ key: card.key, finish: f.finish, lang, qty: 1, origin, paidCents: pay }, { onSuccess: () => setPayText(""), onError: fail });
                   }}
-                  onRemove={() => move.mutate({ key: card.key, finish: f.finish, lang, qty: -1, origin: "correction" }, { onError: fail })}
+                  onRemove={() => {
+                    if (Number.isNaN(sell)) return toast("Prix de vente invalide");
+                    if (sell) return move.mutate({ key: card.key, finish: f.finish, lang, qty: -1, origin: "vente", receivedCents: sell }, { onSuccess: () => setSellText(""), onError: fail });
+                    move.mutate({ key: card.key, finish: f.finish, lang, qty: -1, origin: "correction" }, { onError: fail });
+                  }}
                 />
               </label>
             ))}
@@ -242,7 +252,13 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
                     {FINISH_LABEL[m.finish]} · {m.lang}
                     {m.origin ? ` · ${m.origin}` : ""}
                   </td>
-                  <td className="right">{m.qty > 0 && !m.undone && !m.reverses ? <PaidField kind="movement" id={m.id} cents={m.paidCents} label="Prix payé pour cet ajout" /> : null}</td>
+                  <td className="right">
+                    {m.undone || m.reverses ? null : m.qty > 0 ? (
+                      <PaidField kind="movement" id={m.id} cents={m.paidCents} label="Prix payé pour cet ajout" />
+                    ) : (
+                      <PaidField kind="sale" id={m.id} cents={m.receivedCents} label="Prix de vente de ce retrait" />
+                    )}
+                  </td>
                   <td className="right">
                     {!m.undone && !m.reverses && (
                       <button

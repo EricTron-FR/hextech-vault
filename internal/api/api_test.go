@@ -591,6 +591,67 @@ func TestProfitComparesWhatWasPaidWithTodaysQuotes(t *testing.T) {
 	}
 }
 
+// A sale says what came in: the copies sold leave the purchases they came from, oldest first, and
+// what they brought over what they cost is the gain made.
+func TestSalesMakeTheGainReal(t *testing.T) {
+	c, _ := start(t) // tst-001 is quoted 1,00 €
+	var a, b, sold struct {
+		ID            int64 `json:"id"`
+		ReceivedCents *int  `json:"receivedCents"`
+		Origin        string
+	}
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": 1, "paidCents": 2000, "origin": "achat"}, &a)
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": 3, "paidCents": 6000, "origin": "achat"}, &b)
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": -3, "receivedCents": 10500, "origin": "vente"}, &sold)
+	if sold.ReceivedCents == nil || *sold.ReceivedCents != 10500 || sold.Origin != "vente" {
+		t.Fatalf("the sale keeps its price: %+v", sold)
+	}
+	var p profitJSON
+	c.do("GET", "/api/profit", nil, &p)
+	// Sold: the copy of the first line and two of the second, 2000 + 2 × 2000.
+	if len(p.Sales) != 1 || p.Sales[0].ReceivedCents != 10500 || p.Sales[0].CostCents == nil || *p.Sales[0].CostCents != 6000 || p.Sales[0].Qty != 3 {
+		t.Fatalf("sales = %+v", p.Sales)
+	}
+	if p.ReceivedCents != 10500 || p.SoldCostCents != 6000 {
+		t.Errorf("realised = %d for %d", p.ReceivedCents, p.SoldCostCents)
+	}
+	// Still held: one copy of the second line, at its share of the price.
+	if len(p.Lines) != 1 || p.Lines[0].ID != b.ID || p.Lines[0].Qty != 1 || p.Lines[0].PaidCents != 2000 || p.PaidCents != 2000 || p.ValueCents != 100 {
+		t.Fatalf("held = %+v (paid %d, value %d)", p.Lines, p.PaidCents, p.ValueCents)
+	}
+
+	// A removal entered as a correction becomes a sale once its price is said.
+	var fix struct{ ID int64 }
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": -1, "origin": "correction"}, &fix)
+	if code := c.do("PUT", "/api/sales/"+itoa(int(fix.ID)), M{"cents": 3500}, nil); code != 200 {
+		t.Fatalf("pricing a removal: %d", code)
+	}
+	c.do("GET", "/api/profit", nil, &p)
+	if len(p.Sales) != 2 || p.ReceivedCents != 14000 || p.SoldCostCents != 8000 || len(p.Lines) != 0 {
+		t.Fatalf("after the second sale: %+v", p)
+	}
+	var moves []struct {
+		ID            int64 `json:"id"`
+		Origin        string
+		ReceivedCents *int `json:"receivedCents"`
+	}
+	c.do("GET", "/api/movements?limit=1", nil, &moves)
+	if len(moves) != 1 || moves[0].Origin != "vente" || moves[0].ReceivedCents == nil || *moves[0].ReceivedCents != 3500 {
+		t.Errorf("the journal shows the sale: %+v", moves)
+	}
+	if code := c.do("PUT", "/api/sales/"+itoa(int(a.ID)), M{"cents": 100}, nil); code != 404 {
+		t.Errorf("an entry is no sale: %d", code)
+	}
+
+	// Copies whose price was never said: what they cost is not known, and the sale stays out of the gain.
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": 1}, nil)
+	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": -1, "receivedCents": 900, "origin": "vente"}, nil)
+	c.do("GET", "/api/profit", nil, &p)
+	if len(p.Sales) != 3 || p.Sales[0].CostCents != nil || p.ReceivedCents != 14000 || p.UnknownSales != 1 {
+		t.Errorf("a sale of unknown cost: %+v", p)
+	}
+}
+
 func TestABoxAlreadyOpenedIsAddedAndTakenOff(t *testing.T) {
 	c, srv := start(t)
 	srv.DB.Exec(`INSERT INTO product (id, name) VALUES (7, 'Booster Box')`)

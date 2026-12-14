@@ -5,10 +5,11 @@ import { useShell } from "./ui";
 
 const shownEuros = (cents: number | null | undefined) => (cents == null ? "" : (cents / 100).toFixed(2).replace(".", ","));
 
-/** What was paid for an entry of the journal or for a sealed product. Empty = not said; it can be filled in or corrected at any time. */
-export function PaidField({ kind, id, cents, label }: { kind: "movement" | "holding"; id: number; cents: number | null | undefined; label: string }) {
+/** What was paid for an entry of the journal or for a sealed product, or what a removal was sold for ("sale").
+ * Empty = not said; it can be filled in or corrected at any time. */
+export function PaidField({ kind, id, cents, label }: { kind: "movement" | "holding" | "sale"; id: number; cents: number | null | undefined; label: string }) {
   const { toast } = useShell();
-  const save = useWrite((c: number | null) => api.paid(kind, id, c));
+  const save = useWrite((c: number | null) => (kind === "sale" ? api.sold(id, c) : api.paid(kind, id, c)));
   const [text, setText] = useState<string | null>(null);
   const commit = () => {
     if (text === null) return;
@@ -22,7 +23,7 @@ export function PaidField({ kind, id, cents, label }: { kind: "movement" | "hold
     <input
       className={`input num paid ${cents != null ? "on" : ""}`}
       inputMode="decimal"
-      placeholder="payé"
+      placeholder={kind === "sale" ? "vendu" : "payé"}
       aria-label={label}
       value={text ?? shownEuros(cents)}
       onClick={(e) => e.stopPropagation()}
