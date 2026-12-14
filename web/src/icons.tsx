@@ -114,6 +114,13 @@ const PATHS: Record<string, ReactNode> = {
       <circle cx="10" cy="17" r="2" />
     </>
   ),
+  // an arrow climbing: the cards that rose
+  rises: (
+    <>
+      <path d="m3 17 6-6 4 4 8-8" />
+      <path d="M15 7h6v6" />
+    </>
+  ),
   // a coin on its way up
   gains: (
     <>

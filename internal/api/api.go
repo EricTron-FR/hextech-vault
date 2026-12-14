@@ -106,6 +106,7 @@ func (s *Server) Handler() http.Handler {
 	api("DELETE /api/product-holdings/{id}", s.removeHolding)
 	api("GET /api/market/summary", s.summary)
 	api("GET /api/market/history", s.history)
+	api("GET /api/market/rises", s.rises)
 	api("GET /api/wishes", s.wishes)
 	api("PUT /api/wishes/{key}", s.putWish)
 	api("POST /api/wishes/seen", s.wishesSeen)
@@ -385,6 +386,12 @@ func (s *Server) removeHolding(w http.ResponseWriter, r *http.Request) (any, err
 
 func (s *Server) summary(w http.ResponseWriter, r *http.Request) (any, error) {
 	return valuation.Summarize(r.Context(), s.DB, s.day())
+}
+
+// rises: ?days=7|30|0 (0: since the first reading), &mine=1 for the cards owned only.
+func (s *Server) rises(w http.ResponseWriter, r *http.Request) (any, error) {
+	days, _ := strconv.Atoi(r.URL.Query().Get("days"))
+	return valuation.RisesOver(r.Context(), s.DB, s.day(), days, r.URL.Query().Get("mine") == "1")
 }
 
 func (s *Server) history(w http.ResponseWriter, r *http.Request) (any, error) {

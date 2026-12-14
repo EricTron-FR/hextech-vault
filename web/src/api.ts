@@ -310,6 +310,14 @@ export const useCatalog = () => useQuery({ queryKey: ["catalog"], queryFn: get<C
 export const useTexts = () => useQuery({ queryKey: ["texts"], queryFn: get<Texts>("/api/texts"), staleTime: 6 * 3600 * 1000 });
 export const useSets = () => useQuery({ queryKey: ["sets"], queryFn: get<SetRow[]>("/api/sets") });
 export const useSummary = () => useQuery({ queryKey: ["summary"], queryFn: get<Summary>("/api/market/summary") });
+export interface Rises {
+  /** Day the comparison starts from; "" without any reading. */
+  since: string;
+  /** Per copy: delta, price and prev are for one card; qty is the copies held (0 for a card not owned). */
+  list: Mover[];
+}
+export const useRises = (days: number, mine: boolean) =>
+  useQuery({ queryKey: ["rises", days, mine], queryFn: get<Rises>(`/api/market/rises?days=${days}&mine=${mine ? 1 : 0}`), placeholderData: (prev) => prev });
 export const useHistory = (scope: string) =>
   useQuery({ queryKey: ["history", scope], queryFn: get<Point[]>(`/api/market/history?scope=${encodeURIComponent(scope)}`) });
 export const useMovements = (limit: number) =>

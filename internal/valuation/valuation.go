@@ -122,6 +122,70 @@ func moversBetween(w world, stock map[int64]int, now, prev map[int64]quote, labe
 	return up, down
 }
 
+// Rises is the page of the largest rises: what moved most, per copy, since a day.
+type Rises struct {
+	Since string  `json:"since"` // day the comparison really starts from, "" without readings
+	List  []Mover `json:"list"`  // Delta and Qty: per copy, and the copies held (0 for a card not owned)
+}
+
+const riseCount = 60
+
+// RisesOver lists the card finishes of the whole catalogue whose quote rose most, per copy, over the
+// last days (0: since the first reading), the largest first; mine keeps only the cards owned.
+func RisesOver(ctx context.Context, db *sql.DB, day string, days int, mine bool) (Rises, error) {
+	r := Rises{List: []Mover{}}
+	_, first, err := monthAgo(ctx, db, day)
+	if err != nil || first == "" {
+		return r, err
+	}
+	from := dateOf(first)
+	if days > 0 {
+		t, _ := time.Parse("2006-01-02", day)
+		from = max(from, t.AddDate(0, 0, -days).Format("2006-01-02"))
+	}
+	w, err := load(ctx, db)
+	if err != nil {
+		return r, err
+	}
+	stock, err := stockAt(ctx, db, day)
+	if err != nil {
+		return r, err
+	}
+	now, err := quotesAt(ctx, db, "card", day)
+	if err != nil {
+		return r, err
+	}
+	old, err := quotesSince(ctx, db, from)
+	if err != nil {
+		return r, err
+	}
+	labels, err := labelsOf(ctx, db)
+	if err != nil {
+		return r, err
+	}
+	r.Since = from
+	for _, f := range w.finishes {
+		if mine && stock[f.id] == 0 {
+			continue
+		}
+		q, ok := now[f.id]
+		p, okOld := old[f.id]
+		if !ok || !okOld || !f.linked || q.suspect || p.suspect {
+			continue
+		}
+		if d := q.price - p.price; d >= moverFloor {
+			l := labels[f.id]
+			r.List = append(r.List, Mover{Key: l.key, Set: l.set, Number: l.number, Name: l.name, Finish: l.finish,
+				Qty: stock[f.id], Price: q.price, Prev: p.price, Delta: d})
+		}
+	}
+	sort.SliceStable(r.List, func(i, j int) bool { return r.List[i].Delta > r.List[j].Delta })
+	if len(r.List) > riseCount {
+		r.List = r.List[:riseCount]
+	}
+	return r, nil
+}
+
 func prevDay(day string) string {
 	t, err := time.Parse("2006-01-02", day)
 	if err != nil {

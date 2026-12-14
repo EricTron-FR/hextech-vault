@@ -237,3 +237,46 @@ func TestFirstDayIsToldFromItsFirstFile(t *testing.T) {
 		t.Errorf("Pct1 = %v, Pct30 = %v, want 40 on the 700 the cards were worth before", s.Pct1, s.Pct30)
 	}
 }
+
+// The rises page looks at the whole catalogue: a card not owned rises too, and says how many are held.
+func TestRisesCoverTheWholeCatalogue(t *testing.T) {
+	db := testdb.Open(t)
+	testdb.Seed(t, db)
+	testdb.Price(t, db, "tst-001", "normal", testdb.Day1, 100, 80)
+	testdb.Price(t, db, "tst-002", "normal", testdb.Day1, 500, 400)
+	testdb.Price(t, db, "tst-003", "normal", testdb.Day1, 100, 80)
+	ledger.Add(ctx, db, ledger.Input{Key: "tst-001", Qty: 2}, testdb.Day1)
+	testdb.Price(t, db, "tst-001", "normal", testdb.Day3, 160, 80)
+	testdb.Price(t, db, "tst-002", "normal", testdb.Day3, 900, 800)
+	testdb.Price(t, db, "tst-003", "normal", testdb.Day3, 90, 80)
+	// First quoted inside the period: compared with its own first reading, so no rise.
+	testdb.Price(t, db, "tst-004", "normal", testdb.Day3, 700, 600)
+
+	r, err := RisesOver(ctx, db, testdb.Day3, 0, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Since != testdb.Day1 {
+		t.Errorf("Since = %q", r.Since)
+	}
+	if len(r.List) != 2 || r.List[0].Key != "tst-002" || r.List[0].Delta != 400 || r.List[0].Qty != 0 ||
+		r.List[1].Key != "tst-001" || r.List[1].Delta != 60 || r.List[1].Qty != 2 || r.List[1].Prev != 100 {
+		t.Errorf("list = %+v", r.List)
+	}
+	mine, err := RisesOver(ctx, db, testdb.Day3, 7, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(mine.List) != 1 || mine.List[0].Key != "tst-001" {
+		t.Errorf("mine = %+v", mine.List)
+	}
+}
+
+func TestRisesWithoutReadings(t *testing.T) {
+	db := testdb.Open(t)
+	testdb.Seed(t, db)
+	r, err := RisesOver(ctx, db, testdb.Day3, 30, false)
+	if err != nil || r.Since != "" || r.List == nil || len(r.List) != 0 {
+		t.Errorf("r = %+v, err = %v", r, err)
+	}
+}
