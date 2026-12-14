@@ -34,7 +34,10 @@ export function LineChart({ lines, className = "chart", unit = "€" }: { lines:
       timeScale: { borderColor: "#232A36", fixLeftEdge: true, fixRightEdge: true, timeVisible: lines.some((l) => l.points.some((p) => p.day.length > 10)) },
       crosshair: { vertLine: { color: "#5B6473", labelBackgroundColor: "#232A36" }, horzLine: { color: "#5B6473", labelBackgroundColor: "#232A36" } },
       localization: { locale: uiLang === "en" ? "en-GB" : "fr-FR", priceFormatter: (p: number) => `${p.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${unit}`.trim() },
+      // The wheel and a vertical swipe scroll the page, never the chart: a mouse or trackpad wheel nearly always
+      // carries a little horizontal motion, which the chart would otherwise take, stopping the page under the cursor.
       handleScale: { mouseWheel: false },
+      handleScroll: { mouseWheel: false, vertTouchDrag: false },
     });
     // A single curve is filled underneath, fading out: the value reads as a mass, not only a line.
     if (lines.length === 1) {
