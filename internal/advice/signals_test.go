@@ -103,3 +103,16 @@ func TestSeriesKeepsLastReadingOfADate(t *testing.T) {
 		t.Errorf("series = %s, want %s", got, want)
 	}
 }
+
+func TestSeriesSkipsSuspectReadings(t *testing.T) {
+	db := testdb.Open(t)
+	testdb.Seed(t, db)
+	testdb.Price(t, db, "tst-001", "normal", "2026-12-05", 100, 90)
+	testdb.Price(t, db, "tst-001", "normal", "2026-12-06", 900, 850)
+	db.Exec(`UPDATE price_point SET suspect = 1 WHERE day = '2026-12-06'`)
+	id := testdb.Int(t, db, `SELECT cf.id FROM card_finish cf JOIN card c ON c.id = cf.card_id WHERE c.riftbound_id = 'tst-001' AND cf.finish = 'normal'`)
+	s, _ := Series(ctx, db, "2026-12-07", 30)
+	if len(s[int64(id)]) != 1 || s[int64(id)][0].Price != 100 {
+		t.Errorf("a suspect reading fed the series: %+v", s[int64(id)])
+	}
+}

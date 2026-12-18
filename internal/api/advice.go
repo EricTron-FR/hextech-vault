@@ -108,7 +108,7 @@ func (s *Server) putRotation(w http.ResponseWriter, r *http.Request) (any, error
 	if err := decode(r, &in); err != nil {
 		return nil, err
 	}
-	var date any
+	date := "" // erased: kept apart from NULL so the known days are never put back
 	if in.Date != nil && *in.Date != "" {
 		if _, err := time.Parse("2006-01-02", *in.Date); err != nil {
 			return nil, fmt.Errorf("%w : date attendue au format AAAA-MM-JJ", errBadRequest)

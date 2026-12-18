@@ -168,13 +168,15 @@ func TestBuyIsNotDuplicatedAndCloses(t *testing.T) {
 		t.Fatalf("%d advice rows after two runs the same day", n)
 	}
 	db.Exec(`DELETE FROM meta_flag`)
-	run(t, db, "2027-01-05")
+	for _, d := range []string{"2027-01-05", "2027-01-06", "2027-01-07"} {
+		run(t, db, d)
+	}
 	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE ended_on = '2027-01-05'`); n != 1 {
 		t.Fatal("advice not closed once its signals went")
 	}
-	flag(t, db, "tst-001", "2027-01-05")
-	run(t, db, "2027-01-06")
-	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE ended_on IS NULL AND started_on = '2027-01-06'`); n != 1 {
+	flag(t, db, "tst-001", "2027-01-08")
+	run(t, db, "2027-01-08")
+	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE ended_on IS NULL AND started_on = '2027-01-08'`); n != 1 {
 		t.Fatal("signals back: a new advice should open")
 	}
 }
@@ -319,5 +321,101 @@ func TestTargetReadsTheCheapestOffer(t *testing.T) {
 	run(t, db, today)
 	if _, sell := open(t, db); len(sell) != 0 {
 		t.Fatalf("the trend is over the price asked but no offer is: %+v", sell)
+	}
+}
+
+// own records copies held for play: no price, not for resale.
+func own(t *testing.T, db *sql.DB, key, finish string, qty int, on string) {
+	t.Helper()
+	if _, err := db.Exec(`INSERT INTO movement (card_finish_id, moved_on, qty, origin)
+		SELECT cf.id, ?, ?, 'booster' FROM card_finish cf JOIN card c ON c.id = cf.card_id WHERE c.riftbound_id = ? AND cf.finish = ?`,
+		on, qty, key, finish); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestSellIgnoresCopiesNotForResale(t *testing.T) {
+	db := setup(t)
+	db.Exec(`UPDATE card_set SET rotates_on = '2027-03-05' WHERE code = 'TST'`)
+	quotes(t, db, "tst-002", "normal", flat(31, 1600), flat(31, 1500))
+	own(t, db, "tst-002", "normal", 1, testdb.Day1) // the copy Eric plays
+	bought(t, db, "tst-002", "normal", 1, 1000)
+	run(t, db, today)
+	if _, sell := open(t, db); len(sell) != 1 || sell[0].Held != 1 {
+		t.Fatalf("one copy held for resale: %+v", sell)
+	}
+	own(t, db, "tst-002", "normal", -1, today) // the copy bought for resale, sold
+	if _, sell := open(t, db); len(sell) != 0 {
+		t.Fatalf("sold, even before the next run, it should leave « À vendre »: %+v", sell)
+	}
+	run(t, db, today)
+	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE kind = 'sell' AND ended_on IS NULL`); n != 0 {
+		t.Fatal("the advice to sell should close once the resale copy is sold")
+	}
+}
+
+func TestUndoneResaleLineDoesNotCount(t *testing.T) {
+	db := setup(t)
+	db.Exec(`UPDATE card_set SET rotates_on = '2027-03-05' WHERE code = 'TST'`)
+	quotes(t, db, "tst-002", "normal", flat(31, 1600), flat(31, 1500))
+	own(t, db, "tst-002", "normal", 1, testdb.Day1)
+	id := bought(t, db, "tst-002", "normal", 1, 1000)
+	db.Exec(`INSERT INTO movement (card_finish_id, moved_on, qty, origin, reverses) SELECT card_finish_id, ?, -1, 'annulation', id FROM movement WHERE id = ?`, today, id)
+	run(t, db, today)
+	if _, sell := open(t, db); len(sell) != 0 {
+		t.Fatalf("an undone purchase is not a copy to sell: %+v", sell)
+	}
+}
+
+func TestTargetAloneIsNotToldAgain(t *testing.T) {
+	db := setup(t)
+	quotes(t, db, "tst-004", "normal", flat(31, 1600), flat(31, 1550))
+	bought(t, db, "tst-004", "normal", 1, 900)
+	db.Exec(`INSERT INTO price_watch (card_id, min_cents) SELECT id, 1500 FROM card WHERE riftbound_id = 'tst-004'`)
+	if news := run(t, db, today); len(news) != 0 {
+		t.Fatalf("the existing alert already tells a reached price: %+v", news)
+	}
+	if _, sell := open(t, db); len(sell) != 1 {
+		t.Fatal("the page still shows it")
+	}
+}
+
+func TestSignalsMustFailThreeDaysToClose(t *testing.T) {
+	db := setup(t)
+	p, l := tight(1000)
+	quotes(t, db, "tst-001", "normal", p, l)
+	flag(t, db, "tst-001", "2026-12-20")
+	run(t, db, today)
+	db.Exec(`DELETE FROM meta_flag`)
+	run(t, db, "2027-01-05")
+	run(t, db, "2027-01-06")
+	if buy, _ := open(t, db); len(buy) != 1 {
+		t.Fatal("two days without its signals: still open")
+	}
+	flag(t, db, "tst-001", "2027-01-06")
+	run(t, db, "2027-01-07")
+	db.Exec(`DELETE FROM meta_flag`)
+	run(t, db, "2027-01-08")
+	run(t, db, "2027-01-09")
+	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE ended_on IS NULL`); n != 1 {
+		t.Fatal("signals came back: the count of missed days starts again")
+	}
+	run(t, db, "2027-01-10")
+	if n := testdb.Int(t, db, `SELECT COUNT(*) FROM advice WHERE ended_on = '2027-01-08'`); n != 1 {
+		t.Fatal("three days without its signals: closed, from the first of them")
+	}
+}
+
+func TestNoSecondSellPushWithinThirtyDays(t *testing.T) {
+	db := setup(t)
+	db.Exec(`UPDATE card_set SET rotates_on = '2027-03-05' WHERE code = 'TST'`)
+	quotes(t, db, "tst-002", "normal", flat(31, 1600), flat(31, 1500))
+	bought(t, db, "tst-002", "normal", 1, 1000)
+	if news := run(t, db, today); len(news) != 1 {
+		t.Fatal("first time: told")
+	}
+	db.Exec(`UPDATE advice SET ended_on = '2027-01-05'`)
+	if news := run(t, db, "2027-01-20"); len(news) != 0 {
+		t.Fatalf("reopened 15 days after the last one: not told again: %+v", news)
 	}
 }

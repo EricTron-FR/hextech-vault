@@ -46,7 +46,9 @@ type item struct {
 	rotatesOn         string
 	series            []Reading
 	stock             int
-	resaleQty, paid   int
+	resaleBought      int // copies bought for resale, undone lines left out
+	resaleHeld        int // of those, still held: bought less sold since, never more than the stock
+	paid              int // paid for the copies bought for resale
 	target            int // price_watch, 0 when none
 	flaggedOn         string
 }
@@ -67,14 +69,18 @@ func state(ctx context.Context, db *sql.DB, day string) ([]*item, error) {
 	rows, err := db.QueryContext(ctx, `SELECT cf.id, c.id, c.set_id, c.riftbound_id, s.code, c.collector_number, c.name, cf.finish,
 		COALESCE(s.rotates_on, ''),
 		COALESCE((SELECT SUM(m.qty) FROM movement m WHERE m.card_finish_id = cf.id AND m.moved_on <= ?), 0),
-		COALESCE((SELECT SUM(m.qty) FROM movement m JOIN purchase p ON p.kind = 'movement' AND p.ref_id = m.id
-		          WHERE m.card_finish_id = cf.id AND p.for_resale = 1), 0),
-		COALESCE((SELECT SUM(p.paid_cents) FROM movement m JOIN purchase p ON p.kind = 'movement' AND p.ref_id = m.id
-		          WHERE m.card_finish_id = cf.id AND p.for_resale = 1), 0),
+		COALESCE(r.qty, 0), COALESCE(r.paid, 0),
+		COALESCE((SELECT -SUM(o.qty) FROM movement o WHERE o.card_finish_id = cf.id AND o.qty < 0 AND o.reverses IS NULL
+		          AND NOT EXISTS (SELECT 1 FROM movement u WHERE u.reverses = o.id)
+		          AND o.moved_on >= r.first AND o.moved_on <= ?), 0),
 		COALESCE((SELECT w.min_cents FROM price_watch w WHERE w.card_id = c.id), 0),
 		COALESCE((SELECT f.flagged_on FROM meta_flag f WHERE f.card_id = c.id), '')
 		FROM card_finish cf JOIN card c ON c.id = cf.card_id JOIN card_set s ON s.id = c.set_id
-		WHERE cf.cardmarket_id IS NOT NULL ORDER BY c.riftbound_id, cf.finish`, day[:10]+"~")
+		LEFT JOIN (SELECT m.card_finish_id AS id, SUM(m.qty) AS qty, SUM(p.paid_cents) AS paid, MIN(m.moved_on) AS first
+		           FROM movement m JOIN purchase p ON p.kind = 'movement' AND p.ref_id = m.id
+		           WHERE p.for_resale = 1 AND NOT EXISTS (SELECT 1 FROM movement u WHERE u.reverses = m.id)
+		           GROUP BY m.card_finish_id) r ON r.id = cf.id
+		WHERE cf.cardmarket_id IS NOT NULL ORDER BY c.riftbound_id, cf.finish`, day[:10]+"~", day[:10]+"~")
 	if err != nil {
 		return nil, err
 	}
@@ -82,10 +88,12 @@ func state(ctx context.Context, db *sql.DB, day string) ([]*item, error) {
 	var out []*item
 	for rows.Next() {
 		it := &item{}
+		var sold int
 		if err := rows.Scan(&it.finish, &it.card, &it.set, &it.key, &it.setCode, &it.num, &it.name, &it.finishName,
-			&it.rotatesOn, &it.stock, &it.resaleQty, &it.paid, &it.target, &it.flaggedOn); err != nil {
+			&it.rotatesOn, &it.stock, &it.resaleBought, &it.paid, &sold, &it.target, &it.flaggedOn); err != nil {
 			return nil, err
 		}
+		it.resaleHeld = max(0, min(it.stock, it.resaleBought-sold))
 		it.series = series[it.finish]
 		out = append(out, it)
 	}
@@ -134,8 +142,7 @@ func pct(f float64) int { return int(math.Round(f * 100)) }
 // buyAdvice is the advice to buy one finish on day, or nil.
 func buyAdvice(it *item, siblings []*item, day string, fees Fees) *Advice {
 	now := it.now()
-	if len(it.series) == 0 || now.Suspect || now.Price < floorCents || it.rotatesOn == "" ||
-		daysBetween(day, it.rotatesOn) < buyMinDays || (it.resaleQty > 0 && it.stock > 0) {
+	if !buyable(it, day) || len(it.series) == 0 || now.Price < floorCents {
 		return nil
 	}
 	var reasons []Reason
@@ -167,8 +174,14 @@ func buyAdvice(it *item, siblings []*item, day string, fees Fees) *Advice {
 }
 
 // sellAdvice is the advice to sell one finish bought for resale, or nil.
+// buyable: a card may be advised to buy at all, whatever its signals; one that no longer is loses its
+// advice at once, while one whose signals go keeps it a few days (signals come and go with the noise).
+func buyable(it *item, day string) bool {
+	return it.rotatesOn != "" && daysBetween(day, it.rotatesOn) >= buyMinDays && it.resaleHeld == 0
+}
+
 func sellAdvice(it *item, day string, fees Fees) *Advice {
-	if it.resaleQty <= 0 || it.stock <= 0 {
+	if it.resaleHeld <= 0 {
 		return nil
 	}
 	var reasons []Reason
@@ -204,9 +217,9 @@ func (it *item) advice(kind string, fees Fees) Advice {
 	if kind == "buy" {
 		a.Breakeven = fees.Breakeven(low)
 	} else {
-		a.Held = it.stock
-		if it.resaleQty > 0 {
-			a.PaidPerCopy = it.paid / it.resaleQty
+		a.Held = it.resaleHeld
+		if it.resaleBought > 0 {
+			a.PaidPerCopy = it.paid / it.resaleBought
 		}
 		a.NetGain = now.Price*(10000-fees.BasisPoints)/10000 - fees.FixedCents - a.PaidPerCopy
 	}
@@ -268,30 +281,38 @@ func Run(ctx context.Context, db *sql.DB, day string) ([]Advice, error) {
 		return nil, err
 	}
 	defer tx.Rollback()
-	open := map[string]int64{} // finish id|kind -> advice id
-	rows, err := tx.QueryContext(ctx, `SELECT id, card_finish_id, kind FROM advice WHERE ended_on IS NULL`)
+	type row struct {
+		id, finish int64
+		kind       string
+		missed     string // first day its signals went, "" while they hold
+	}
+	open := map[string]row{} // finish id|kind -> open advice
+	rows, err := tx.QueryContext(ctx, `SELECT id, card_finish_id, kind, COALESCE(missed_on, '') FROM advice WHERE ended_on IS NULL`)
 	if err != nil {
 		return nil, err
 	}
 	for rows.Next() {
-		var id, f int64
-		var kind string
-		if err := rows.Scan(&id, &f, &kind); err != nil {
+		var r row
+		if err := rows.Scan(&r.id, &r.finish, &r.kind, &r.missed); err != nil {
 			rows.Close()
 			return nil, err
 		}
-		open[fmt.Sprintf("%d|%s", f, kind)] = id
+		open[fmt.Sprintf("%d|%s", r.finish, r.kind)] = r
 	}
 	rows.Close()
+	byFinish := map[int64]*item{}
+	for _, it := range byKey {
+		byFinish[it.finish] = it
+	}
 	var opened []Advice
 	keep := func(list []*Advice) error {
 		for _, a := range list {
 			it := byKey[a.Key+"|"+a.Finish]
 			reasons, _ := json.Marshal(a.Reasons)
 			k := fmt.Sprintf("%d|%s", it.finish, a.Kind)
-			if id, ok := open[k]; ok {
+			if r, ok := open[k]; ok {
 				delete(open, k)
-				if _, err := tx.ExecContext(ctx, `UPDATE advice SET reasons = ? WHERE id = ?`, string(reasons), id); err != nil {
+				if _, err := tx.ExecContext(ctx, `UPDATE advice SET reasons = ?, missed_on = NULL WHERE id = ?`, string(reasons), r.id); err != nil {
 					return err
 				}
 				continue
@@ -304,8 +325,15 @@ func Run(ctx context.Context, db *sql.DB, day string) ([]Advice, error) {
 				VALUES (?, ?, ?, ?, NULLIF(?, 0), ?, ?)`, it.finish, a.Kind, day[:10], a.Price, a.Low, breakeven, string(reasons)); err != nil {
 				return err
 			}
-			if a.Kind == "sell" {
-				opened = append(opened, *a)
+			if a.Kind == "sell" && worthTelling(*a) {
+				var recent int
+				if err := tx.QueryRowContext(ctx, `SELECT COUNT(*) FROM advice WHERE card_finish_id = ? AND kind = 'sell'
+					AND ended_on IS NOT NULL AND ended_on >= date(?, '-30 days')`, it.finish, day[:10]).Scan(&recent); err != nil {
+					return err
+				}
+				if recent == 0 {
+					opened = append(opened, *a)
+				}
 			}
 		}
 		return nil
@@ -316,12 +344,36 @@ func Run(ctx context.Context, db *sql.DB, day string) ([]Advice, error) {
 	if err := keep(sells); err != nil {
 		return nil, err
 	}
-	for _, id := range open {
-		if _, err := tx.ExecContext(ctx, `UPDATE advice SET ended_on = ? WHERE id = ?`, day[:10], id); err != nil {
+	// The advice no longer given today: closed at once when the card can no longer be advised at all,
+	// after graceDays when only its signals went (from the first of those days).
+	for _, r := range open {
+		it := byFinish[r.finish]
+		still := it != nil && ((r.kind == "buy" && buyable(it, day)) || (r.kind == "sell" && it.resaleHeld > 0))
+		var err error
+		switch {
+		case !still:
+			_, err = tx.ExecContext(ctx, `UPDATE advice SET ended_on = ? WHERE id = ?`, day[:10], r.id)
+		case r.missed == "":
+			_, err = tx.ExecContext(ctx, `UPDATE advice SET missed_on = ? WHERE id = ?`, day[:10], r.id)
+		case daysBetween(r.missed, day) >= graceDays-1:
+			_, err = tx.ExecContext(ctx, `UPDATE advice SET ended_on = missed_on WHERE id = ?`, r.id)
+		}
+		if err != nil {
 			return nil, err
 		}
 	}
 	return opened, tx.Commit()
+}
+
+// worthTelling: a notification is sent for a new advice to sell, except when its only reason is the
+// price asked being reached, which the existing alert already tells.
+func worthTelling(a Advice) bool {
+	for _, r := range a.Reasons {
+		if r.Signal != TargetReached {
+			return true
+		}
+	}
+	return false
 }
 
 // Open lists the advice still open, as it reads on day: prices, copies and gains of now.
@@ -351,7 +403,8 @@ func Open(ctx context.Context, db *sql.DB, day string) (buy, sell []Advice, err 
 			return nil, nil, err
 		}
 		it := byFinish[f]
-		if it == nil {
+		// Bought or sold since the last run: not shown until the next one closes it.
+		if it == nil || (kind == "buy" && it.resaleHeld > 0) || (kind == "sell" && it.resaleHeld == 0) {
 			continue
 		}
 		a := it.advice(kind, fees)

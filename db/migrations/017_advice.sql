@@ -1,5 +1,5 @@
 -- Advice to buy cards to sell them later, and to sell them before their set leaves Standard.
-ALTER TABLE card_set ADD COLUMN rotates_on TEXT;   -- day the set leaves Standard; NULL = unknown, never advised
+ALTER TABLE card_set ADD COLUMN rotates_on TEXT;   -- day the set leaves Standard; NULL = never set, '' = erased: never advised
 UPDATE card_set SET rotates_on = '2028-01-01' WHERE code IN ('OGN','SFD','UNL','VEN','RAD') AND rotates_on IS NULL;
 UPDATE card_set SET rotates_on = '2029-01-01' WHERE code IN ('LGC','REC') AND rotates_on IS NULL;
 
@@ -23,6 +23,7 @@ CREATE TABLE advice (
   price_cents     INTEGER NOT NULL,   -- trend when opened
   low_cents       INTEGER,            -- cheapest offer when opened
   breakeven_cents INTEGER,            -- trend at which a resale covers the price and the fees
-  reasons         TEXT NOT NULL       -- JSON [{signal, text}], kept up to date while open
+  reasons         TEXT NOT NULL,      -- JSON [{signal, text}], kept up to date while open
+  missed_on       TEXT                -- first day its signals went; closed after a few such days
 );
 CREATE UNIQUE INDEX advice_open ON advice (card_finish_id, kind) WHERE ended_on IS NULL;

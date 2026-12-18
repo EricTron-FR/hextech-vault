@@ -54,3 +54,15 @@ func TestFeesDefaultsAndBreakeven(t *testing.T) {
 		t.Errorf("after save = %+v", f)
 	}
 }
+
+func TestDefaultRotationsKeepAnErasedDay(t *testing.T) {
+	db := testdb.Open(t)
+	catalogue.Import(ctx, db, []catalogue.Set{{Code: "OGN", Name: "Origins"}}, nil, testdb.Day1)
+	db.Exec(`UPDATE card_set SET rotates_on = '' WHERE code = 'OGN'`)
+	DefaultRotations(ctx, db)
+	var v string
+	db.QueryRow(`SELECT rotates_on FROM card_set WHERE code = 'OGN'`).Scan(&v)
+	if v != "" {
+		t.Errorf("an erased day came back: %q", v)
+	}
+}

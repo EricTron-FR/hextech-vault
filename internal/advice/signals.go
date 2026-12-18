@@ -21,6 +21,7 @@ const (
 	sellBeforeDays = 92   // sell in the last three months before the rotation
 	floorCents     = 500  // cards cheaper than this are never advised: the fees eat the gain
 	maxBuy         = 20
+	graceDays      = 3 // an advice whose signals went closes after this many days without them
 )
 
 // Reading is the quote of a card finish on one date: the last reading of that date.
@@ -54,7 +55,7 @@ func Series(ctx context.Context, db *sql.DB, day string, days int) (map[int64][]
 	}
 	from := t.AddDate(0, 0, -days).Format("2006-01-02")
 	rows, err := db.QueryContext(ctx, `SELECT item_id, day, price_cents, COALESCE(low_cents, 0), suspect
-		FROM price_point WHERE item_kind = 'card' AND source = 'cardmarket' AND day > ? AND day <= ?
+		FROM price_point WHERE item_kind = 'card' AND source = 'cardmarket' AND suspect = 0 AND day > ? AND day <= ?
 		ORDER BY item_id, day`, from, day[:10]+"~")
 	if err != nil {
 		return nil, err

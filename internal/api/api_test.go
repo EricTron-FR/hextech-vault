@@ -759,8 +759,8 @@ func TestAdviceOverHTTP(t *testing.T) {
 		t.Errorf("sets = %+v", sets)
 	}
 	c.do("PUT", "/api/sets/TST/rotation", M{"date": nil}, nil)
-	if n := testdb.Int(t, s.DB, `SELECT COUNT(*) FROM card_set WHERE code = 'TST' AND rotates_on IS NULL`); n != 1 {
-		t.Fatal("rotation not erased")
+	if n := testdb.Int(t, s.DB, `SELECT COUNT(*) FROM card_set WHERE code = 'TST' AND rotates_on = ''`); n != 1 {
+		t.Fatal("rotation not erased: an erased day is kept as '', so the defaults never put it back")
 	}
 	if code := c.do("PUT", "/api/sets/TST/rotation", M{"date": "bientôt"}, nil); code != 400 {
 		t.Errorf("a date that is not one: %d", code)
