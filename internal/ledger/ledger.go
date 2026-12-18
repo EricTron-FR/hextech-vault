@@ -60,6 +60,7 @@ type Movement struct {
 	Undone     bool   `json:"undone"`
 	PriceCents *int   `json:"priceCents"`
 	PaidCents  *int   `json:"paidCents"`     // paid for the whole line, when the owner said so
+	ForResale  bool   `json:"forResale"`     // bought to be sold again
 	Received   *int   `json:"receivedCents"` // what a sale brought, for the whole line
 }
 
@@ -400,6 +401,7 @@ const selectMovement = `SELECT m.id, c.riftbound_id, s.code, c.collector_number,
 	m.created_at, COALESCE(m.origin,''), COALESCE(m.note,''), COALESCE(m.batch,''), m.reverses,
 	EXISTS (SELECT 1 FROM movement r WHERE r.reverses = m.id), q.price_cents,
 	(SELECT pu.paid_cents FROM purchase pu WHERE pu.kind = 'movement' AND pu.ref_id = m.id),
+	COALESCE((SELECT pu.for_resale FROM purchase pu WHERE pu.kind = 'movement' AND pu.ref_id = m.id), 0),
 	(SELECT sa.received_cents FROM sale sa WHERE sa.movement_id = m.id)
 	FROM movement m
 	JOIN card_finish cf ON cf.id = m.card_finish_id
@@ -412,7 +414,7 @@ func scan(row interface{ Scan(...any) error }) (Movement, error) {
 	var rev sql.NullInt64
 	var price, paid, received sql.NullInt64
 	err := row.Scan(&m.ID, &m.Key, &m.Set, &m.Number, &m.Name, &m.Finish, &m.Lang, &m.Qty, &m.Day, &m.CreatedAt,
-		&m.Origin, &m.Note, &m.Batch, &rev, &m.Undone, &price, &paid, &received)
+		&m.Origin, &m.Note, &m.Batch, &rev, &m.Undone, &price, &paid, &m.ForResale, &received)
 	if received.Valid {
 		r := int(received.Int64)
 		m.Received = &r
