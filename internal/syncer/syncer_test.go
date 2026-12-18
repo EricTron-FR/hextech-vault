@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"riftbound/internal/advice"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -401,5 +402,48 @@ func TestEachNewPriceFileIsAReadingAndTheSameFileNone(t *testing.T) {
 	w.run()
 	if n := w.count(t, `SELECT count(*) FROM portfolio_snapshot WHERE scope = 'all' AND day IN ('2026-12-06', '2026-12-07')`); n != 2 {
 		t.Errorf("%d daily values, want the 6th and the 7th", n)
+	}
+}
+
+func TestSyncRunsAdvice(t *testing.T) {
+	w := newWorld(t)
+	if r := w.run(); r.Failed() {
+		t.Fatalf("%+v", r.Steps)
+	}
+	// A card bought for resale, its set leaving Standard within a month: to sell.
+	w.db.Exec(`UPDATE card_set SET rotates_on = '2027-01-01'`)
+	res, err := w.db.Exec(`INSERT INTO movement (card_finish_id, moved_on, qty, origin)
+		SELECT item_id, '2026-12-01', 1, 'achat' FROM price_point WHERE item_kind = 'card' LIMIT 1`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, _ := res.LastInsertId()
+	w.db.Exec(`INSERT INTO purchase (kind, ref_id, paid_cents, for_resale) VALUES ('movement', ?, 100, 1)`, id)
+	step := func(r Report) StepResult {
+		for _, s := range r.Steps {
+			if s.Name == "advice" {
+				return s
+			}
+		}
+		t.Fatalf("no advice step: %+v", r.Steps)
+		return StepResult{}
+	}
+	first := step(w.run())
+	if first.Err != nil || first.Detail != "0 conseils d'achat, 1 à vendre dont 1 nouveau" {
+		t.Errorf("first run: %+v", first)
+	}
+	second := step(w.run())
+	if second.Err != nil || second.Detail != "0 conseils d'achat, 1 à vendre dont 0 nouveau" {
+		t.Errorf("second run the same day tells again: %+v", second)
+	}
+}
+
+func TestSellBodyNamesThreeCards(t *testing.T) {
+	list := []advice.Advice{{Name: "A"}, {Name: "B"}, {Name: "C"}, {Name: "D"}, {Name: "E"}}
+	if got := sellBody(list); got != "A, B, C, et 2 autres" {
+		t.Errorf("sellBody = %q", got)
+	}
+	if got := sellBody(list[:2]); got != "A, B" {
+		t.Errorf("sellBody = %q", got)
 	}
 }

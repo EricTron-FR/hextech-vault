@@ -251,6 +251,33 @@ func Run(ctx context.Context, db *sql.DB, cfg Config) Report {
 		add("highs", detail, err)
 	}()
 
+	// Advice to buy and to sell: opened, kept up to date and closed; a notification for each card
+	// newly to sell, never twice for the same advice.
+	func() {
+		news, err := advice.Run(ctx, db, day)
+		if err != nil {
+			add("advice", "", err)
+			return
+		}
+		buy, sell, err := advice.Open(ctx, db, day)
+		if err != nil {
+			add("advice", "", err)
+			return
+		}
+		detail := fmt.Sprintf("%d conseils d'achat, %d à vendre dont %d nouveau", len(buy), len(sell), len(news))
+		if len(news) > 0 {
+			n, err := cfg.Push.Send(ctx, db, push.Notice{Title: "À vendre", Body: sellBody(news), URL: "/conseils?onglet=vendre"})
+			if err != nil {
+				err = fmt.Errorf("notification non partie : %w", err)
+			} else if n > 0 {
+				detail += fmt.Sprintf(", sur %d appareils", n)
+			}
+			add("advice", detail, err)
+			return
+		}
+		add("advice", detail, nil)
+	}()
+
 	// 6. Backup, whatever happened above.
 	detail, err := Backup(ctx, db, cfg, start)
 	add("backup", detail, err)
@@ -366,4 +393,17 @@ func Revalue(ctx context.Context, db *sql.DB, from, to string) error {
 		}
 	}
 	return nil
+}
+
+// sellBody names the cards newly to sell: three at most, then how many more.
+func sellBody(list []advice.Advice) string {
+	names := []string{}
+	for i, a := range list {
+		if i == 3 {
+			names = append(names, fmt.Sprintf("et %d autres", len(list)-3))
+			break
+		}
+		names = append(names, a.Name)
+	}
+	return strings.Join(names, ", ")
 }
