@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"riftbound/internal/advice"
 	"strings"
 	"time"
 	_ "time/tzdata" // the day of a reading is a Paris date, even on a host without zoneinfo
@@ -137,6 +138,9 @@ func Run(ctx context.Context, db *sql.DB, cfg Config) Report {
 		}
 		if err == nil {
 			err = catalogue.ImportBans(ctx, db, extras.Bans, extras.BansKnown)
+		}
+		if err == nil {
+			err = advice.DefaultRotations(ctx, db)
 		}
 		add("catalogue", fmt.Sprintf("%d cartes, %d nouvelles, %d textes, %d bannies", st.Cards, st.NewCards, len(extras.Texts), len(extras.Bans)), err)
 	}()
