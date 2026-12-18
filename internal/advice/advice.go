@@ -182,7 +182,7 @@ func sellAdvice(it *item, day string, fees Fees) *Advice {
 		}
 		reasons = append(reasons, Reason{Fading, fmt.Sprintf("La cote a reculé de %d %% depuis son plus haut", pct(1-float64(it.now().Price)/float64(peak)))})
 	}
-	if it.target > 0 && it.now().Price >= it.target {
+	if it.target > 0 && it.now().Low >= it.target {
 		reasons = append(reasons, Reason{TargetReached, "Ton prix de vente (" + euros(it.target) + ") est atteint"})
 	}
 	if len(reasons) == 0 {

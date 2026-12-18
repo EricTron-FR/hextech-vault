@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { ApiError, api, useSets, useSummary, useWrite } from "../api";
+import { ApiError, api, useAdvice, useSets, useSummary, useWrite } from "../api";
 import { useCards } from "../data";
-import { reading } from "../format";
+import { parseEuros, reading } from "../format";
 import { setUiLang, uiLang, type UiLang } from "../i18n";
 import { disablePush, enablePush, pushState, type PushState } from "../push";
 import { Seg, usePref, useShell } from "../ui";
@@ -85,6 +85,8 @@ export function Settings() {
       </section>
 
       <Notifications />
+
+      <AdviceSettings />
 
       <section style={{ marginBottom: 26 }}>
         <h2 style={{ marginBottom: 8 }}>Sets suivis</h2>
@@ -189,5 +191,66 @@ function Notifications() {
         Pour installer l'app : sur Android, menu du navigateur puis « Ajouter à l'écran d'accueil » ; sur iPhone, Partager puis « Sur l'écran d'accueil ».
       </p>
     </section>
+  );
+}
+
+/** What the advice needs from Eric: the day each main set leaves Standard, and what a sale costs. */
+function AdviceSettings() {
+  const { toast } = useShell();
+  const sets = (useSets().data ?? []).filter((s) => s.baseSize !== null);
+  const fees = useAdvice().data?.fees;
+  const rotation = useWrite((v: { code: string; date: string | null }) => api.rotation(v.code, v.date));
+  const saveFees = useWrite(api.fees);
+  const fail = (e: unknown) => toast(e instanceof ApiError ? e.message : "Erreur");
+  const commitFees = (share: string, fixed: string) => {
+    const bp = Math.round(Number(share.replace(",", ".")) * 100);
+    const fixedCents = /^\s*0*([.,]0*)?\s*€?\s*$/.test(fixed) ? 0 : parseEuros(fixed);
+    if (!Number.isFinite(bp) || bp < 0 || bp >= 10000 || fixedCents === null || Number.isNaN(fixedCents)) return toast("Frais invalides");
+    if (fees && bp === fees.basisPoints && fixedCents === fees.fixedCents) return;
+    saveFees.mutate({ basisPoints: bp, fixedCents }, { onSuccess: () => toast("Frais enregistrés."), onError: fail });
+  };
+  return (
+    <section style={{ marginBottom: 26 }}>
+      <h2 style={{ marginBottom: 8 }}>Conseils</h2>
+      <p className="muted" style={{ marginTop: 0 }}>
+        Le jour où chaque set sort du Standard : aucune carte n'est conseillée à moins de 6 mois, et la vente est conseillée dans les 3
+        derniers mois. Sans date, le set n'est jamais conseillé.
+      </p>
+      <div className="row wrap" style={{ gap: "8px 18px", marginBottom: 12 }}>
+        {sets.map((s) => (
+          <label key={s.code} className="row" style={{ gap: 6 }} title={s.name}>
+            <span className="num">{s.code}</span>
+            <input
+              className="input num"
+              type="date"
+              defaultValue={s.rotatesOn}
+              onBlur={(e) => e.target.value !== s.rotatesOn && rotation.mutate({ code: s.code, date: e.target.value || null }, { onError: fail })}
+            />
+          </label>
+        ))}
+      </div>
+      {fees && (
+        <FeesFields key={`${fees.basisPoints}-${fees.fixedCents}`} share={(fees.basisPoints / 100).toString().replace(".", ",")} fixed={(fees.fixedCents / 100).toFixed(2).replace(".", ",")} onCommit={commitFees} />
+      )}
+    </section>
+  );
+}
+
+function FeesFields({ share, fixed, onCommit }: { share: string; fixed: string; onCommit: (share: string, fixed: string) => void }) {
+  const [s, setS] = useState(share);
+  const [f, setF] = useState(fixed);
+  return (
+    <div className="row wrap" style={{ gap: "8px 18px" }}>
+      <label className="row" style={{ gap: 6 }}>
+        Commission Cardmarket
+        <input className="input num" style={{ width: 60, textAlign: "right" }} inputMode="decimal" value={s} onChange={(e) => setS(e.target.value)} onBlur={() => onCommit(s, f)} />
+        %
+      </label>
+      <label className="row" style={{ gap: 6 }}>
+        Frais fixes par vente
+        <input className="input num" style={{ width: 70, textAlign: "right" }} inputMode="decimal" value={f} onChange={(e) => setF(e.target.value)} onBlur={() => onCommit(s, f)} />
+        €
+      </label>
+    </div>
   );
 }

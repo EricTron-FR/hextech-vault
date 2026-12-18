@@ -310,3 +310,14 @@ func TestBuyCapAndOrder(t *testing.T) {
 		t.Errorf("three signals should come first: %s", buy[0].Key)
 	}
 }
+
+func TestTargetReadsTheCheapestOffer(t *testing.T) {
+	db := setup(t)
+	quotes(t, db, "tst-004", "normal", flat(31, 1600), flat(31, 1400))
+	bought(t, db, "tst-004", "normal", 1, 900)
+	db.Exec(`INSERT INTO price_watch (card_id, min_cents) SELECT id, 1500 FROM card WHERE riftbound_id = 'tst-004'`)
+	run(t, db, today)
+	if _, sell := open(t, db); len(sell) != 0 {
+		t.Fatalf("the trend is over the price asked but no offer is: %+v", sell)
+	}
+}

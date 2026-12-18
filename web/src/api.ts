@@ -53,6 +53,8 @@ export interface SetRow {
   code: string;
   name: string;
   releasedOn: string;
+  /** Day the set leaves Standard; "" = unknown, never advised. */
+  rotatesOn: string;
   baseSize: number | null;
   hidden: boolean;
   baseOwned: number;
@@ -87,6 +89,8 @@ export interface Movement {
   priceCents: number | null;
   /** Paid for the whole line, when the owner said so. */
   paidCents: number | null;
+  /** Bought to be sold again: followed by the advice to sell. */
+  forResale: boolean;
   /** What a sale brought, for the whole line. */
   receivedCents: number | null;
 }
@@ -357,6 +361,57 @@ export const useVersions = () => useQuery({ queryKey: ["deck-versions"], queryFn
 export const usePlans = () => useQuery({ queryKey: ["deck-plans"], queryFn: get<DeckPlan[]>("/api/deck-plans") });
 export const useGames = () => useQuery({ queryKey: ["games"], queryFn: get<Game[]>("/api/games") });
 export const useBans = () => useQuery({ queryKey: ["bans"], queryFn: get<Record<string, { since: string; reason: string }>>("/api/bans"), staleTime: 6 * 3600 * 1000 });
+export interface AdviceReason {
+  signal: string;
+  text: string;
+}
+export interface AdviceItem {
+  id: number;
+  key: string;
+  set: string;
+  number: string;
+  name: string;
+  finish: string;
+  kind: "buy" | "sell";
+  startedOn: string;
+  /** Trend and cheapest offer now, for one card. */
+  price: number;
+  low: number;
+  /** Buy: the trend at which a resale covers the price and the fees. */
+  breakeven: number;
+  reasons: AdviceReason[];
+  rotatesOn: string;
+  /** Sell: copies held, paid for one, and the gain on one once the fees are paid. */
+  held: number;
+  paidPerCopy: number;
+  netGain: number;
+}
+export interface AdviceOutcome extends AdviceItem {
+  after: number;
+  priceAfter: number;
+  hit: boolean;
+}
+export interface AdviceRecord {
+  after: number;
+  total: number;
+  hits: number;
+  list: AdviceOutcome[];
+}
+export interface Fees {
+  basisPoints: number;
+  fixedCents: number;
+}
+export interface AdviceData {
+  buy: AdviceItem[];
+  sell: AdviceItem[];
+  records: AdviceRecord[];
+  /** First day with a reading, "" without; from fullFrom every signal has its 30 days. */
+  firstReading: string;
+  fullFrom: string;
+  fees: Fees;
+}
+export const useAdvice = () => useQuery({ queryKey: ["advice"], queryFn: get<AdviceData>("/api/advice") });
+export const useMetaFlags = () => useQuery({ queryKey: ["meta-flags"], queryFn: get<Record<string, string>>("/api/meta-flags") });
 export const useDecks = () => useQuery({ queryKey: ["decks"], queryFn: get<Deck[]>("/api/decks") });
 
 /** A write to the API; every screen re-reads afterwards, so no figure can go stale. */
@@ -404,6 +459,11 @@ export const api = {
   wishesSeen: () => call("POST", "/api/wishes/seen", {}),
   watch: (key: string, minCents: number | null) => call("PUT", `/api/watches/${encodeURIComponent(key)}`, { minCents }),
   paid: (kind: "movement" | "holding", id: number, cents: number | null) => call("PUT", `/api/purchases/${kind}/${id}`, { cents }),
+  resale: (id: number, forResale: boolean) => call("PUT", `/api/purchases/movement/${id}/resale`, { forResale }),
+  metaFlag: (key: string, note = "") => call("PUT", `/api/meta-flags/${encodeURIComponent(key)}`, { note }),
+  unflag: (key: string) => call("DELETE", `/api/meta-flags/${encodeURIComponent(key)}`),
+  rotation: (code: string, date: string | null) => call("PUT", `/api/sets/${code}/rotation`, { date }),
+  fees: (f: Fees) => call("PUT", "/api/advice/fees", f),
   sold: (id: number, cents: number | null) => call("PUT", `/api/sales/${id}`, { cents }),
   watchesSeen: () => call("POST", "/api/watches/seen", {}),
   unwish: (key: string) => call("DELETE", `/api/wishes/${encodeURIComponent(key)}`),

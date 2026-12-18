@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { ApiError, api, useWatches, useWishes, useWrite, type Card, type Watch, type Wish } from "./api";
+import { ApiError, api, useMetaFlags, useSets, useWatches, useWishes, useWrite, type Card, type Watch, type Wish } from "./api";
 import { useCards } from "./data";
-import { code, money, parseEuros } from "./format";
+import { code, money, parseEuros, shortDay } from "./format";
 import { useShell } from "./ui";
 
 /** Wished cards that reached their price and that the owner has not read about yet. */
@@ -113,5 +113,39 @@ export function WatchField({ card }: { card: Card }) {
         onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
       />
     </label>
+  );
+}
+
+/** Mark a card of a main set as rising in tournaments: a signal for the advice, for 60 days. */
+export function MetaField({ card }: { card: Card }) {
+  const { toast } = useShell();
+  const sets = useSets().data;
+  const flagged = useMetaFlags().data?.[card.key];
+  const mark = useWrite((on: boolean) => (on ? api.metaFlag(card.key) : api.unflag(card.key)));
+  if (!sets?.find((s) => s.code === card.set && s.rotatesOn)) return null;
+  const toggle = (on: boolean) =>
+    mark.mutate(on, {
+      onSuccess: () => toast(on ? "Marquée méta pour 60 jours." : "Marque méta retirée."),
+      onError: (e) => toast(e instanceof ApiError ? e.message : "Erreur"),
+    });
+  return flagged ? (
+    <div className="row" style={{ justifyContent: "space-between" }}>
+      <span>Marquée méta le {shortDay(flagged)}</span>
+      <span className="row" style={{ gap: 6 }}>
+        <button className="btn ghost small" onClick={() => toggle(true)}>
+          Renouveler
+        </button>
+        <button className="btn ghost small" onClick={() => toggle(false)}>
+          Retirer
+        </button>
+      </span>
+    </div>
+  ) : (
+    <div className="row" style={{ justifyContent: "space-between" }}>
+      <span className="muted">Tu la vois monter en tournoi ?</span>
+      <button className="btn ghost small" onClick={() => toggle(true)}>
+        Monte en méta
+      </button>
+    </div>
   );
 }

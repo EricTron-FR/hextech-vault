@@ -60,7 +60,10 @@ export function Journal() {
                   </td>
                   <td className="right">
                     {m.undone || m.reverses ? null : m.qty > 0 ? (
-                      <PaidField kind="movement" id={m.id} cents={m.paidCents} label={`Prix payé pour ${m.name}`} />
+                      <>
+                        <PaidField kind="movement" id={m.id} cents={m.paidCents} label={`Prix payé pour ${m.name}`} />
+                        {m.paidCents !== null && <ResaleBox id={m.id} on={m.forResale} />}
+                      </>
                     ) : (
                       <PaidField kind="sale" id={m.id} cents={m.receivedCents} label={`Prix de vente de ${m.name}`} />
                     )}
@@ -100,5 +103,16 @@ export function Journal() {
         </div>
       )}
     </div>
+  );
+}
+
+/** A line bought to be sold again: the advice follows it in « À vendre ». */
+function ResaleBox({ id, on }: { id: number; on: boolean }) {
+  const save = useWrite((v: boolean) => api.resale(id, v));
+  return (
+    <label className="row muted" style={{ gap: 4, fontSize: 12, justifyContent: "flex-end" }} title="Suivie dans Conseils, onglet À vendre">
+      <input type="checkbox" checked={on} onChange={(e) => save.mutate(e.target.checked)} />
+      pour revendre
+    </label>
   );
 }
