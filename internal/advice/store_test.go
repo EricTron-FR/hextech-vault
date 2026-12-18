@@ -10,7 +10,6 @@ import (
 
 var ctx = context.Background()
 
-
 func TestDefaultRotations(t *testing.T) {
 	db := testdb.Open(t)
 	sets := []catalogue.Set{{Code: "OGN", Name: "Origins"}, {Code: "LGC", Name: "Legacy"}, {Code: "KDA", Name: "K/DA"}}
