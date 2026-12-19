@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"fmt"
 	"image"
 	"image/jpeg"
 	"io"
@@ -721,91 +720,5 @@ func TestTextsByCardAndLanguage(t *testing.T) {
 	c.do("GET", "/api/texts", nil, &got)
 	if len(got) != 1 {
 		t.Errorf("after an empty import: %d cards, want 1", len(got))
-	}
-}
-
-func TestAdviceOverHTTP(t *testing.T) {
-	c, s := start(t)
-	var flags map[string]string
-	if code := c.do("PUT", "/api/meta-flags/tst-001", M{"note": "top 8"}, nil); code != 200 {
-		t.Fatalf("flag: %d", code)
-	}
-	c.do("GET", "/api/meta-flags", nil, &flags)
-	if flags["tst-001"] != "2026-12-05" {
-		t.Fatalf("flags = %v", flags)
-	}
-	c.do("DELETE", "/api/meta-flags/tst-001", nil, nil)
-	flags = nil
-	c.do("GET", "/api/meta-flags", nil, &flags)
-	if len(flags) != 0 {
-		t.Fatalf("still flagged: %v", flags)
-	}
-	if code := c.do("PUT", "/api/meta-flags/nope-999", M{}, nil); code != 404 {
-		t.Errorf("unknown card: %d", code)
-	}
-
-	if code := c.do("PUT", "/api/sets/TST/rotation", M{"date": "2028-01-01"}, nil); code != 200 {
-		t.Fatalf("rotation: %d", code)
-	}
-	if n := testdb.Int(t, s.DB, `SELECT COUNT(*) FROM card_set WHERE code = 'TST' AND rotates_on = '2028-01-01'`); n != 1 {
-		t.Fatal("rotation not saved")
-	}
-	var sets []struct {
-		Code      string
-		RotatesOn string `json:"rotatesOn"`
-	}
-	c.do("GET", "/api/sets", nil, &sets)
-	if len(sets) == 0 || sets[0].Code != "TST" || sets[0].RotatesOn != "2028-01-01" {
-		t.Errorf("sets = %+v", sets)
-	}
-	c.do("PUT", "/api/sets/TST/rotation", M{"date": nil}, nil)
-	if n := testdb.Int(t, s.DB, `SELECT COUNT(*) FROM card_set WHERE code = 'TST' AND rotates_on = ''`); n != 1 {
-		t.Fatal("rotation not erased: an erased day is kept as '', so the defaults never put it back")
-	}
-	if code := c.do("PUT", "/api/sets/TST/rotation", M{"date": "bientôt"}, nil); code != 400 {
-		t.Errorf("a date that is not one: %d", code)
-	}
-
-	var mv struct{ ID int64 }
-	c.do("POST", "/api/movements", M{"key": "tst-001", "qty": 2}, &mv)
-	resale := fmt.Sprintf("/api/purchases/movement/%d/resale", mv.ID)
-	if code := c.do("PUT", resale, M{"forResale": true}, nil); code != 404 {
-		t.Errorf("for resale without a price paid: %d, want 404", code)
-	}
-	c.do("PUT", fmt.Sprintf("/api/purchases/movement/%d", mv.ID), M{"cents": 300}, nil)
-	if code := c.do("PUT", resale, M{"forResale": true}, nil); code != 200 {
-		t.Fatalf("for resale: %d", code)
-	}
-	var list []struct {
-		ID        int64
-		ForResale bool `json:"forResale"`
-	}
-	c.do("GET", "/api/movements", nil, &list)
-	found := false
-	for _, m := range list {
-		if m.ID == mv.ID {
-			found = m.ForResale
-		}
-	}
-	if !found {
-		t.Errorf("forResale not in the journal: %+v", list)
-	}
-
-	if code := c.do("PUT", "/api/advice/fees", M{"basisPoints": 800, "fixedCents": 100}, nil); code != 200 {
-		t.Fatalf("fees: %d", code)
-	}
-	var adv struct {
-		Buy, Sell    []any
-		Records      []struct{ After, Total int }
-		FirstReading string `json:"firstReading"`
-		FullFrom     string `json:"fullFrom"`
-		Fees         struct{ BasisPoints, FixedCents int }
-	}
-	if code := c.do("GET", "/api/advice", nil, &adv); code != 200 {
-		t.Fatalf("advice: %d", code)
-	}
-	if adv.Buy == nil || adv.Sell == nil || len(adv.Records) != 2 || adv.FirstReading != "2026-12-05" ||
-		adv.FullFrom != "2027-01-04" || adv.Fees.BasisPoints != 800 || adv.Fees.FixedCents != 100 {
-		t.Errorf("advice = %+v", adv)
 	}
 }

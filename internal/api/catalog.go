@@ -186,7 +186,6 @@ type setJSON struct {
 	Code           string `json:"code"`
 	Name           string `json:"name"`
 	ReleasedOn     string `json:"releasedOn"`
-	RotatesOn      string `json:"rotatesOn"` // "" = unknown: never advised
 	BaseSize       *int   `json:"baseSize"`
 	Hidden         bool   `json:"hidden"`
 	BaseOwned      int    `json:"baseOwned"`
@@ -207,7 +206,7 @@ func (s *Server) sets(w http.ResponseWriter, r *http.Request) (any, error) {
 	if err := valuation.Snapshot(ctx, s.DB, s.day()); err != nil {
 		return nil, err
 	}
-	rows, err := s.DB.QueryContext(ctx, `SELECT o.code, o.name, COALESCE(cs.released_on,''), COALESCE(cs.rotates_on,''), o.base_size, cs.hidden,
+	rows, err := s.DB.QueryContext(ctx, `SELECT o.code, o.name, COALESCE(cs.released_on,''), o.base_size, cs.hidden,
 		o.base_owned, o.extra_owned, o.extra_total, o.fullset_cents, o.remaining_cents, o.owned_cents,
 		(SELECT COUNT(*) FROM card c WHERE c.set_id = o.set_id),
 		(SELECT COUNT(*) FROM card_status st WHERE st.set_id = o.set_id AND st.owned_qty > 0)
@@ -220,7 +219,7 @@ func (s *Server) sets(w http.ResponseWriter, r *http.Request) (any, error) {
 	for rows.Next() {
 		v := &setJSON{Index: []int{}}
 		var size sql.NullInt64
-		if err := rows.Scan(&v.Code, &v.Name, &v.ReleasedOn, &v.RotatesOn, &size, &v.Hidden, &v.BaseOwned, &v.ExtraOwned, &v.ExtraTotal,
+		if err := rows.Scan(&v.Code, &v.Name, &v.ReleasedOn, &size, &v.Hidden, &v.BaseOwned, &v.ExtraOwned, &v.ExtraTotal,
 			&v.FullsetCents, &v.RemainingCents, &v.OwnedCents, &v.Total, &v.OwnedDistinct); err != nil {
 			rows.Close()
 			return nil, err

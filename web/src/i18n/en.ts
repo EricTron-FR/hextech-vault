@@ -3,39 +3,6 @@
 // any number, and comes back in the same place. What is missing here stays in French.
 
 const TEXTS: Record<string, string> = {
-  // ---- advice
-  "À acheter": "To buy",
-  "À vendre": "To sell",
-  "Des cartes à acheter pour les revendre avant la rotation de leur set. Chacune dit pourquoi ; ce ne sont pas des prévisions.":
-    "Cards to buy and sell again before their set rotates. Each one says why; these are not forecasts.",
-  "Les cartes notées « pour revendre » dans le Journal, quand vient le moment de les vendre.":
-    "The cards marked « to resell » in the Log, when the time comes to sell them.",
-  "Aucune carte ne réunit assez de signaux aujourd'hui.": "No card has enough signals today.",
-  "Aucune de tes cartes achetées pour revendre n'est à vendre pour l'instant.": "None of the cards you bought to resell is to sell yet.",
-  "Aucun relevé de prix pour l'instant : les conseils arrivent avec les premiers.": "No price reading yet: advice comes with the first ones.",
-  "À # jours": "After # days",
-  "Aucun conseil d'achat n'a encore # jours.": "No advice to buy is # days old yet.",
-  "# sur # conseils ont couvert les frais.": "# of # pieces of advice covered the fees.",
-  rentable: "worth it",
-  non: "no",
-  "pour revendre": "to resell",
-  "Suivie dans Conseils, onglet À vendre": "Followed in Advice, To sell tab",
-  "Tu la vois monter en tournoi ?": "Seeing it rise in tournaments?",
-  "Monte en méta": "Rising in the meta",
-  Renouveler: "Renew",
-  "Marquée méta pour 60 jours.": "Flagged meta for 60 days.",
-  "Marque méta retirée.": "Meta flag removed.",
-  "Le jour où chaque set sort du Standard : aucune carte n'est conseillée à moins de 6 mois, et la vente est conseillée dans les 3 derniers mois. Sans date, le set n'est jamais conseillé.":
-    "The day each set leaves Standard: no card is advised less than 6 months before, and selling is advised in the last 3 months. Without a date, the set is never advised.",
-  "Commission Cardmarket": "Cardmarket commission",
-  "Frais fixes par vente": "Fixed fees per sale",
-  "Frais invalides": "Invalid fees",
-  "Frais enregistrés.": "Fees saved.",
-  "L'offre la moins chère remonte depuis # jours": "The cheapest offer has been climbing for # days",
-  "Hausse régulière de # % sur # jours": "Steady rise of # % over # days",
-  "Une autre version a pris # % en # jours": "Another version gained # % in # days",
-  "# mois avant la rotation": "# months before the rotation",
-  "La cote a reculé de # % depuis son plus haut": "The price fell # % from its high",
   // ---- shell, navigation
   "Tableau de bord": "Dashboard",
   Accueil: "Home",
@@ -44,7 +11,6 @@ const TEXTS: Record<string, string> = {
   Cours: "Market",
   Gains: "Profit",
   Hausses: "Rises",
-  Conseils: "Advice",
   Scanner: "Scanner",
   Wishlist: "Wishlist",
   Classeurs: "Binders",
@@ -832,13 +798,6 @@ export const RULES: [RegExp, string][] = [
   [/^Un de moins : (.+)$/, "One less: $1"],
   [/^Un de plus : (.+)$/, "One more: $1"],
   [/^Hausses depuis le (.+), en euros$/, "Rises since $1, in euros"],
-  [/^Relevés depuis le (.+) : les signaux sur # jours démarrent le (.+)\.$/, "Readings since $1: the 30-day signals start on $2."],
-  [/^Rentable si revendue au-dessus de (.+)$/, "Worth it if sold above $1"],
-  [/^Gain net estimé : (.+) par carte$/, "Estimated net gain: $1 per card"],
-  [/^Offre la moins chère (.+)$/, "Cheapest offer $1"],
-  [/^Marquée méta le (.+)$/, "Flagged meta on $1"],
-  [/^Rotation le (.+) : à vendre avant$/, "Rotation on $1: sell before"],
-  [/^Ton prix de vente \((.+)\) est atteint$/, "Your sale price ($1) is reached"],
   [/^Baisses depuis le (.+), en euros$/, "Falls since $1, in euros"],
   [/^(.+), (\d+) possédée\(s\)$/, "$1, $2 owned"],
 ];

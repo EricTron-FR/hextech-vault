@@ -5,7 +5,7 @@ import { CHART_COLORS, LineChart } from "./charts";
 import { useCards } from "./data";
 import { cardValue, owned, shiny } from "./derive";
 import { code, shortDay } from "./format";
-import { MetaField, WatchField } from "./notices";
+import { WatchField } from "./notices";
 import { PaidField } from "./paid";
 import { parseEuros } from "./format";
 import { Counter, Delta, Domains, FINISH_LABEL, Money, OriginSelect, Rarity, useOrigin, usePref, useShell } from "./ui";
@@ -173,7 +173,6 @@ function Panel({ card, onClose }: { card: Card; onClose: () => void }) {
       </dl>
 
       {owned(card) > 0 && <WatchField key={card.key} card={card} />}
-      <MetaField key={`meta-${card.key}`} card={card} />
 
       <div className="row wrap muted" style={{ fontSize: 12, gap: "8px 14px" }}>
         <label className="row">

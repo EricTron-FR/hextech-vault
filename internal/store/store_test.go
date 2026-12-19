@@ -27,12 +27,20 @@ func TestOpenAppliesMigrations(t *testing.T) {
 		if err := db.QueryRow("PRAGMA user_version").Scan(&v); err != nil {
 			t.Fatal(err)
 		}
-		if v != 17 {
-			t.Fatalf("user_version = %d, want 17", v)
+		if v != 18 {
+			t.Fatalf("user_version = %d, want 18", v)
 		}
 		var n int
 		if err := db.QueryRow("SELECT count(*) FROM pragma_table_info('card') WHERE name='base_finish'").Scan(&n); err != nil || n != 1 {
 			t.Fatalf("card.base_finish missing (n=%d, err=%v)", n, err)
+		}
+		// The advice (017) was taken out again (018): nothing of it is left.
+		var left int
+		db.QueryRow(`SELECT (SELECT count(*) FROM sqlite_master WHERE name IN ('advice','meta_flag'))
+			+ (SELECT count(*) FROM pragma_table_info('card_set') WHERE name='rotates_on')
+			+ (SELECT count(*) FROM pragma_table_info('purchase') WHERE name='for_resale')`).Scan(&left)
+		if left != 0 {
+			t.Fatalf("%d pieces of the advice left in the schema", left)
 		}
 		var fk int
 		db.QueryRow("PRAGMA foreign_keys").Scan(&fk)

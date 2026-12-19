@@ -20,7 +20,6 @@ import { SetDetail } from "./pages/SetDetail";
 import { Collection } from "./pages/Collection";
 import { Market } from "./pages/Market";
 import { Rises } from "./pages/Rises";
-import { Advice } from "./pages/Advice";
 import { Wishlist } from "./pages/Wishlist";
 import { Binders, BinderDetail } from "./pages/Binders";
 import { Decks, DeckDetail } from "./pages/Decks";
@@ -40,7 +39,6 @@ const NAV: [string, string, string, string][] = [
   ["/collection", "Collection", "collection", "var(--calm)"],
   ["/cours", "Cours", "market", "var(--up)"],
   ["/hausses", "Hausses", "rises", "var(--up)"],
-  ["/conseils", "Conseils", "advice", "var(--accent)"],
   ["/gains", "Gains", "gains", "var(--accent)"],
   ["/scanner", "Scanner", "scanner", "var(--violet)"],
   ["/traduire", "Traduire", "translate", "var(--sky)"],
@@ -208,7 +206,6 @@ export function App() {
             <Route path="/collection" element={<Collection />} />
             <Route path="/cours" element={<Market />} />
             <Route path="/hausses" element={<Rises />} />
-            <Route path="/conseils" element={<Advice />} />
             <Route path="/scanner" element={<Scanner />} />
             <Route path="/traduire" element={<Translate />} />
             <Route path="/wishlist" element={<Wishlist />} />
