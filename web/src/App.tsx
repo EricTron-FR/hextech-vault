@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { getPending } from "./drafts";
 import { CardPanel } from "./CardPanel";
+import { CARD_MARK, cardStep } from "./cardhistory";
 import { QuickEntry } from "./QuickEntry";
 import { Search } from "./Search";
 import { useSummary, useWishes } from "./api";
@@ -72,13 +73,24 @@ function SideValue() {
 export function App() {
   // The open card lives in the address (?c=ogn-001) so that a page can be reloaded or shared as it is.
   const [selected, setSelected] = useState<string | null>(() => new URLSearchParams(window.location.search).get("c"));
+  // Opening a card adds a step to the history, so that the phone's back gesture closes the card instead of leaving the page.
   const select = (key: string | null) => {
+    const open = new URLSearchParams(window.location.search).get("c");
+    const own = open !== null && window.history.state?.[CARD_MARK] === open;
+    const step = cardStep(open, key, own); // read from the address, not from state: the Escape handler holds an older select
     setSelected(key);
+    if (step === "back") return window.history.back(); // the popstate below finishes the closing
     const url = new URL(window.location.href);
     if (key) url.searchParams.set("c", key);
     else url.searchParams.delete("c");
-    window.history.replaceState(window.history.state, "", url);
+    if (step === "push") window.history.pushState({ ...window.history.state, [CARD_MARK]: key }, "", url);
+    else window.history.replaceState({ ...window.history.state, [CARD_MARK]: own && key ? key : undefined }, "", url);
   };
+  useEffect(() => {
+    const onPop = () => setSelected(new URLSearchParams(window.location.search).get("c"));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const [quick, setQuick] = useState(() => window.location.hash === "#saisie");
   const [more, setMore] = useState(false);
   const [search, setSearch] = useState(false);
